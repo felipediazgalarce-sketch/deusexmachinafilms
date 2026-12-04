@@ -1,149 +1,326 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Music Video — dEUSeXmACHINA films</title>
-<meta name="description" content="Music videos directed and shot by dEUSeXmACHINAfilms for SOL BUSTAMANTE, Oliver Aron, IVOLIER, Elías André, SUBE and Emmanuel Bermedo.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Video — dEUS eX mACHINA films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0a0a0a;--blanco:#f7f6f3;--crema:#efece6;--verde:#0aa1b8;--verde-claro:#4fd3e6;
+  --font:"Jost",-apple-system,BlinkMacSystemFont,"Futura",sans-serif;--mano:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:var(--blanco);color:var(--negro);font-family:var(--font);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{all:unset;cursor:pointer}
+.logo{display:block;aspect-ratio:489.5/322.34;background:currentColor;-webkit-mask:url(../assets/logo.svg) center/contain no-repeat;mask:url(../assets/logo.svg) center/contain no-repeat}
+
+.cab{position:fixed;inset:0 0 auto 0;z-index:150;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(var(--blanco) 62%,rgba(247,246,243,0))}
+.cab .logo{height:48px;width:auto;transition:background-color .25s}
+.cab .logo:hover{background-color:var(--verde)}
+.cab nav{display:flex;gap:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.cab nav a{transition:color .2s} .cab nav a:hover,.cab nav a.actual{color:var(--verde)}
+.cab nav .idiomas{margin-left:14px;opacity:.75}
+.menu-btn{display:none;font-family:var(--mano);font-size:28px;line-height:1}
+
+.top{padding:96px 28px 0;display:flex;align-items:baseline;gap:18px}
+.top h1{font-weight:200;letter-spacing:.06em;line-height:1.04;font-size:clamp(48px,7vw,110px);text-transform:uppercase}
+.top small{font-family:var(--mano);font-size:30px;font-weight:600;white-space:nowrap}
+
+/* Arriba: la portada del disco elegido, horizontal y completa, con sus datos encima.
+   El cursor es la palabra "play" en cualquier parte de la portada */
+.portada{position:relative;margin:26px 0 60px;color:#fff;cursor:none}
+/* La portada entera cabe en la pantalla, debajo del menú, sin recortarse */
+.portada .marco{position:relative;width:min(100%,calc((100vh - 100px)*var(--r,1.7778)));margin:0 auto;background:#000;overflow:hidden}
+.portada img{display:block;width:100%;height:auto;transition:opacity .45s}
+.portada.cambia img,.portada.cambia .sobre-datos{opacity:0}
+.sobre-datos{position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.55);transition:opacity .45s}
+.sobre-datos .izq{position:absolute;left:28px;bottom:28px;max-width:calc(100% - var(--der,30%) - 84px)}
+.sobre-datos .der{position:absolute;top:28px;right:28px;bottom:28px;width:30%;display:flex;flex-direction:column;align-items:stretch;text-align:left}
+.sobre-datos .der dl{width:100%;column-fill:balance}
+.sobre-datos .artista{font-size:16px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.portada .marco{container-type:inline-size}
+.sobre-datos h2{font-weight:500;letter-spacing:-.04em;line-height:.9;font-size:clamp(34px,7.4cqw,120px)}
+.sobre-datos .alt{font-size:18px;margin-top:10px;opacity:.9}
+.sobre-datos .datos{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin-top:18px}
+.sobre-datos dl{column-count:var(--cols,2);column-gap:26px;font-size:12.5px;line-height:1.38}
+.sobre-datos dl>div{break-inside:avoid;margin-bottom:9px}
+.sobre-datos dd{overflow-wrap:anywhere}
+.sobre-datos dt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;opacity:.72}
+.sobre-datos .laureles{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 12px;margin-bottom:18px}
+.laurel{display:block;height:54px;max-width:140px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.5));background:var(--blanco);-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;mask-mode:luminance}
+.laurel.premio{background:var(--verde-claro)}
+.cursor-play{position:fixed;z-index:160;left:0;top:0;pointer-events:none;font-family:var(--mano);font-size:40px;line-height:1;color:#fff;
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .2s;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cursor-play.on{opacity:1}
+.play-movil{display:none}
+.girar{display:none}
+
+/* Fundas: cuadradas como un disco; la portada va completa arriba, en su proporción, y el nombre abajo */
+.sobre{position:relative;aspect-ratio:1/1;background:var(--crema);color:var(--negro);display:flex;flex-direction:column;overflow:hidden}
+.sobre img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.sobre .txt{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:8% 8% 7%}
+.sobre .txt small{font-size:.74em;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.sobre .txt b{font-weight:500;letter-spacing:-.02em;line-height:1;font-size:1.25em;margin-top:.25em}
+
+/* Panel de selección, como el de la rocola */
+.panel{padding:26px 28px 6px}
+.panel-rotulo{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.panel-rotulo::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+/* Cinta: los discos avanzan solos de izquierda a derecha; con el cursor encima se detiene */
+.fila{overflow:hidden;padding-top:12px;margin:0 -28px}
+.pista-discos{display:flex;gap:14px;width:max-content;animation:avanza 60s linear infinite}
+.fila:hover .pista-discos{animation-play-state:paused}
+@keyframes avanza{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.fila button{flex:0 0 clamp(150px,13vw,210px)}
+.sobre .clip{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:0;transition:opacity .3s}
+.sobre .clip.listo{opacity:1}
+@media (prefers-reduced-motion:reduce){.pista-discos{animation:none}}
+.fila button{display:block;font-size:clamp(9px,.95vw,14px);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.fila button:hover{transform:translateY(-8px)}
+.fila button:hover .txt b{color:var(--verde)}
+.sobre{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.fila button.elegido{opacity:.35}
+
+/* Vuelo: la funda sale del panel y llega al frente */
+.vuela{position:fixed;z-index:120;pointer-events:none;transition:all .75s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 50px rgba(0,0,0,.28)}
+
+/* Reproductor en negro */
+.sala{position:fixed;inset:0;z-index:250;background:#000;display:none;align-items:center;justify-content:center;color:#fff}
+.sala.abierta{display:flex}
+.rep{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;background:#000}
+.rep iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rep .tapa{position:absolute;inset:0;cursor:pointer}
+.controles{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:18px;padding:16px 20px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6));opacity:0;transition:opacity .3s}
+.rep:hover .controles,.rep.pausado .controles{opacity:1}
+.controles button{font-family:var(--mano);font-size:26px;line-height:1;transition:color .2s}
+.controles button:hover,.cerrar:hover{color:var(--verde-claro)}
+.controles .tiempo{font-size:12px;letter-spacing:.08em;min-width:96px;font-variant-numeric:tabular-nums}
+.barra{flex:1;height:3px;background:rgba(255,255,255,.25);position:relative;cursor:pointer}
+.barra::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.barra i{position:absolute;left:0;top:0;bottom:0;background:var(--verde-claro);width:0}
+.cerrar{position:fixed;top:18px;right:26px;z-index:2;font-family:var(--mano);font-size:34px;transition:color .2s}
+.sala .quien{position:fixed;left:26px;top:22px;font-size:14px}
+.sala .quien b{font-family:var(--mano);font-weight:600;font-size:30px;display:block}
+
+/* Transición: logo negro sobre verde */
+.telon{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--verde);transform:translateX(100%);pointer-events:none}
+.telon .logo{width:min(40vw,46vh,440px);color:var(--negro)}
+.telon.cubre{transform:none}
+.telon.entra{transition:transform .7s cubic-bezier(.77,0,.18,1);transform:none}
+.telon.sale{animation:telonSale .7s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes telonSale{from{transform:none}to{transform:translateX(-100%)}}
+.aviso{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--verde);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:20px}
+
+/* Celular: el panel pasa a ser una tira que se desliza; el disco elegido arriba y su ficha debajo */
+@media (max-width:900px){
+  .cab{padding:14px 16px} .cab .logo{height:38px} .cab nav{display:none} .menu-btn{display:block}
+  .top{padding:90px 16px 0}
+  .portada{margin:18px 0 0;cursor:pointer;background:transparent;color:var(--negro)}
+  .portada .marco{width:100%;background:transparent;overflow:visible}
+  .portada img{background:#000}
+  .sobre-datos{position:static;padding:20px 16px 34px;text-shadow:none}
+  .sobre-datos .izq,.sobre-datos .der{position:static;max-width:none;width:auto;text-align:left;align-items:flex-start;display:block}
+  .sobre-datos .der{margin-top:22px}
+  .sobre-datos .laureles{justify-content:flex-start;filter:none}
+  .laurel{filter:none}
+  .laurel{background:var(--negro)} .laurel.premio{background:var(--verde)}
+  .sobre-datos dl{column-count:2!important;font-size:13px}
+  .play-movil{display:block;position:absolute;left:50%;top:calc(100vw*9/32);transform:translate(-50%,-50%);font-family:var(--mano);font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .cursor-play{display:none}
+  .panel{padding:18px 0 0}
+  .panel-rotulo{padding:0 16px}
+  .fila{margin:0}
+  .fila button{flex:0 0 38vw;font-size:11px}
+  .fila button:hover{transform:none}
+  .controles{opacity:1}
+}
+/* Al presionar play en el celular en vertical: se pide girar la pantalla */
+@media (max-width:900px) and (orientation:portrait){
+  .sala.abierta .girar{display:flex;align-items:center;gap:8px;position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;font-family:var(--mano);font-size:26px;color:#fff;pointer-events:none;animation:aviso 4s ease forwards}
+  .girar b{font-family:var(--font);font-weight:400;font-size:24px;display:inline-block;animation:girar 1.6s ease-in-out infinite}
+}
+@keyframes girar{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+@keyframes aviso{0%,80%{opacity:1}100%{opacity:0}}
+.menu-movil{position:fixed;inset:0;z-index:140;background:var(--negro);display:none;flex-direction:column;justify-content:center;gap:18px;padding:0 24px}
+.menu-movil.abierto{display:flex}
+.menu-movil a{font-size:34px;font-weight:500;color:var(--blanco)}
+.cab.menu-abierto{color:var(--blanco);background:transparent}
+</style>
+<meta name="description" content="Music videos directed and shot by dEUS eX mACHINA films for SOL BUSTAMANTE, Oliver Aron, IVOLIER, Elías André, SUBE and Emmanuel Bermedo.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#0aa1b8">
 <link rel="canonical" href="https://deusexmachinafilms.art/music-video/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,700;1,300&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=148">
 <link rel="alternate" hreflang="en" href="https://deusexmachinafilms.art/music-video/">
 <link rel="alternate" hreflang="es" href="https://deusexmachinafilms.art/es/music-video/">
 <link rel="alternate" hreflang="de" href="https://deusexmachinafilms.art/de/music-video/">
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/music-video/">
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
 
-<header>
-  <a class="logo" href="../" aria-label="dEUSeXmACHINA films — home">
-    <img src="../img/logo-cabecera.png" alt="dEUSeXmACHINA films" width="300" height="198"><img class="logo-hover" src="../img/logo-cabecera-verde.png" alt="" aria-hidden="true" width="300" height="198">
-  </a>
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <nav id="menu">
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a href="../short-films/">Short Films</a></li>
-      <li><a class="actual" href="../music-video/">Music Video</a></li>
-      <li><a href="../collaborations/">Performing Arts</a></li>
-      <li><a href="../the-session/">The Session</a></li>
-      <li><a href="../work-in-progress/">Work in progress</a></li>
-      <li><a href="../about-us/">About US</a></li>
-      <li><span class="idioma" role="group" aria-label="Language / Idioma / Sprache"><button type="button" class="bandera-btn" data-lang="en" lang="en" title="English">EN</button><button type="button" class="bandera-btn" data-lang="es" lang="es" title="Español">ES</button><button type="button" class="bandera-btn" data-lang="de" lang="de" title="Deutsch">DE</button></span></li>
-    </ul>
+<header class="cab">
+  <a href="../" class="logo" aria-label="dEUS eX mACHINA films, home"></a>
+  <nav aria-label="Main">
+    <a href="../short-films/">Short Films</a>
+    <a href="../music-video/" class="actual">Music Video</a>
+    <a href="../collaborations/">Performing Arts</a>
+    <a href="../work-in-progress/">Coming Soon</a>
+    <a href="../the-session/">The Session</a>
+    <a href="../about-us/">About</a>
+    <span class="idiomas"><a href="/music-video/" lang="en">EN</a> · <a href="/es/music-video/" lang="es">ES</a> · <a href="/de/music-video/" lang="de">DE</a></span>
   </nav>
+  <button class="menu-btn" id="menu-btn">menu</button>
 </header>
+<nav class="menu-movil" id="menu-movil" aria-label="Main">
+  <a href="../short-films/">Short Films</a><a href="../music-video/">Music Video</a><a href="../collaborations/">Performing Arts</a>
+  <a href="../work-in-progress/">Coming Soon</a><a href="../the-session/">The Session</a><a href="../about-us/">About</a>
+</nav>
 
-<div class="page-head">
-  <h1>Music Video</h1>
-  <div class="sub">07 videos</div>
-</div>
+<main>
+  <section class="top"><h1>Music Video</h1></section>
 
-<main id="main">
+  <section class="panel">
+    <p class="panel-rotulo">Choose a record</p>
+    <div class="fila" id="fila"></div>
+  </section>
 
-  <article class="obra" id="oliver">
-    
-    <div class="ratio" data-video="9D0kX6MR5pw" data-titulo="OLIVER ARON / Mystery">
-      <img src="../img/oliver.jpg?v=2" alt="OLIVER ARON / Mystery" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Watch now</span><h2>OLIVER ARON / Mystery</h2></span>
+  <section class="portada" id="portada" title="play">
+    <div class="marco">
+      <img id="portada-img" alt="">
+      <div class="sobre-datos" id="ficha"></div>
+      <span class="play-movil">play</span>
     </div>
-    <div class="ficha"><span>2025</span><span>Chile — Netherlands</span><span>Filmed in the Netherlands</span></div>
-    <dl class="creditos">
-      <dt>Direction</dt><dd>Oliver Aron</dd>
-      <dt>DOP</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Edition</dt><dd>Oliver Aron, Felipe Díaz Galarce, Dylan Connor Haigh</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="sol">
-    
-    <div class="ratio" data-video="TUz3l6raE_Q" data-titulo="SOL BUSTAMANTE / Ni un día más">
-      <img src="../img/sol.jpg?v=2" alt="SOL BUSTAMANTE / Ni un día más" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Watch now</span><h2>SOL BUSTAMANTE / Ni un día más</h2><p class="alt solo-en">Not One More Day</p></span>
-    </div>
-    <div class="ficha"><span>2025</span><span>Valparaíso, Chile</span></div>
-    <dl class="creditos">
-      <dt>Direction</dt><dd>Milca Galea</dd>
-      <dt>DOP &amp; Edition</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="ivolier">
-    
-    <div class="ratio" data-video="bd5ZEKltWM4" data-titulo="IVOLIER / Cruza mis cielos">
-      <img src="../img/cruza.jpg?v=2" alt="IVOLIER / Cruza mis cielos" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Watch now</span><h2>IVOLIER / Cruza mis cielos</h2><p class="alt solo-en">Cross My Skies</p></span>
-    </div>
-    <div class="ficha"><span>2025</span></div>
-    <dl class="creditos">
-      <dt>Direction</dt><dd>Ivolier &amp; Felipe Díaz Galarce</dd>
-      <dt>DOP &amp; Edition</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="elias-andre">
-    
-    <div class="ratio" data-video="XGSSna10ifM" data-titulo="ELÍAS ANDRÉ / Bueno pa la miel">
-      <img src="../img/miel.jpg?v=2" alt="ELÍAS ANDRÉ / Bueno pa la miel" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Watch now</span><h2>ELÍAS ANDRÉ / Bueno pa la miel</h2><p class="alt solo-en">Honey Lover</p></span>
-    </div>
-    <div class="ficha"><span>2023</span><span>Valdivia, Chile</span></div>
-    <dl class="creditos">
-      <dt>Direction, DOP &amp; edition</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="al-aire">
-    
-    <div class="ratio" data-video="lBKFxea5Bzg" data-titulo="SUBE / Al aire el río">
-      <img src="../img/alaire.jpg?v=2" alt="SUBE / Al aire el río" width="1920" height="1080"><span class="sellos" aria-label="Festivals"><span class="sello premio sello-img" role="img" aria-label="Winner — Animal &amp; Environmental" style="--laurel:url(../img/laureles/ficaa-2021.png);aspect-ratio:262/240"></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — AQP Festival — Peru · 2021" style="--laurel:url(../img/laureles/aqp-2021.png);aspect-ratio:269/240"></span><span class="sello-pais">Peru · 2021</span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Cinelebu — Chile · 2022" style="--laurel:url(../img/laureles/cinelebu-2022.png);aspect-ratio:628/240"></span><span class="sello-pais">Chile · 2022</span></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h2>SUBE / Al aire el río</h2><p class="alt solo-en">Into the Air, the River</p></span>
-    </div>
-    <div class="ficha"><span>2022</span></div>
-    <dl class="creditos">
-      <dt>Direction, DOP &amp; edition</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="ramato">
-    
-    <div class="ratio" data-video="PRqKwPvexO4" data-titulo="SUBE / Ramato">
-      <img src="../img/ramato.jpg?v=2" alt="SUBE / Ramato" width="1920" height="1080"><span class="sellos" aria-label="Festivals"><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — BioBioCine — Chile · 2019" style="--laurel:url(../img/laureles/biobiocine-2019.png);aspect-ratio:271/240"></span><span class="sello-pais">Chile · 2019</span></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h2>SUBE / Ramato</h2></span>
-    </div>
-    <div class="ficha"><span>2018</span><span>Valparaíso, Chile</span></div>
-    <dl class="creditos">
-      <dt>Direction</dt><dd>David Legue</dd>
-      <dt>DOP &amp; edition</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="emmanuel-bermedo">
-
-    <div class="ratio" data-video="cpL0GnUzUOU" data-titulo="EMMANUEL BERMEDO / La Isla de la Fantasía">
-      <img src="../img/cine-emmanuel-bermedo.jpg?v=2" alt="EMMANUEL BERMEDO / La Isla de la Fantasía" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Watch now</span><h2>EMMANUEL BERMEDO / La Isla de la Fantasía</h2></span>
-    </div>
-    <div class="ficha"><span>2023</span><span>Live session</span><span>Cueca, solo guitar</span><span>Valparaíso, Chile</span></div>
-    <dl class="creditos">
-      <dt>Author</dt><dd>Benito Núñez</dd>
-      <dt>Composer</dt><dd>Aliro Núñez</dd>
-      <dt>Guitar</dt><dd>Emmanuel Bermedo Labraña</dd>
-      <dt>Sound</dt><dd>Martín León</dd>
-      <dt>Video</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
+  </section>
 
 </main>
 
-<footer class="contacto-banda" id="contacto">
-  <p class="cb-texto">To request more information, email us directly.</p>
-  <a class="cb-mail" href="mailto:felipediazgalarce@gmail.com">info@deusexmachinafilms.art</a>
-  <p class="cb-links"><a href="tel:+436706523489">+43 670 652 3489</a><a href="https://wa.me/436706523489" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/felipe-d%C3%ADaz-galarce-96b893441/" target="_blank" rel="noopener">LinkedIn</a></p>
-  <p class="cb-pie">© <span id="year">2026</span> dEUSeXmACHINA Films — Chile · Austria</p>
-</footer>
-<script src="../script.js?v=149"></script>
-<script data-goatcounter="https://deusexmachinafilms.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<span class="cursor-play" id="cursor-play" aria-hidden="true">play</span>
+<div class="sala" id="sala" role="dialog" aria-label="Music video">
+  <p class="quien" id="quien"></p>
+  <button class="cerrar" id="cerrar">close ×</button>
+  <span class="girar" aria-hidden="true"><b>↻</b> turn your phone</span>
+  <div class="rep pausado" id="rep"><div id="yt"></div><div class="tapa"></div>
+    <div class="controles"><button id="pp">play</button><span class="tiempo" id="tiempo">0:00</span><div class="barra" id="barra"><i></i></div><button id="son">sound off</button></div>
+  </div>
+</div>
+
+<script>
+(async function(){
+  const PR=await fetch('../assets/laureles/proporciones.json').then(r=>r.json());
+  /* Los 7 videoclips, con los mismos datos y créditos de la página actual del sitio */
+  const V=[
+    {id:'oliver',img:'oliver',yt:'9D0kX6MR5pw',artista:'Oliver Aron',titulo:'Mystery',datos:['2025','Chile — Netherlands','Filmed in the Netherlands'],
+     cred:[['Direction','Oliver Haron Orellana'],['Director of photography','Felipe Díaz Galarce'],['Edit','Dylan Connor Haigh, Oliver Haron Orellana & Felipe Díaz Galarce'],['Color','Bart Versluis'],['Music written by','Oliver Haron Orellana Galarce & Teun Polderman'],['Produced and mixed by','Jara de Werd'],['Mastered by','Luca Vincent']]},
+    {id:'sol',img:'sol',yt:'TUz3l6raE_Q',artista:'Sol Bustamante',titulo:'Ni un día más',alt:'Not One More Day',datos:['2025','Valparaíso, Chile'],
+     cred:[['Direction, production & script','Milca Galea'],['Art direction','Sol Bustamante'],['Art design, set design & lighting','Leonardo Retamal'],['Costume design & making','Estelita creaciones (Waleska Vilchez)'],['Creative assistance & set elements','Torian Ochoa'],['Set elements','Camila Nuñez'],['Cinematography & editing','Felipe Díaz Galarce'],['Image post-production','dEUS eX mACHINA films'],['Music production','Guido Nisenson'],['Special thanks','Florería Mery, María Illanes & Alejandra Retamal'],['Transport','Ingrid Flores']]},
+    {id:'ivolier',img:'cruza',yt:'bd5ZEKltWM4',artista:'Ivolier',titulo:'Cruza mis cielos',alt:'Cross My Skies',datos:['2025'],
+     cred:[['Direction','Ivolier & Felipe Díaz Galarce'],['Production','Renzo Bafico, Ivolier, dEUS eX mACHINA films'],['Script','Ivolier'],['Cast','Ivolier, Renzo Bafico, Katherine Miller, Natalia Letelier'],['Cinematography','Felipe Díaz Galarce'],['Drone','Kev Thomas'],['Art','Ivolier, Dominique Paredes, Renzo Bafico'],['Make-up','Katherine Miller'],['Post-production','dEUS eX mACHINA films'],['Editing & color','Felipe Díaz Galarce'],['Thanks','Aníbal Aravena, Juan Tamayo, Luis Letelier, Daniela Sierra, Rocío Rivera, Cecilia Muñoz']]},
+    {id:'elias-andre',img:'miel',yt:'XGSSna10ifM',artista:'Elías André',titulo:'Bueno pa la miel',alt:'Honey Lover',datos:['2023','Valdivia, Chile'],
+     cred:[['Lyrics & music','Koleth Alegría'],['Art & performance','Elías André'],['Recording','Mike Van Der Westhizen'],['Mix & master','Diego Fernández'],['Video','Felipe Díaz Galarce']]},
+    {id:'al-aire',img:'alaire',yt:'lBKFxea5Bzg',artista:'SUBE',titulo:'Al aire el río',alt:'Into the Air, the River',datos:['2022'],
+     cred:[['A production by','Sube banda & dEUS eX mACHINA films'],['Producers','Amanda Mura, Felipe Díaz Galarce, Mariafernanda Altamirano Fernández'],['Direction','Felipe Díaz Galarce'],['Assistant director','Mariafernanda Altamirano Fernández'],['Script','Felipe Díaz Galarce, Amanda Mura, Mariafernanda Altamirano Fernández'],['Cast (Sube)','Elías Armijo, Amanda Mura, Valentina Gibert, Javiera Hunfan, Raúl Moya, Pedro Salgado, Vicente Verdugo'],['Art & jewelry','Américo Retamal, Cristian Muñoz'],['Art assistant','Eduardo Hinojosa'],['Nymph costumes','Gea the label'],['Make-up & hair','Camila Vidal, Jocelyn Olguín'],['Camera','Felipe Díaz Galarce, Mariafernanda Altamirano Fernández, Alvaro Matamala, Eduardo Hinojosa, Nico Durán'],['Editing & color','Felipe Díaz Galarce'],['VFX','Américo Retamal'],['Transport','Sebastián Rodriguez, Raúl Moya'],['Catering','Felipe Ovalle, Sebastián Rodriguez'],['Thanks','Antonio Altamirano, Daniela Orpiz, Camping La Ruca, Turba, Wayra Galland, Rodrigo Romero, Carol Roca, Aaron Romero, Martín Romero, Aníbal Aravena'],['Funded by','Fondo de las Culturas, las Artes y el Patrimonio']],
+     lau:[['ficaa-2021','Winner — Animal & Environmental',1],['aqp-2021','Official Selection — AQP Festival — Peru · 2021'],['cinelebu-2022','Official Selection — Cinelebu — Chile · 2022']]},
+    {id:'ramato',img:'ramato',yt:'PRqKwPvexO4',artista:'SUBE',titulo:'Ramato',datos:['2019','Valparaíso, Chile'],
+     cred:[['Music & lyrics','Amanda Mura'],['Performed by','SUBE'],['Dancers','Belén Silva Mena, Catalina Bialoskorski González, Carla Ojeda Ramos, Igor Pezo Rivera, Felipe Valenzuela, Paula Ojeda Ramos'],['Realization','David Legue / Felipe Díaz Galarce'],['Idea & choreographic direction','David Legue'],['Cinematography & editing','Felipe Díaz Galarce'],['Camera','Felipe Díaz Galarce, Wayra Galland Carbo, Mariafernanda Altamirano Fernández'],['Camera assistant','Eduardo Hinojosa'],['Editing','Felipe Díaz Galarce / David Legue'],['Production','David Legue']],
+     lau:[['biobiocine-2019','Official Selection — BioBioCine — Chile · 2019'],['encuentro-danza-pichilemu-2021','Official Selection — Festival Encuentro Danza Pichilemu — Chile · 2021']]},
+    {id:'emmanuel-bermedo',img:'cine-emmanuel-bermedo',yt:'cpL0GnUzUOU',artista:'Emmanuel Bermedo',titulo:'La Isla de la Fantasía',datos:['2023','Live session','Cueca, solo guitar','Valparaíso, Chile'],
+     cred:[['Author','Benito Núñez'],['Composer','Aliro Núñez'],['Guitar','Emmanuel Bermedo Labraña'],['Sound','Martín León'],['Video','Felipe Díaz Galarce']]}
+  ];
+  const clip={oliver:'../video/home/oliver.mp4',sol:'../assets/clips/sol-v2.mp4',ivolier:'../video/home/cruza.mp4','elias-andre':'../video/home/miel.mp4',
+    'al-aire':'../assets/clips/alaire-v3.mp4',ramato:'../video/home/ramato.mp4','emmanuel-bermedo':'../video/home/bermedo.mp4'};
+  const sobre=(v,conClip)=>`<div class="sobre"><img src="../img/${v.img}.jpg?v=2" alt="">${conClip?`<video class="clip" muted loop playsinline preload="none" data-src="${clip[v.id]}"></video>`:''}<div class="txt"><small>${v.artista}</small><b>${v.titulo}</b></div></div>`;
+  const fila=document.getElementById('fila'), portada=document.getElementById('portada'), pimg=document.getElementById('portada-img'), ficha=document.getElementById('ficha');
+  const discos=V.map((v,i)=>`<button data-i="${i}" aria-label="${v.artista} — ${v.titulo}">${sobre(v,true)}</button>`).join('');
+  fila.innerHTML=`<div class="pista-discos">${discos}${discos}</div>`;
+  /* Todas las portadas de la cinta se reproducen: 4,5 s de cada video, en bucle */
+  fila.querySelectorAll('video.clip').forEach(c=>{ c.muted=true; c.src=c.dataset.src; c.preload='auto';
+    c.addEventListener('playing',()=>c.classList.add('listo')); c.addEventListener('timeupdate',()=>{  }); c.play().catch(()=>{}); });
+  const botones=[...fila.querySelectorAll('button')];
+  /* Al posar el cursor: el disco se levanta y reproduce su fragmento */
+  /* (ya no depende del cursor: todas corren siempre) */
+  let actual=-1;
+
+  /* Si los créditos no caben dentro de la portada, la letra se achica un poco (nunca menos de 10 px) */
+  function ajustar(){
+    const m=document.querySelector('.portada .marco'), dl=document.querySelector('.sobre-datos .der dl'); if(!dl||innerWidth<=900)return;
+    let t=12.5; dl.style.fontSize='';
+    const sale=()=>[...dl.children].some(x=>x.getBoundingClientRect().bottom>m.getBoundingClientRect().bottom-20);
+    while(sale()&&t>10){ t-=.5; dl.style.fontSize=t+'px'; }
+  }
+  addEventListener('resize',()=>requestAnimationFrame(ajustar));
+  pimg.addEventListener('load',()=>requestAnimationFrame(ajustar));
+  function mostrar(i,suave){
+    const v=V[i];
+    const pintar=()=>{
+      pimg.onload=()=>document.querySelector('.portada .marco').style.setProperty('--r',(pimg.naturalWidth/pimg.naturalHeight).toFixed(4)); pimg.src=`../img/${v.img}.jpg?v=2`; pimg.alt=`${v.artista} — ${v.titulo}`;
+      const nc=2;
+      ficha.innerHTML=`<div class="izq"><p class="artista">${v.artista}</p><h2>${v.titulo}</h2>${v.alt?`<p class="alt">${v.alt}</p>`:''}
+        <div class="datos">${v.datos.map(d=>`<span>${d}</span>`).join('')}</div></div>
+        <div class="der">
+        ${v.lau?`<div class="laureles">${v.lau.map(([p,t,g])=>`<i class="laurel${g?' premio':''}" title="${t}" style="--src:url(../assets/laureles/${p}.png);width:${Math.min(140,Math.round(54*(PR[p]||1.5)))}px"></i>`).join('')}</div>`:''}
+        <dl style="--cols:${nc}">${v.cred.map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl></div>`;
+      portada.classList.remove('cambia');
+      requestAnimationFrame(ajustar);
+    };
+    botones.forEach(b=>b.classList.toggle('elegido',+b.dataset.i===i));
+    actual=i;
+    if(suave){ portada.classList.add('cambia'); setTimeout(pintar,420); } else pintar();
+  }
+  botones.forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; const r=portada.getBoundingClientRect(); if(r.top<70||r.bottom>innerHeight) scrollTo({top:scrollY+r.top-80,behavior:'smooth'}); mostrar(i,true); });
+  portada.onclick=()=>actual>=0&&abrir(actual);
+  const h=V.findIndex(v=>'#'+v.id===location.hash); mostrar(h>=0?h:0,false);
+  if(h>=0) requestAnimationFrame(()=>scrollTo({top:portada.getBoundingClientRect().top+scrollY-90}));
+
+  /* Cursor "play" sobre toda la portada */
+  const cp=document.getElementById('cursor-play');
+  portada.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; cp.classList.add('on'); });
+  portada.addEventListener('mouseleave',()=>cp.classList.remove('on'));
+
+  /* Reproductor propio sobre YouTube, en negro */
+  const sala=document.getElementById('sala'), rep=document.getElementById('rep'), pp=document.getElementById('pp'), son=document.getElementById('son'),
+        barra=document.getElementById('barra'), tiempo=document.getElementById('tiempo');
+  const fmt=s=>{s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  let yt=null, sonando=false, mudo=false;
+  const estado=s=>{ sonando=s; rep.classList.toggle('pausado',!s); pp.textContent=s?'pause':'play'; };
+  const api=new Promise(r=>{ window.onYouTubeIframeAPIReady=r; const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
+  async function abrir(i){
+    const v=V[i]; document.getElementById('quien').innerHTML=`<b>${v.titulo}</b>${v.artista}`;
+    sala.classList.add('abierta'); document.body.style.overflow='hidden';
+    if(matchMedia('(max-width:900px)').matches){ const g=sala.querySelector('.girar'); g.style.animation='none'; void g.offsetWidth; g.style.animation='';
+      try{ sala.requestFullscreen&&sala.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{}); }catch(e){} } document.getElementById('cursor-play').classList.remove('on');
+    await api;
+    if(yt){ yt.loadVideoById(v.yt); return; }
+    yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:v.yt,
+      playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0},
+      events:{onStateChange:e=>{ if(e.data===1)estado(true); if(e.data===2||e.data===0)estado(false); }}});
+  }
+  function cerrar(){ try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} yt&&yt.stopVideo&&yt.stopVideo(); estado(false); sala.classList.remove('abierta'); document.body.style.overflow=''; }
+  const alternar=()=>{ if(!yt)return; sonando?yt.pauseVideo():yt.playVideo(); };
+  rep.querySelector('.tapa').onclick=alternar; pp.onclick=alternar;
+  son.onclick=()=>{ mudo=!mudo; mudo?yt.mute():yt.unMute(); son.textContent=mudo?'sound on':'sound off'; };
+  barra.onclick=e=>{ if(!yt)return; const r=barra.getBoundingClientRect(); yt.seekTo((e.clientX-r.left)/r.width*yt.getDuration(),true); };
+  setInterval(()=>{ if(!yt||!yt.getDuration)return; const t=yt.getCurrentTime(), d=yt.getDuration(); if(d){ barra.firstElementChild.style.width=(t/d*100)+'%'; tiempo.textContent=fmt(t)+' / '+fmt(d);} },400);
+  document.getElementById('cerrar').onclick=cerrar;
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&sala.classList.contains('abierta'))cerrar(); });
+
+  /* Menú del celular */
+  const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
+
+  /* Transición de llegada y de vuelta */
+  const telon=document.querySelector('.telon');
+  setTimeout(()=>{ telon.className='telon sale'; },80);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]'); if(!a||!/^(?!https?:|mailto:|tel:|#)/.test(a.getAttribute('href')))return;
+    e.preventDefault(); telon.className='telon'; void telon.offsetWidth; telon.classList.add('entra'); setTimeout(()=>location.href=a.href,750);
+  });
+  addEventListener('pageshow',e=>{ if(e.persisted) telon.className='telon sale'; });
+})();
+</script>
 </body>
 </html>

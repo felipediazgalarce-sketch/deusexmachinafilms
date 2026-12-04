@@ -1,25 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>dEUSeXmACHINA films — Experimental documentary &amp; hybrid fiction</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dEUS eX mACHINA films — Experimental documentary &amp; hybrid fiction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eeecea; --negro:#0a0a0a; --blanco:#f7f6f3; --verde:#0aa1b8; --verde-claro:#4fd3e6;
+  --font:"Jost",-apple-system,BlinkMacSystemFont,"Futura",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--negro);color:var(--blanco);font-family:var(--font);font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* Logo nuevo (cuatro líneas) como máscara: se pinta del color que se quiera */
+.logo{display:block;aspect-ratio:489.5/322.34;background:currentColor;
+  -webkit-mask:url(assets/logo.svg) center/contain no-repeat;mask:url(assets/logo.svg) center/contain no-repeat}
+
+/* Cabecera: logo arriba a la izquierda, como en todo el sitio */
+.cab{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;
+  color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35);transition:color .3s}
+.cab.clara{color:var(--negro);text-shadow:none}
+.cab .logo{height:48px;width:auto;transition:background-color .25s}
+.cab .logo:hover{background-color:var(--verde)}
+.cab nav a{transition:color .2s}
+.cab nav a:hover{color:var(--verde-claro)}
+.cab.clara nav a:hover{color:var(--verde)}
+.cab.sobre-verde nav a:hover,.cab.sobre-verde .logo:hover{color:var(--blanco);background-color:var(--blanco)}
+.cab nav{display:flex;gap:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.cab nav .idiomas{margin-left:14px;opacity:.75}
+
+/* Paneles que se superponen al bajar */
+.panel{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:#000}
+.panel>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6));pointer-events:none}
+.velo.der{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6)),linear-gradient(270deg,rgba(0,0,0,.45),rgba(0,0,0,0) 35%)}
+
+/* Ficha de cada obra (abajo a la izquierda) */
+.ficha{position:absolute;left:0;bottom:0;padding:0 28px 28px;max-width:76%}
+.ficha .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin-bottom:8px;opacity:.92}
+.ficha h3{font-weight:500;letter-spacing:-.045em;line-height:.86;font-size:clamp(54px,11vw,180px)}
+.ficha .original{font-size:15px;margin-top:10px;opacity:.85}
+.ficha .ver:hover,.cinta .rotulo a:hover{color:var(--verde-claro)}
+.cinta:not(.oscura):not(.verde) .rotulo a:hover{color:var(--verde)}
+.ficha h3{transition:color .3s}
+.ficha h3{cursor:pointer}
+.ficha h3:hover{color:var(--verde-claro)}
+.ficha .ver{display:inline-block;transition:color .2s;margin-top:10px;font-family:'Caveat',cursive;font-weight:600;font-size:34px;line-height:1}
+
+/* Laureles: a la derecha, en vertical (una o dos columnas) */
+.laureles{position:absolute;right:28px;top:96px;bottom:28px;display:grid;grid-auto-flow:column;align-content:center;justify-content:end;gap:10px 18px}
+.laurel{display:block;background:var(--blanco);transform:scale(var(--s,1));
+  -webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;mask-mode:luminance}
+.laurel.verde{background:var(--verde-claro)}
+
+/* Etiqueta ESTRENO en diagonal */
+.estreno{position:absolute;top:79px;right:-70px;z-index:3;width:340px;transform:rotate(45deg);background:var(--verde);color:var(--blanco);
+  text-align:center;font-weight:500;font-size:16px;letter-spacing:.34em;padding:12px 0;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.panel.con-estreno .laureles{top:210px}
+
+/* Dos mitades (Performing Arts y Work in progress) */
+.mitades{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.mitad{position:relative;overflow:hidden;border-left:1px solid rgba(255,255,255,.15)}
+.mitad:first-child{border-left:0}
+.mitad>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mitad .ficha{max-width:100%}
+.mitad .ficha h3{font-size:clamp(40px,6vw,104px)}
+
+.panel[data-href],.siete a{cursor:pointer}
+.cinta.sin-pista{padding-bottom:6px}
+.pronto>video{opacity:0;transition:opacity .6s}
+.pronto>video.activo{opacity:1}
+.pronto-barras{position:absolute;left:28px;right:28px;top:96px;z-index:3;display:flex;gap:6px}
+.pronto-barras i{flex:1;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.pronto-barras i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:left}
+
+/* Cinta de sección (va antes de sus obras) */
+.cinta{position:relative;z-index:2;background:var(--bg);color:var(--negro);padding:92px 0 30px;overflow:hidden}
+.cinta.oscura{background:var(--negro);color:var(--blanco);border-top:1px solid #222}
+.cinta.verde{background:var(--verde);color:var(--negro)}
+.cinta.verde .rotulo a:hover,.cinta.verde .pista a:hover b{color:var(--blanco)}
+.cinta.letras-verdes{color:var(--verde-claro)}
+.cinta.oscura.letras-verdes .rotulo a:hover,.cinta.oscura.letras-verdes .pista a:hover b{color:var(--blanco)}
+.cinta.blanca{background:var(--blanco);color:var(--negro)}
+.cinta.session .rotulo h2{font-family:'Caveat',cursive;font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(40px,4.6vw,68px)}
+.cinta.session .rotulo h2 small{font-family:var(--font)}
+.cinta.session .siete span{color:var(--blanco)}
+.cinta .rotulo{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:0 28px 18px}
+.cinta .rotulo h2{font-weight:200;letter-spacing:.06em;font-size:clamp(28px,3.4vw,52px);text-transform:uppercase}
+.cinta .rotulo h2 small{font-weight:300;font-size:.5em;letter-spacing:.02em;text-transform:none;margin-left:14px;opacity:.7}
+.cinta .rotulo h2 a.ir{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;padding:0;transition:color .2s}
+.cinta .rotulo h2 a.ir:hover{color:var(--verde-claro)}
+.cinta.blanca .rotulo h2 a.ir:hover{color:var(--verde)}
+.cinta.verde .rotulo h2 a.ir:hover,.cinta.letras-verdes .rotulo h2 a.ir:hover{color:var(--blanco)}
+.cinta .rotulo>a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px;white-space:nowrap}
+.pista{display:flex;gap:18px;width:max-content;will-change:transform;touch-action:pan-y}
+.pista a{display:block;width:230px;flex:none}
+.pista img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;transition:filter .3s,transform .3s;filter:grayscale(.35)}
+.pista a:hover img{filter:none;transform:translateY(-3px)}
+.pista a:hover b{color:var(--verde)}
+.cinta.oscura .pista a:hover b,.siete a:hover b{color:var(--verde-claro)}
+.cinta.session .siete a:hover b{color:var(--verde-claro)}
+.pista b{transition:color .2s;display:block;font-weight:500;font-size:14px;margin-top:9px;line-height:1.25}
+.pista small{display:block;font-size:12px;opacity:.6;margin-top:2px}
+@keyframes correr{to{transform:translateX(-50%)}}
+
+/* The Session: solo la banda, con 7 videos reproduciéndose a la vez */
+.cinta.session{padding-bottom:40px}
+.siete{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:0 28px}
+.siete a{position:relative;aspect-ratio:4/5;overflow:hidden;background:#111;display:block}
+.siete video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.siete span{position:absolute;left:10px;bottom:8px;font-size:12px;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.siete span b{display:block;font-weight:500;font-size:14px}
+
+/* Cierre */
+.cierre{position:relative;z-index:2;background:var(--negro);padding:110px 28px 40px;border-top:1px solid #222}
+.pie-final{padding-top:50px}
+.pie-final .cols{margin-top:0}
+.pie-final>.logo{width:min(40vw,380px);color:var(--verde)}
+.pie-final p{font-size:clamp(20px,2.4vw,32px);line-height:1.3;max-width:900px;margin-top:40px}
+.rotulo-cierre{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:28px}
+.rotulo-cierre h2{font-weight:500;letter-spacing:-.03em;font-size:clamp(28px,3.4vw,52px);text-transform:uppercase}
+.rotulo-cierre a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px;white-space:nowrap;transition:color .2s}
+.rotulo-cierre a:hover,.contacto a:hover{color:var(--verde-claro)}
+.cierre.claro{background:var(--bg);color:var(--negro);border-top:0}
+.cierre.verde{background:var(--verde);color:var(--negro);border-top:0}
+.cierre.verde .rotulo-cierre a:hover{color:var(--blanco)}
+.aliados-sec .aliados img{filter:invert(1)}
+.cierre.claro .rotulo-cierre a:hover{color:var(--verde)}
+.rotulo-cierre h2 .nombre{text-transform:none}
+.about-txt{max-width:900px;font-size:17px;line-height:1.6}
+.about-txt p+p{margin-top:14px}
+.about-txt .lead{font-size:clamp(22px,2.4vw,32px);line-height:1.3}
+.about-txt strong{font-weight:500}
+.aliados-sec{padding-top:70px;padding-left:0;padding-right:0;overflow:hidden}
+.aliados-sec .rotulo-cierre{padding:0 28px}
+.aliados{list-style:none;display:flex;align-items:center;gap:80px;width:max-content;animation:correr 40s linear infinite}
+.aliados img{display:block;height:80px;width:auto;opacity:.62;transition:opacity .3s}
+.aliados li:hover img{opacity:1}
+.aliados img[src*="algarrobo"]{height:58px}
+.aliados img[src*="redonda"]{height:92px}
+.contacto{position:relative;z-index:2;background:var(--negro);border-top:1px solid #222;padding:70px 28px 40px;text-align:center}
+.contacto p{font-size:15px;opacity:.85}
+.contacto .mail{display:inline-block;font-size:clamp(24px,3.4vw,46px);font-weight:500;letter-spacing:-.02em;margin:12px 0 18px;transition:color .2s}
+.contacto .links{display:flex;justify-content:center;gap:26px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.contacto .links a{transition:color .2s}
+.contacto .pie{margin-top:36px;font-size:12px;opacity:.55}
+.cierre .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;font-size:13px;line-height:1.9;border-top:1px solid #2a2a2a;padding-top:24px}
+.cierre .cols b{display:block;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8d8984;margin-bottom:6px}
+
+/* Transición: la página entra desde la derecha con el logo en el color de la sección */
+.telon{position:fixed;inset:0;z-index:100;display:grid;place-items:center;transform:translateX(100%);pointer-events:none}
+.telon .logo{width:min(40vw,46vh,440px)}
+.telon.entra{transition:transform .7s cubic-bezier(.77,0,.18,1);transform:translateX(0)}
+.telon[data-sec=short]{background:var(--negro)} .telon[data-sec=short] .logo{color:var(--verde)}
+.telon[data-sec=music]{background:var(--verde)} .telon[data-sec=music] .logo{color:var(--negro)}
+.telon[data-sec=arts]{background:var(--negro)} .telon[data-sec=arts] .logo{color:var(--blanco)}
+.telon[data-sec=wip]{background:var(--blanco)} .telon[data-sec=wip] .logo{color:var(--verde)}
+.telon[data-sec=session]{background:var(--verde)} .telon[data-sec=session] .logo{color:var(--blanco)}
+
+.menu-btn{display:none;font-family:'Caveat',cursive;font-size:28px;line-height:1;background:none;border:0;color:inherit;cursor:pointer}
+.menu-movil{position:fixed;inset:0;z-index:45;background:var(--negro);display:none;flex-direction:column;justify-content:center;gap:18px;padding:0 24px}
+.menu-movil.abierto{display:flex}
+.cab.menu-abierto{color:var(--blanco)!important}
+.menu-movil a{font-size:34px;font-weight:500;letter-spacing:-.02em;color:var(--blanco)}
+.menu-movil a:hover{color:var(--verde-claro)}
+.menu-movil span{margin-top:20px;font-size:13px;letter-spacing:.1em;color:var(--blanco);opacity:.7}
+.aviso{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--verde);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:20px}
+
+@media (max-width:900px){
+  .cab{padding:14px 16px}
+  .cab .logo{height:38px}
+  .cab nav{display:none}
+  .menu-btn{display:block}
+  /* El panel se ajusta al alto del video y el título va debajo */
+  .panel{height:auto;min-height:0;display:flex;flex-direction:column;padding-top:74px}
+  .panel>video{position:relative;inset:auto;height:auto;width:100%;flex:none}
+  .velo{display:none}
+  .panel .ficha{position:relative;padding:18px 16px 30px}
+  .ficha h3{font-size:clamp(44px,13vw,80px)}
+  .ficha{max-width:100%;padding:0 16px 22px}
+  .laureles{position:relative;left:auto;right:auto;top:auto;bottom:auto;order:3;display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:flex-start;padding:0 16px 30px}
+  .panel.con-estreno .laureles{top:auto}
+  .mitades{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .mitad{border-left:0;border-top:1px solid rgba(255,255,255,.15)}
+  .cinta .rotulo{padding:0 16px 16px;flex-wrap:wrap}
+  .pista a{width:170px}
+  .siete{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px}
+  .siete a{flex:0 0 52vw;scroll-snap-align:start}
+  .cierre{padding:80px 16px 32px}
+  .cierre .cols{grid-template-columns:1fr 1fr}
+  .estreno{top:70px;right:-84px;font-size:12px}
+  .cinta{padding-top:70px}
+  /* Coming Soon: los 4 videos superpuestos en un mismo cuadro 16:9, sin recortar */
+  .pronto>video{position:absolute;top:74px;left:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
+  .pronto>video.activo{position:relative;top:auto}
+  .pronto-barras{left:16px;right:16px;top:86px}
+}
+@media (prefers-reduced-motion:reduce){ .pista{animation:none} .telon.entra{transition:none} }
+</style>
 <meta name="description" content="Production house founded by Felipe Díaz Galarce, based between Chile and Austria. Experimental documentary, hybrid fiction, dance film and music videos, screened at international film festivals.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#0aa1b8">
 <link rel="canonical" href="https://deusexmachinafilms.art/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="dEUSeXmACHINA films">
+<meta property="og:title" content="dEUS eX mACHINA films">
 <meta property="og:description" content="Experimental documentary and hybrid fiction from Chile and Austria.">
 <meta property="og:url" content="https://deusexmachinafilms.art/">
 <meta property="og:image" content="https://deusexmachinafilms.art/img/corazon.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,700;1,300&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=148">
 <style>
   .hero{padding-top:100px; background:#000;}
   .hero .ratio{padding-top:56.25%;}
@@ -30,330 +223,400 @@
     padding:7px 11px; line-height:1.3;}
   @media (max-width:860px){ .hero{padding-top:75px;} .hero-caption{padding:0 0 30px; flex-wrap:nowrap; gap:6px;} .hero-caption span{font-size:.4rem; letter-spacing:.08em; padding:3px 5px; white-space:nowrap;} }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "dEUSeXmACHINA films", "alternateName": "dEUSeXmACHINAfilms", "url": "https://deusexmachinafilms.art/", "logo": "https://deusexmachinafilms.art/img/logo-oscuro.png", "email": "info@deusexmachinafilms.art", "foundingDate": "2018", "description": "Film production: dance film, experimental and hybrid documentary, and music videos.", "address": {"@type": "PostalAddress", "addressLocality": "Klagenfurt am Wörthersee", "addressRegion": "Kärnten", "addressCountry": "AT"}, "areaServed": ["Klagenfurt am Wörthersee", "Kärnten", "Österreich", "Chile"], "founder": {"@type": "Person", "name": "Felipe Díaz Galarce", "jobTitle": "Director", "url": "https://felipediazgalarce.com"}, "sameAs": ["https://www.instagram.com/deusexmachinafilms/", "https://felipediazgalarce.com"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "dEUS eX mACHINA films", "alternateName": "dEUS eX mACHINA films", "url": "https://deusexmachinafilms.art/", "logo": "https://deusexmachinafilms.art/img/logo-oscuro.png", "email": "info@deusexmachinafilms.art", "foundingDate": "2018", "description": "Film production: dance film, experimental and hybrid documentary, and music videos.", "address": {"@type": "PostalAddress", "addressLocality": "Klagenfurt am Wörthersee", "addressRegion": "Kärnten", "addressCountry": "AT"}, "areaServed": ["Klagenfurt am Wörthersee", "Kärnten", "Österreich", "Chile"], "founder": {"@type": "Person", "name": "Felipe Díaz Galarce", "jobTitle": "Director", "url": "https://felipediazgalarce.com"}, "sameAs": ["https://www.instagram.com/deusexmachinafilms/", "https://felipediazgalarce.com"]}</script>
 <link rel="alternate" hreflang="en" href="https://deusexmachinafilms.art/">
 <link rel="alternate" hreflang="es" href="https://deusexmachinafilms.art/es/">
 <link rel="alternate" hreflang="de" href="https://deusexmachinafilms.art/de/">
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/">
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
 
-<header>
-  <a class="logo" href="./" aria-label="dEUSeXmACHINA films — home">
-    <img src="img/logo-cabecera.png" alt="dEUSeXmACHINA films" width="300" height="198"><img class="logo-hover" src="img/logo-cabecera-verde.png" alt="" aria-hidden="true" width="300" height="198">
-  </a>
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <nav id="menu">
-    <ul>
-      <li><a class="actual" href="./">Home</a></li>
-      <li><a href="short-films/">Short Films</a></li>
-      <li><a href="music-video/">Music Video</a></li>
-      <li><a href="collaborations/">Performing Arts</a></li>
-      <li><a href="the-session/">The Session</a></li>
-      <li><a href="work-in-progress/">Work in progress</a></li>
-      <li><a href="about-us/">About US</a></li>
-      <li><span class="idioma" role="group" aria-label="Language / Idioma / Sprache"><button type="button" class="bandera-btn" data-lang="en" lang="en" title="English">EN</button><button type="button" class="bandera-btn" data-lang="es" lang="es" title="Español">ES</button><button type="button" class="bandera-btn" data-lang="de" lang="de" title="Deutsch">DE</button></span></li>
-    </ul>
+<div class="telon" aria-hidden="true"><span class="logo"></span></div>
+
+<header class="cab">
+  <a href="#" class="logo" aria-label="dEUS eX mACHINA films, home"></a>
+  <nav aria-label="Main">
+    <a href="short-films/" data-sec="short">Short Films</a>
+    <a href="music-video/" data-sec="music">Music Video</a>
+    <a href="collaborations/" data-sec="arts">Performing Arts</a>
+    <a href="work-in-progress/" data-sec="wip">Coming Soon</a>
+    <a href="the-session/" data-sec="session">The Session</a>
+    <a href="about-us/">About</a>
+    <span class="idiomas"><a href="/" lang="en">EN</a> · <a href="/es/" lang="es">ES</a> · <a href="/de/" lang="de">DE</a></span>
   </nav>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-movil">menu</button>
 </header>
 
-<div class="hero">
-  <div class="ratio reel">
-    <video autoplay muted loop playsinline preload="auto"
-           poster="img/reel-poster.jpg" aria-label="dEUSeXmACHINA films reel">
-      <source src="img/reel-movil.mp4" type="video/mp4" media="(max-width: 768px)">
-      <source src="img/reel.mp4" type="video/mp4">
-    </video>
+<nav class="menu-movil" id="menu-movil" aria-label="Main">
+  <a href="short-films/" data-sec="short">Short Films</a>
+  <a href="music-video/" data-sec="music">Music Video</a>
+  <a href="collaborations/" data-sec="arts">Performing Arts</a>
+  <a href="work-in-progress/" data-sec="wip">Coming Soon</a>
+  <a href="the-session/" data-sec="session">The Session</a>
+  <a href="about-us/">About</a>
+  <span>EN · ES · DE</span>
+</nav>
+
+<main>
+
+<!-- REEL -->
+<section class="panel">
+  <video autoplay muted loop playsinline poster="img/reel-poster.jpg"><source src="assets/reel-1080.mp4" type="video/mp4"></video>
+</section>
+
+<!-- SHORT FILMS: cinta, luego el estreno y las otras 3 -->
+<section class="cinta blanca" data-lista="short">
+  <div class="rotulo"><h2><a class="ir" href="short-films/" data-sec="short">Short Films</a></h2><a href="short-films/" data-sec="short">See all →</a></div>
+  <div class="pista" style="--dur:60s"></div>
+</section>
+
+<section class="panel con-estreno">
+  <video autoplay muted loop playsinline poster="img/perspectiva.jpg"><source src="assets/clips/perspectiva-v2.mp4" type="video/mp4"></video>
+  <div class="velo der"></div>
+  <div class="estreno">PREMIERE</div>
+  <div class="ficha">
+    <p class="meta">Essay documentary — Dance · Chile — China · 2026 · 8:21</p>
+    <h3>The Perspective<br>of Encounter</h3>
+    <p class="original">La perspectiva del encuentro</p>
+    <a class="ver" href="short-films/#perspectiva" data-sec="short">play</a>
   </div>
-  <div class="hero-caption"><span>Dance · Music · Stage · Documentary films</span><span>Based in Austria · Chile</span></div>
-</div>
-
-<main id="main">
-
-  <!-- ============ SHORT FILMS ============ -->
-  <section id="short-films">
-    <div class="sec-head">
-      <span class="acto" aria-hidden="true">I</span><h2>Short Films</h2><span class="count">09</span>
-      <a class="ver" href="short-films/">See all ↗</a>
-    </div>
-    <div class="portadas">
-      <a class="portada" href="short-films/#perspectiva">
-        <span class="ratio"><img src="img/perspectiva.jpg?v=2" alt="La perspectiva del encuentro" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/perspectiva.mp4?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos linea" aria-label="Festivals"><span class="sello sello-img" role="img" aria-label="6° Festival MAGMA 2026 — Danza Contemporánea" style="--laurel:url(img/laureles/magma-2026.png?v=2);aspect-ratio:655/240"></span></span><span class="marco"><span class="marco-tipo">Trailer</span><h3>The Perspective of Encounter</h3></span></span>
-      </a>
-      <a class="portada" href="short-films/#corazon">
-        <span class="ratio"><img src="img/corazon.jpg?v=2" alt="El corazón no es una bomba" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/corazon.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos linea" aria-label="Festivals"><span class="sello sello-img" role="img" aria-label="Official Selection — Cine y Derechos Humanos" style="--laurel:url(img/laureles/barcelona-2025.png);aspect-ratio:370/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — InShadow" style="--laurel:url(img/laureles/inshadow-2025.png);aspect-ratio:404/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — Mexico City Videodance" style="--laurel:url(img/laureles/mexico-2025.png);aspect-ratio:371/240"></span></span><span class="marco"><span class="marco-tipo">Trailer</span><h3>The Heart Is Not a Bomb</h3></span></span>
-      </a>
-      <a class="portada" href="short-films/#ecdisis-licuar">
-        <span class="ratio"><img src="img/licuar.jpg?v=2" alt="Ecdisis acciones para mudar de piel. Licuar" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/licuar.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos" aria-label="Festivals"><span class="sello"><span class="st"><em>Official Selection</em><b>Cine Bio-Bío</b><i>Chile</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Santiago a Mil</b><i>Chile</i></span></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h3>Ecdysis: Actions for Shedding Skin. Liquefy</h3></span></span>
-      </a>
-      <a class="portada" href="short-films/#morar">
-        <span class="ratio"><img src="img/morar.jpg?v=2" alt="Morar" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/morar.mp4?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos linea" aria-label="Festivals"><span class="sello premio sello-img" role="img" aria-label="Mention · Choreography — Movimiento Audiovisual" style="--laurel:url(img/laureles/movimiento-2023.png);aspect-ratio:370/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — Max Sir" style="--laurel:url(img/laureles/max-sir-2024.png);aspect-ratio:371/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — Bridges" style="--laurel:url(img/laureles/bridges-2023.png);aspect-ratio:371/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — Cuerpo Digital" style="--laurel:url(img/laureles/cuerpo-digital-2023.png);aspect-ratio:371/240"></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h3>To Dwell</h3></span></span>
-      </a>
-      <a class="portada" href="short-films/#ahora-somos-nosotres">
-        <span class="ratio"><img src="img/nosotres.jpg?v=2" alt="Ahora Somos Nosotres" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/nosotres.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos linea" aria-label="Festivals"><span class="sello premio sello-img" role="img" aria-label="Best Sound &amp; Music — Style, Experimental, Fashion Film Festival" style="--laurel:url(img/laureles/style-experimental-2023-best-sound.png);aspect-ratio:371/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — Style, Experimental, Fashion Film Festival" style="--laurel:url(img/laureles/style-experimental-2023.png);aspect-ratio:371/240"></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h3>Ahora Somos Nosotres</h3></span></span>
-      </a>
-      <a class="portada" href="short-films/#exploradores">
-        <span class="ratio"><img src="img/exploradores.jpg?v=2" alt="Exploradores de la Redonda" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/exploradores.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>Explorers of La Redonda</h3></span></span>
-      </a>
-      <a class="portada" href="short-films/#escape">
-        <span class="ratio"><img src="img/escape.jpg?v=2" alt="Escape" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/escape.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos" aria-label="Festivals"><span class="sello premio sello-img" role="img" aria-label="Honorable Mention — Mexico City Videodance" style="--laurel:url(img/laureles/mexico-2020-mencion.png);aspect-ratio:370/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — Bucharest Dance Film" style="--laurel:url(img/laureles/bucharest-2020.png);aspect-ratio:371/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — InShadow" style="--laurel:url(img/laureles/inshadow-2020.png);aspect-ratio:287/240"></span><span class="sello premio sello-img" role="img" aria-label="Finalist — Dance Camera West" style="--laurel:url(img/laureles/dance-camera-west-2021-finalist.png);aspect-ratio:370/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — LA Dance Shorts" style="--laurel:url(img/laureles/la-dance-shorts-2020.png);aspect-ratio:371/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — Screendance Miami" style="--laurel:url(img/laureles/screendance-miami-2021.png);aspect-ratio:453/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — CAPITOL Dance &amp; Cinema" style="--laurel:url(img/laureles/capitol-2020.png);aspect-ratio:371/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — Cascadia Dance &amp; Cinema" style="--laurel:url(img/laureles/cascadia-2020.png);aspect-ratio:371/240"></span><span class="sello"><span class="st"><em>Official Selection</em><b>Artes Mediales</b><i>Chile</i></span></span><span class="sello sello-img" role="img" aria-label="Official Selection — Fintdaz" style="--laurel:url(img/laureles/fintdaz-2020.png);aspect-ratio:371/240"></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h3>Escape</h3></span></span>
-      </a>
-      <a class="portada" href="short-films/#pandora">
-        <span class="ratio"><img src="img/pandora.jpg?v=2" alt="misoginia Pandora" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/pandora.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos largo" aria-label="Festivals"><span class="sello premio"><span class="st"><em>Best Film</em><b>Imagitari DJK Fest</b><i>Indonesia · 2018</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Iowa ScreenDance</b><i>United States</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Festival ABC</b><i>Spain</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Dança em Foco</b><i>Brazil</i></span></span><span class="sello sello-img" role="img" aria-label="Official Selection — Video Danza Chile" style="--laurel:url(img/laureles/fivc-2017.png);aspect-ratio:290/240"></span><span class="sello"><span class="st"><em>Official Selection</em><b>Cine Ituzaingó</b><i>Argentina</i></span></span><span class="sello sello-img" role="img" aria-label="Official Selection — Flexiff" style="--laurel:url(img/laureles/flexiff-2017.png);aspect-ratio:315/240"></span><span class="sello"><span class="st"><em>Official Selection</em><b>FIDIC Cocoa</b><i>Argentina</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Intermediaciones</b><i>Colombia</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>São Carlos Videodance</b><i>Brazil</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>La mida no importa</b><i>Spain</i></span></span><span class="sello sello-img" role="img" aria-label="Official Selection — Bugarte" style="--laurel:url(img/laureles/bugarte-2017.png);aspect-ratio:179/240"></span><span class="sello"><span class="st"><em>Official Selection</em><b>MiTS</b><i>Spain</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Sardinian Festival</b><i>Italy</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>CCPC</b><i>Costa Rica</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Bekraf Fest</b><i>Indonesia</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>FICESMI</b><i>Argentina</i></span></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h3>misoginia Pandora</h3></span></span>
-      </a>
-      <a class="portada" href="short-films/#eva">
-        <span class="ratio"><img src="img/eva.jpg" alt="misoginia EVA" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/eva.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos columna" aria-label="Festivals"><span class="sello"><span class="st"><em>Official Selection</em><b>Danzalborde</b><i>Chile · 2016</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>InVe</b><i>Chile · 2016</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Athens Video Dance Project</b><i>Greece · 2016</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>El Cruce</b><i>Argentina · 2016</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>LUMEN</b><i>Chile · 2016</i></span></span></span><span class="marco"><span class="marco-tipo">Teaser</span><h3>misoginia EVA</h3></span></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ MUSIC VIDEO ============ -->
-  <section id="music-video">
-    <div class="sec-head">
-      <span class="acto" aria-hidden="true">II</span><h2>music video</h2><span class="count">07</span>
-      <a class="ver" href="music-video/">See all ↗</a>
-    </div>
-    <div class="portadas">
-      <a class="portada" href="music-video/#oliver">
-        <span class="ratio"><img src="img/oliver.jpg?v=2" alt="Oliver Aron / Mystery" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/oliver.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>Oliver Aron / Mystery</h3></span></span>
-      </a>
-      <a class="portada" href="music-video/#ramato">
-        <span class="ratio"><img src="img/ramato.jpg?v=2" alt="SUBE / Ramato" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/ramato.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos" aria-label="Festivals"><span class="sello sello-img" role="img" aria-label="Official Selection — BioBioCine" style="--laurel:url(img/laureles/biobiocine-2019.png);aspect-ratio:271/240"></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h3>SUBE / Ramato</h3></span></span>
-      </a>
-      <a class="portada" href="music-video/#al-aire">
-        <span class="ratio"><img src="img/alaire.jpg?v=2" alt="SUBE / Al aire el río" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/alaire.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sellos" aria-label="Festivals"><span class="sello premio sello-img" role="img" aria-label="Winner — Animal &amp; Environmental" style="--laurel:url(img/laureles/ficaa-2021.png);aspect-ratio:262/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — AQP Festival" style="--laurel:url(img/laureles/aqp-2021.png);aspect-ratio:269/240"></span><span class="sello sello-img" role="img" aria-label="Official Selection — Cinelebu" style="--laurel:url(img/laureles/cinelebu-2022.png);aspect-ratio:628/240"></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h3>SUBE / Al aire el río</h3></span></span>
-      </a>
-      <a class="portada" href="music-video/#elias-andre">
-        <span class="ratio"><img src="img/miel.jpg?v=2" alt="Elías André / Bueno pa la miel" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/miel.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>Elías André / Bueno pa la miel</h3></span></span>
-      </a>
-      <a class="portada" href="music-video/#ivolier">
-        <span class="ratio"><img src="img/cruza.jpg?v=2" alt="IVOLIER / Cruza mis cielos" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/cruza.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>IVOLIER / Cruza mis cielos</h3></span></span>
-      </a>
-      <a class="portada" href="music-video/#sol">
-        <span class="ratio"><img src="img/sol.jpg?v=2" alt="Sol Bustamante / Ni un día más" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/sol.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>Sol Bustamante / Ni un día más</h3></span></span>
-      </a>
-      <a class="portada" href="music-video/#emmanuel-bermedo">
-        <span class="ratio"><img src="img/cine-emmanuel-bermedo.jpg?v=2" alt="EMMANUEL BERMEDO / La Isla de la Fantasía" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/bermedo.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>EMMANUEL BERMEDO / La Isla de la Fantasía</h3></span></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ CINEMATOGRAPHY ============ -->
-  <section id="cinematography">
-    <div class="sec-head">
-      <span class="acto" aria-hidden="true">III</span><h2>performing arts</h2><span class="count">10</span>
-      <a class="ver" href="collaborations/">See all ↗</a>
-    </div>
-    <div class="portadas">
-      <a class="portada" href="collaborations/#tibia">
-        <span class="ratio"><img src="img/cine-tibia.jpg?v=3" alt="TIBIA" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/tibia.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">View on Instagram</span><h3>TIBIA</h3></span></span>
-      </a>
-      <a class="portada" href="collaborations/#paisaje-loa">
-        <span class="ratio"><img src="img/cine-paisaje-loa.jpg?v=2" alt="PAISAJE LOA" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/paisaje-loa.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>PAISAJE LOA</h3></span></span>
-      </a>
-      <a class="portada" href="collaborations/#membrana">
-        <span class="ratio"><img src="img/cine-membrana.jpg?v=5" alt="MEMBRANA" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/membrana.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch the trailer</span><h3>MEMBRANA</h3></span></span>
-      </a>
-      <a class="portada" href="collaborations/#artidanza-2024">
-        <span class="ratio"><img src="img/cine-artidanza-2024.jpg?v=4" alt="Artidanza — Reel 2024" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/artidanza-2024.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>Artidanza — Reel 2024</h3></span></span>
-      </a>
-      <a class="portada" href="collaborations/#ecdisis-25">
-        <span class="ratio"><img src="img/cine-ecdisis-25.jpg?v=2" alt="Ecdysis: Action #25 for Shedding Skin" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/ecdisis-25.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>Ecdysis: Action #25 for Shedding Skin</h3></span></span>
-      </a>
-      <a class="portada" href="collaborations/#al-caer-la-noche">
-        <span class="ratio"><img src="img/cine-al-caer-la-noche.jpg?v=4" alt="Al Caer la Noche" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/al-caer-la-noche.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>Al Caer la Noche</h3></span></span>
-      </a>
-      <a class="portada" href="collaborations/#artidanza">
-        <span class="ratio"><img src="img/cine-artidanza.jpg?v=4" alt="Artidanza — Reel 2023" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/artidanza.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>Artidanza — Reel 2023</h3></span></span>
-      </a>
-      <a class="portada" href="collaborations/#pequenas-sessoes">
-        <span class="ratio"><img src="img/cine-pequenas-sessoes.jpg?v=2" alt="Mundomoebio at Festival Pequenas Sessões" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/pequenas-sessoes.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch the trailer</span><h3>Mundomoebio at Festival Pequenas Sessões</h3></span></span>
-      </a>
-      <a class="portada" href="collaborations/#fase0">
-        <span class="ratio"><img src="img/cine-fase0.jpg?v=2" alt="F.A.S.E. 0" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/fase0.mp4?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch now</span><h3>F.A.S.E. 0</h3></span></span>
-      </a>
-      <a class="portada" href="collaborations/#interrupted-story">
-        <span class="ratio"><img src="img/cine-interrupted-story.jpg?v=2" alt="Interrupted Story" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/interrupted-story.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Watch the trailer</span><h3>Interrupted Story</h3></span></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ WORK IN PROGRESS ============ -->
-  <section id="work-in-progress">
-    <div class="sec-head">
-      <span class="acto" aria-hidden="true">IV</span><h2>work in progress</h2><span class="count">03</span>
-      <a class="ver" href="work-in-progress/">See all ↗</a>
-    </div>
-    <div class="portadas">
-      <a class="portada" href="work-in-progress/#helix">
-        <span class="ratio"><img src="img/helix.jpg?v=2" alt="Helix Evolution" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/helix.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tarjeta-cc"><img src="img/catalogo/cinemachile-2025-ficcion-mini.jpg" alt="CinemaChile · New Chilean Films 2025 · Fiction short films" width="640" height="320"></span><span class="marco"><span class="marco-tipo">Trailer</span><h3>Helix Evolution</h3></span></span>
-      </a>
-      <a class="portada" href="work-in-progress/#venus">
-        <span class="ratio"><img src="img/venus.jpg?v=4" alt="Venus in Vitro" loading="lazy" width="1920" height="1080"><video class="ses-bucle" src="video/home/venus.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="marco"><span class="marco-tipo">Work in progress</span><h3>Venus in Vitro</h3></span></span>
-      </a>
-      <a class="portada" href="work-in-progress/#amateurs">
-        <span class="ratio"><img src="img/amateurs.jpg?v=2" alt="Amateurs" loading="lazy" width="1280" height="610"><video class="ses-bucle" src="video/home/amateurs.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tarjeta-cc"><img src="img/catalogo/cinemachile-2025-no-ficcion-mini.jpg" alt="CinemaChile · New Chilean Films 2025 · Non fiction short films" width="640" height="319"></span><span class="marco"><span class="marco-tipo">Trailer</span><h3>Amateurs</h3></span></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section id="the-session">
-    <div class="sec-head">
-      <span class="acto" aria-hidden="true">V</span><h2 class="titulo-session">The Session</h2><span class="count">18</span>
-      <a class="ver" href="the-session/">See all ↗</a>
-    </div>
-  <div class="ses-grilla horizontales">
-    <div class="ses-celda ratio" data-video="gX9evYfyFUc" data-titulo="The Session — Marlie, Amsterdam">
-      <img src="img/session/p/marlie.jpg?v=1" alt="Marlie, Amsterdam" loading="lazy">
-      <video class="ses-bucle" src="video/session/marlie.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Amsterdam</span><span class="nombre">Marlie</span></span>
-    </div>
-    <div class="ses-celda ratio" data-video="tFNeAQiZg58" data-titulo="The Session — Nina, Valdivia">
-      <img src="img/session/p/nina.jpg?v=1" alt="Nina, Valdivia" loading="lazy">
-      <video class="ses-bucle" src="video/session/nina.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valdivia</span><span class="nombre">Nina</span></span>
-    </div>
-    <a class="ses-celda" href="https://www.instagram.com/reel/C2qe4YzO25V/" target="_blank" rel="noopener">
-      <img src="img/session/p/matilde.jpg?v=1" alt="Matilde, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="video/session/matilde.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Matilde</span></span>
-    </a>
+  <div class="laureles">
+    <i class="laurel" data-r="655/240" data-src="magma-2026" style="--s:1.7;transform-origin:right center"></i>
   </div>
-  <div class="ses-grilla verticales">
-    <a class="ses-celda" href="https://www.instagram.com/reel/CY1faxhLXlC/" data-instagram="CY1faxhLXlC" target="_blank" rel="noopener">
-      <img src="img/session/p/shanghai.jpg?v=1" alt="mundomoebio, Shanghai" loading="lazy">
-      <video class="ses-bucle" src="video/session/shanghai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Shanghai</span><span class="nombre">mundomoebio</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/p/CW_ZSi7Ji7R/" target="_blank" rel="noopener">
-      <img src="img/session/p/paulina-matus-1.jpg?v=1" alt="Paulina Matus 1, Colchagua" loading="lazy">
-      <video class="ses-bucle" src="video/session/paulina-matus-1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Colchagua</span><span class="nombre">Paulina Matus 1</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CZ7ixzgJtFq/" data-instagram="CZ7ixzgJtFq" target="_blank" rel="noopener">
-      <img src="img/session/p/paulina-matus.jpg?v=1" alt="Paulina Matus 2, Colchagua" loading="lazy">
-      <video class="ses-bucle" src="video/session/paulina-matus.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Colchagua</span><span class="nombre">Paulina Matus 2</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/C6Wa2C7ukXr/" target="_blank" rel="noopener">
-      <img src="img/session/p/catalina-matus.jpg?v=2" alt="Catalina Matus, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="video/session/catalina-matus.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Catalina Matus</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/C2arcH9OW-m/" target="_blank" rel="noopener">
-      <img src="img/session/p/fer-molteni.jpg?v=1" alt="Fer Molteni, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="video/session/fer-molteni.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Fer Molteni</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/Cro_OhdJnZr/" target="_blank" rel="noopener">
-      <img src="img/session/p/alejandra-parga.jpg?v=1" alt="Alejandra Parga 1, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="video/session/alejandra-parga.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Alejandra Parga 1</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/p/CvvNF7OJd0S/" target="_blank" rel="noopener">
-      <img src="img/session/p/alejandra-parga-2.jpg?v=1" alt="Alejandra Parga 2, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="video/session/alejandra-parga-2.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Alejandra Parga 2</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CvFsKySMfKL/" data-instagram="CvFsKySMfKL" target="_blank" rel="noopener">
-      <img src="img/session/p/simona-lanza.jpg?v=3" alt="Simona Lanza, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="video/session/simona-lanza.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Simona Lanza</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/Cu5XC_VOKSU/" target="_blank" rel="noopener">
-      <img src="img/session/p/nahua.jpg?v=3" alt="Nahua, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="video/session/nahua.mp4?v=5" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Nahua</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CnwvFZThcL9/" target="_blank" rel="noopener">
-      <img src="img/session/p/vale-camus.jpg?v=1" alt="Vale Camus, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="video/session/vale-camus.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Vale Camus</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CnSJBWQBv59/" target="_blank" rel="noopener">
-      <img src="img/session/p/lima.jpg?v=1" alt="mundomoebio, Lima" loading="lazy">
-      <video class="ses-bucle" src="video/session/lima.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Lima</span><span class="nombre">mundomoebio</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/Cg0jnm7vTeH/" data-instagram="Cg0jnm7vTeH" target="_blank" rel="noopener">
-      <img src="img/session/p/cristina-vol.jpg?v=2" alt="Cristina Vol, Pichilemu" loading="lazy">
-      <video class="ses-bucle" src="video/session/cristina-vol.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Pichilemu</span><span class="nombre">Cristina Vol</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CZP-PzjNf-6/" target="_blank" rel="noopener">
-      <img src="img/session/p/amaranta.jpg?v=3" alt="Amaranta, Puerto Natales" loading="lazy">
-      <video class="ses-bucle" src="video/session/amaranta.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Puerto Natales</span><span class="nombre">Amaranta</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CY5nv87tP-S/" target="_blank" rel="noopener">
-      <img src="img/session/p/javiera-carromatto.jpg?v=1" alt="Javiera Carromatto, Valdivia" loading="lazy">
-      <video class="ses-bucle" src="video/session/javiera-carromatto.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valdivia</span><span class="nombre">Javiera Carromatto</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/Cup1K_xNmGS/" data-instagram="Cup1K_xNmGS" target="_blank" rel="noopener">
-      <img src="img/session/p/catalina-fernanda.jpg?v=2" alt="Catalina Fernanda, Viña del Mar" loading="lazy">
-      <video class="ses-bucle" src="video/session/catalina-fernanda.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Viña del Mar</span><span class="nombre">Catalina Fernanda</span></span>
-    </a>
+</section>
+
+<section class="panel">
+  <video autoplay muted loop playsinline poster="img/corazon.jpg"><source src="assets/clips/corazon-v4.mp4" type="video/mp4"></video>
+  <div class="velo der"></div>
+  <div class="ficha">
+    <p class="meta">Documentary — Essay — Dance · Chile · 2025 · 14:44</p>
+    <h3>The Heart Is<br>Not a Bomb</h3>
+    <p class="original">El corazón no es una bomba</p>
+    <a class="ver" href="short-films/#corazon" data-sec="short">play</a>
   </div>
-  </section>
+  <div class="laureles">
+    <i class="laurel" data-r="370/240" data-src="barcelona-2025"></i>
+    <i class="laurel" data-r="404/240" data-src="inshadow-2025"></i>
+    <i class="laurel" data-r="371/240" data-src="mexico-2025"></i>
+  </div>
+</section>
 
-  <section id="about">
-    <div class="sec-head">
-      <h2>about dEUSeXmACHINAfilms</h2>
-      <a class="ver" href="about-us/">See more ↗</a>
-    </div>
-    <div class="about una-columna">
-      <div>
-        <p class="lead">dEUSeXmACHINAfilms makes dance films, experimental and hybrid documentary, and music videos.</p>
-        <p>Founded in 2018, working between Chile and Austria.</p>
-        <p>The work has screened at more than 40 festivals in 18 countries: Chile, Argentina, Peru, Bolivia, Brazil, Colombia, Costa Rica, Mexico, the United States, Canada, Spain, Portugal, Italy, Greece, Ukraine, Romania, Indonesia and Australia.</p>
-        <p><strong>misoginia Pandora</strong> won Best Film at DJK Fest Imagitari, Indonesia. <strong>Al aire el río</strong>, for the band SUBE, won the Animal and Environmental Film Festival, Mexico. <strong>ESCAPE</strong>, produced with Heidi Duckler Dance, received an honorable mention at the Mexico City Videodance Festival, and <strong>Morar</strong> won Best Choreography at the VIII Muestra Movimiento Audiovisual.</p>
-        <div class="director">
-          <img class="director-foto" src="img/director.jpg?v=2" alt="Felipe Díaz Galarce" width="640" height="854" loading="lazy">
-          <div>
-            <p class="firma"><strong>Felipe Díaz Galarce</strong> — Director</p>
-        <p>Before cinema, twelve years in theatre as actor, playwright and director, and producer of the stage company Turba between 2009 and 2019. He dances contemporary and contact improvisation with the company <strong>mundomoebio</strong>, performing in Chile, Argentina, Brazil and Canada.</p>
-        <p>Full biography and personal work at <a href="https://felipediazgalarce.com" target="_blank" rel="noopener">felipediazgalarce.com</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="panel">
+  <video autoplay muted loop playsinline poster="img/escape.jpg"><source src="video/home/escape.mp4" type="video/mp4"></video>
+  <div class="velo der"></div>
+  <div class="ficha">
+    <p class="meta">Essay dance documentary · Chile — USA · 2020 · 14:18</p>
+    <h3>Escape</h3>
+    <p class="original">with Heidi Duckler Dance</p>
+    <a class="ver" href="short-films/#escape" data-sec="short">play</a>
+  </div>
+  <div class="laureles">
+    <i class="laurel verde" data-r="370/240" data-src="mexico-2020-mencion"></i>
+    <i class="laurel verde" data-r="370/240" data-src="dance-camera-west-2021-finalist"></i>
+    <i class="laurel" data-r="371/240" data-src="bucharest-2020"></i>
+    <i class="laurel" data-r="287/240" data-src="inshadow-2020"></i>
+    <i class="laurel" data-r="371/240" data-src="la-dance-shorts-2020"></i>
+    <i class="laurel" data-r="453/240" data-src="screendance-miami-2021"></i>
+    <i class="laurel" data-r="371/240" data-src="capitol-2020"></i>
+    <i class="laurel" data-r="371/240" data-src="cascadia-2020"></i>
+    <i class="laurel" data-r="371/240" data-src="fintdaz-2020"></i>
+    <i class="laurel" data-r="371/240" data-src="artes-mediales"></i>
+  </div>
+</section>
 
+<section class="panel">
+  <video autoplay muted loop playsinline poster="img/pandora.jpg"><source src="assets/clips/pandora-v2.mp4" type="video/mp4"></video>
+  <div class="velo der"></div>
+  <div class="ficha">
+    <p class="meta">Essay dance documentary · Chile — Sweden · 2018 · 4:46</p>
+    <h3>misoginia<br>Pandora</h3>
+    <p class="original">Misogyny Pandora</p>
+    <a class="ver" href="short-films/#pandora" data-sec="short">play</a>
+  </div>
+  <div class="laureles">
+    <i class="laurel verde" data-r="364/240" data-src="imajitari-2018"></i>
+    <i class="laurel" data-r="290/240" data-src="fivc-2017"></i>
+    <i class="laurel" data-r="315/240" data-src="flexiff-2017"></i>
+    <i class="laurel" data-r="179/240" data-src="bugarte-2017"></i>
+    <i class="laurel" data-r="371/240" data-src="iowa-screendance"></i>
+    <i class="laurel" data-r="371/240" data-src="festival-abc"></i>
+    <i class="laurel" data-r="371/240" data-src="danca-em-foco"></i>
+    <i class="laurel" data-r="371/240" data-src="cine-ituzaingo"></i>
+    <i class="laurel" data-r="371/240" data-src="fidic-cocoa"></i>
+    <i class="laurel" data-r="371/240" data-src="intermediaciones"></i>
+    <i class="laurel" data-r="371/240" data-src="sao-carlos-videodance"></i>
+    <i class="laurel" data-r="371/240" data-src="la-mida-no-importa"></i>
+    <i class="laurel" data-r="371/240" data-src="mits"></i>
+    <i class="laurel" data-r="371/240" data-src="sardinian-festival"></i>
+    <i class="laurel" data-r="371/240" data-src="ccpc"></i>
+    <i class="laurel" data-r="371/240" data-src="bekraf-fest"></i>
+    <i class="laurel" data-r="371/240" data-src="ficesmi"></i>
+  </div>
+</section>
 
-  <!-- ============ ALIADOS Y COLABORADORES ============ -->
-  <section id="aliados">
-    <div class="sec-head"><h2>partners &amp; collaborators</h2></div>
-    <div class="aliados-ticker">
-    <ul class="aliados">
-      <li><img src="img/aliados/ministerio-culturas.png" alt="Ministerio de las Culturas, las Artes y el Patrimonio de Chile" width="241" height="220" loading="lazy"></li>
-      <li><img src="img/aliados/casa-cultura-algarrobo.png" alt="Casa de la Cultura de Algarrobo" width="510" height="220" loading="lazy"></li>
-      <li><img src="img/aliados/centex-logo.png" alt="Centex, Centro de Extensión del Ministerio de las Culturas" width="296" height="236" loading="lazy"></li>
-      <li><img src="img/aliados/la-redonda.png" alt="La Redonda, Puerto Octay" width="218" height="220" loading="lazy"></li>
-      <li><img src="img/aliados/heidi-duckler-dance.png" alt="Heidi Duckler Dance" width="192" height="220" loading="lazy"></li>
-      <li><img src="img/aliados/mundomoebio.png" alt="mundomoebio" width="278" height="220" loading="lazy"></li>
-      <li aria-hidden="true"><img src="img/aliados/ministerio-culturas.png" alt="" width="241" height="220" loading="lazy"></li>
-      <li aria-hidden="true"><img src="img/aliados/casa-cultura-algarrobo.png" alt="" width="510" height="220" loading="lazy"></li>
-      <li aria-hidden="true"><img src="img/aliados/centex-logo.png" alt="" width="296" height="236" loading="lazy"></li>
-      <li aria-hidden="true"><img src="img/aliados/la-redonda.png" alt="" width="218" height="220" loading="lazy"></li>
-      <li aria-hidden="true"><img src="img/aliados/heidi-duckler-dance.png" alt="" width="192" height="220" loading="lazy"></li>
-      <li aria-hidden="true"><img src="img/aliados/mundomoebio.png" alt="" width="278" height="220" loading="lazy"></li>
-    </ul>
-    </div>
-  </section>
+<!-- MUSIC VIDEO -->
+<section class="cinta blanca" data-lista="music">
+  <div class="rotulo"><h2><a class="ir" href="music-video/" data-sec="music">Music Video</a></h2><a href="music-video/" data-sec="music">See all →</a></div>
+  <div class="pista" style="--dur:50s"></div>
+</section>
+
+<section class="panel">
+  <video autoplay muted loop playsinline poster="img/oliver.jpg"><source src="video/home/oliver.mp4" type="video/mp4"></video>
+  <div class="velo"></div>
+  <div class="ficha">
+    <p class="meta">Oliver Aron · Chile — Netherlands · 2025</p>
+    <h3>Mystery</h3>
+    <a class="ver" href="music-video/#oliver" data-sec="music">play</a>
+  </div>
+</section>
+
+<section class="panel">
+  <video autoplay muted loop playsinline><source src="assets/clips/sol-v2.mp4" type="video/mp4"></video>
+  <div class="velo"></div>
+  <div class="ficha">
+    <p class="meta">Sol Bustamante · Valparaíso, Chile · 2025</p>
+    <h3>Ni un día más</h3>
+    <p class="original">Not One More Day</p>
+    <a class="ver" href="music-video/#sol" data-sec="music">play</a>
+  </div>
+</section>
+
+<section class="panel">
+  <video autoplay muted loop playsinline poster="img/alaire.jpg"><source src="assets/clips/alaire-v3.mp4" type="video/mp4"></video>
+  <div class="velo der"></div>
+  <div class="ficha">
+    <p class="meta">SUBE · Chile · 2022</p>
+    <h3>Al aire el río</h3>
+    <p class="original">Into the Air, the River</p>
+    <a class="ver" href="music-video/#al-aire" data-sec="music">play</a>
+  </div>
+  <div class="laureles">
+    <i class="laurel verde" data-r="262/240" data-src="ficaa-2021" style="--s:1.15"></i>
+    <i class="laurel" data-r="269/240" data-src="aqp-2021" style="--s:1.15"></i>
+    <i class="laurel" data-r="628/240" data-src="cinelebu-2022"></i>
+  </div>
+</section>
+
+<!-- PERFORMING ARTS -->
+<section class="cinta blanca" data-lista="arts">
+  <div class="rotulo"><h2><a class="ir" href="collaborations/" data-sec="arts">Performing Arts</a></h2><a href="collaborations/" data-sec="arts">See all →</a></div>
+  <div class="pista" style="--dur:60s"></div>
+</section>
+
+<section class="panel">
+  <video autoplay muted loop playsinline poster="img/cine-paisaje-loa.jpg"><source src="video/home/paisaje-loa.mp4" type="video/mp4"></video>
+  <div class="velo"></div>
+  <div class="ficha">
+    <p class="meta">Immersive stage piece · Antofagasta, Chile · 2024</p>
+    <h3>Paisaje Loa</h3>
+    <a class="ver" href="collaborations/#paisaje-loa" data-sec="arts">play</a>
+  </div>
+</section>
+
+<section class="panel">
+  <video autoplay muted loop playsinline poster="img/cine-artidanza-2024.jpg"><source src="video/home/artidanza-2024.mp4" type="video/mp4"></video>
+  <div class="velo"></div>
+  <div class="ficha">
+    <p class="meta">Dance reel · Parque Cultural de Valparaíso · 2024</p>
+    <h3>Artidanza<br>Reel 2024</h3>
+    <a class="ver" href="collaborations/#artidanza-2024" data-sec="arts">play</a>
+  </div>
+</section>
+
+<!-- WORK IN PROGRESS -->
+<section class="cinta blanca sin-pista">
+  <div class="rotulo"><h2><a class="ir" href="work-in-progress/" data-sec="wip">Coming Soon</a></h2><a href="work-in-progress/" data-sec="wip">See all →</a></div>
+</section>
+
+<!-- Coming Soon: 5 segundos de cada proyecto, uno tras otro. Clic: ese proyecto en su página -->
+<section class="panel pronto" id="pronto">
+  <video muted loop playsinline preload="auto" poster="img/blushes.jpg" src="assets/clips/blushes-v2.mp4"></video>
+  <video muted loop playsinline preload="auto" poster="img/helix.jpg" src="video/home/helix-trailer.mp4"></video>
+  <video muted loop playsinline preload="auto" poster="img/venus.jpg?v=4" src="assets/clips/venus.mp4"></video>
+  <video muted loop playsinline preload="auto" poster="img/amateurs.jpg" src="assets/clips/amateurs.mp4"></video>
+  <div class="velo"></div>
+  <div class="ficha">
+    <p class="meta" id="pronto-meta">Dance portrait · Amsterdam</p>
+    <h3 id="pronto-titulo">Blushes on<br>my Cheeks</h3>
+    <a class="ver" id="pronto-ver" href="work-in-progress/blushes.html" data-sec="wip">play</a>
+  </div>
+  <div class="pronto-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- THE SESSION: solo la banda con 7 videos a la vez -->
+<section class="cinta blanca session">
+  <div class="rotulo"><h2><a class="ir" href="the-session/" data-sec="session">The Session</a></h2><a href="the-session/" data-sec="session">See all →</a></div>
+  <div class="siete" id="siete"></div>
+</section>
+
+<section class="cierre verde" id="about">
+  <div class="rotulo-cierre"><h2>about <span class="nombre">dEUS eX mACHINA films</span></h2><a href="about-us/">See more →</a></div>
+  <div class="about-txt">
+    <p class="lead">Dance, music, performing arts, fiction and documentary: We make experimental films.</p>
+    <p>Founded in 2018, working between Chile and Austria.</p>
+    <p>The work has screened at more than 40 festivals in 18 countries: Chile, Argentina, Peru, Bolivia, Brazil, Colombia, Costa Rica, Mexico, the United States, Canada, Spain, Portugal, Italy, Greece, Ukraine, Romania, Indonesia and Australia.</p>
+    <p><strong>misoginia Pandora</strong> won Best Film at DJK Fest Imagitari, Indonesia. <strong>Al aire el río</strong>, for the band SUBE, won the Animal and Environmental Film Festival, Mexico. <strong>ESCAPE</strong>, produced with Heidi Duckler Dance, received an honorable mention at the Mexico City Videodance Festival, and <strong>Morar</strong> won Best Choreography at the VIII Muestra Movimiento Audiovisual.</p>
+  </div>
+</section>
+
+<section class="cierre aliados-sec">
+  <div class="rotulo-cierre"><h2>Partners &amp; collaborators</h2></div>
+  <div class="aliados-ticker"><ul class="aliados" id="aliados"></ul></div>
+</section>
+
+<footer class="cierre pie-final">
+  <div class="cols">
+    <div><b>Studio</b>dEUS eX mACHINA films<br>Founded 2018<br>Chile · Austria</div>
+    <div><b>Contact</b>info@deusexmachinafilms.art<br>+43 670 652 3489</div>
+    <div><b>Follow</b>Instagram<br>YouTube<br>LinkedIn</div>
+    <div><b>Director</b>Felipe Díaz Galarce<br>felipediazgalarce.com</div>
+  </div>
+</footer>
+
 
 </main>
 
-<footer class="contacto-banda" id="contacto">
-  <p class="cb-texto">To request more information, email us directly.</p>
-  <a class="cb-mail" href="mailto:felipediazgalarce@gmail.com">info@deusexmachinafilms.art</a>
-  <p class="cb-links"><a href="tel:+436706523489">+43 670 652 3489</a><a href="https://wa.me/436706523489" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/felipe-d%C3%ADaz-galarce-96b893441/" target="_blank" rel="noopener">LinkedIn</a></p>
-  <p class="cb-pie">© <span id="year">2026</span> dEUSeXmACHINA Films — Chile · Austria<span id="serie" class="serie" aria-hidden="true"></span></p>
-</footer>
-<script src="script.js?v=149"></script>
-<script data-goatcounter="https://deusexmachinafilms.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  /* Cintas: todas las obras de cada sección (datos del sitio) */
+  const L={
+    short:[['perspectiva','The Perspective of Encounter','2026','perspectiva'],['corazon','The Heart Is Not a Bomb','2025','corazon'],
+      ['exploradores','Explorers of La Redonda','2025','exploradores'],['morar','To Dwell','2023','morar'],
+      ['nosotres','Ahora Somos Nosotres','2022','ahora-somos-nosotres'],['licuar','Ecdysis: Liquefy','2021','ecdisis-licuar'],
+      ['escape','Escape','2020','escape'],['pandora','misoginia Pandora','2018','pandora'],['eva','misoginia EVA','2016','eva']],
+    music:[['oliver','Mystery','Oliver Aron · 2025','oliver'],['sol','Ni un día más','Sol Bustamante · 2025','sol'],
+      ['cruza','Cruza mis cielos','IVOLIER · 2025','ivolier'],['miel','Bueno pa la miel','Elías André · 2023','elias-andre'],
+      ['alaire','Al aire el río','SUBE · 2022','al-aire'],['ramato','Ramato','SUBE · 2019','ramato'],
+      ['cine-emmanuel-bermedo','La Isla de la Fantasía','Emmanuel Bermedo · 2023','emmanuel-bermedo']],
+    arts:[['cine-tibia','TIBIA','2025','tibia'],['cine-paisaje-loa','Paisaje Loa','2024','paisaje-loa'],['cine-membrana','Membrana','2024','membrana'],
+      ['cine-artidanza-2024','Artidanza — Reel 2024','2024','artidanza-2024'],['cine-ecdisis-25','Ecdysis: Action #25','2024','ecdisis-25'],
+      ['cine-al-caer-la-noche','Al Caer la Noche','2023','al-caer-la-noche'],['cine-artidanza','Artidanza — Reel 2023','2023','artidanza'],
+      ['cine-pequenas-sessoes','Mundomoebio at Pequenas Sessões','2022','pequenas-sessoes'],['cine-fase0','F.A.S.E. 0','2022','fase0'],
+      ['cine-interrupted-story','Interrupted Story','Heidi Duckler Dance','interrupted-story']],
+    wip:[['blushes','Blushes on my Cheeks','Amsterdam','blushes'],['helix','Helix Evolution','Chile','helix'],
+      ['venus','Venus in Vitro','','venus'],['amateurs','Amateurs','','amateurs']]
+  };
+  const pagina={short:'short-films',music:'music-video',arts:'collaborations',wip:'work-in-progress'};
+  document.querySelectorAll('.cinta[data-lista]').forEach(c=>{
+    const k=c.dataset.lista, pista=c.querySelector('.pista');
+    const items=L[k].map(x=>`<a href="${({short:'short-films/',music:'music-video/',arts:'collaborations/',wip:'work-in-progress/'})[k]}#${x[3]}" data-sec="${k}"><img src="img/${x[0]}.jpg${x[0]==='venus'?'?v=4':''}" alt="" loading="lazy"><b>${x[1]}</b><small>${x[2]}</small></a>`).join('');
+    pista.innerHTML=items+items;
+  });
+
+  /* Cintas en movimiento: se detienen solo con el cursor sobre una obra (imagen o título).
+     Sobre una obra, el scroll (o el trackpad) las mueve a izquierda y derecha. En el celular se arrastran con el dedo. */
+  const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('.cinta[data-lista] .pista').forEach(p=>{
+    const dur=parseFloat(getComputedStyle(p).getPropertyValue('--dur'))||50;
+    let x=0, sobre=false, arr=null, movido=false, antes=performance.now(), pendiente=0, m=0;
+    const medir=()=>{ m=p.scrollWidth/2; }; medir(); addEventListener('resize',medir); p.querySelectorAll('img').forEach(im=>im.addEventListener('load',medir));
+    const poner=()=>{ if(m>0){ x%=m; if(x>0) x-=m; } p.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`; };
+    /* El scroll no salta: se suma a un "pendiente" que se recorre suave, cuadro a cuadro */
+    function paso(t){ const dt=Math.min(.05,(t-antes)/1000); antes=t;
+      if(!sobre&&!arr&&!quieto) x-=m/dur*dt;
+      if(raton){ const el=document.elementFromPoint(raton[0],raton[1]); sobre=!!(el&&el.closest('a')&&p.contains(el)); }
+      if(Math.abs(pendiente)>.1){ let d=pendiente*Math.min(.2,dt*9); d=Math.max(-22,Math.min(22,d)); x-=d; pendiente-=d; } else pendiente=0;
+      poner(); requestAnimationFrame(paso); }
+    requestAnimationFrame(paso);
+    let raton=null; /* dónde está el cursor: se revisa en cada cuadro, porque la franja se mueve bajo un cursor quieto */
+    p.addEventListener('mousemove',e=>{ raton=[e.clientX,e.clientY]; });
+    p.addEventListener('mouseleave',()=>{ raton=null; sobre=false; });
+    p.addEventListener('wheel',e=>{ if(!e.target.closest('a')) return; e.preventDefault();
+      const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY; pendiente+=d*(e.deltaMode===1?30:1.4); },{passive:false});
+    p.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse') return; arr={x:e.clientX,x0:x}; movido=false; });
+    p.addEventListener('pointermove',e=>{ if(!arr) return; const dx=e.clientX-arr.x; if(Math.abs(dx)>6) movido=true; x=arr.x0+dx; poner(); });
+    const soltar=()=>{ arr=null; }; p.addEventListener('pointerup',soltar); p.addEventListener('pointercancel',soltar);
+    p.addEventListener('click',e=>{ if(movido){ e.preventDefault(); e.stopPropagation(); movido=false; } },true);
+  });
+
+  /* The Session: las 7 elegidas, todas reproduciéndose */
+  const siete=[['shanghai','mundomoebio','Shanghai'],['alejandra-parga','Alejandra Parga','Valparaíso'],['vale-camus','Vale Camus','Valparaíso'],
+    ['paulina-matus','Paulina Matus','Colchagua'],['somos-cuerpo-somos','somos.cuerpo.somos','Valdivia','propio'],['matilde','Matilde','Valparaíso'],['amaranta','Amaranta','Puerto Natales']];
+  document.getElementById('siete').innerHTML=siete.map(([k,n,l,o])=>
+    `<a href="the-session/#${k}" data-sec="session"><video autoplay muted loop playsinline poster="${o?`assets/session/p/${k}.jpg`:`img/session/p/${k}.jpg`}"><source src="${o?`assets/session/p/${k}-bucle.mp4`:`video/session/${k}.mp4`}" type="video/mp4"></video><span><b>${n}</b>${l}</span></a>`).join('');
+
+  /* Menú en el celular */
+  const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
+  mb.addEventListener('click',()=>{ const ab=mm.classList.toggle('abierto'); mb.setAttribute('aria-expanded',ab); mb.textContent=ab?'close':'menu'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); document.body.style.overflow=ab?'hidden':''; });
+
+  /* Aliados y colaboradores (mismos logos del sitio, en cinta) */
+  const al=[['ministerio-culturas','Ministerio de las Culturas, las Artes y el Patrimonio de Chile'],['casa-cultura-algarrobo','Casa de la Cultura de Algarrobo'],
+    ['centex-logo','Centex, Centro de Extensión del Ministerio de las Culturas'],['la-redonda','La Redonda, Puerto Octay'],['heidi-duckler-dance','Heidi Duckler Dance'],['mundomoebio','mundomoebio']];
+  const li=h=>al.map(([f,a])=>`<li${h?' aria-hidden="true"':''}><img src="img/aliados/${f}.png" alt="${h?'':a}"></li>`).join('');
+  document.getElementById('aliados').innerHTML=li(0)+li(1);
+
+  /* Laureles: a la derecha en una columna; si no caben, en dos. Lo más grandes posible. */
+  const laureles=[...document.querySelectorAll('.laureles')];
+  laureles.forEach(g=>g.querySelectorAll('.laurel').forEach(l=>{
+    l.style.setProperty('--src',`url(img/laureles/${l.dataset.src}.png)`); 
+  }));
+  function medir(){
+    const movil=innerWidth<=900, H=movil?(g=>g.querySelectorAll('.laurel').length>6?28:40):84, gap=10;
+    laureles.forEach(g=>{
+      const ls=[...g.querySelectorAll('.laurel')], n=ls.length;
+      if(movil){ const hm=H(g); ls.forEach(l=>{l.style.height=hm+'px';l.style.width=Math.round(hm*1.55)+'px'}); g.style.gridTemplateRows=''; g.style.gridTemplateColumns=''; return; }
+      const maxFilas=Math.max(1,Math.floor((g.clientHeight+gap)/(H+gap)));
+      let cols=Math.min(3,Math.ceil(n/maxFilas)), filas=Math.ceil(n/cols), h=H;
+      if(filas>maxFilas) h=Math.floor((g.clientHeight-gap*(filas-1))/filas);
+      g.style.gridTemplateRows=`repeat(${filas},${h}px)`;
+      g.style.gridTemplateColumns=`repeat(${cols},${Math.round(h*1.55)}px)`;
+      ls.forEach(l=>{l.style.height=h+'px'; l.style.width=Math.round(h*1.55)+'px'});
+    });
+  }
+  medir(); addEventListener('resize',medir);
+
+  /* Todos los videos se reproducen solos (fuera de pantalla se pausan para no gastar batería) */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target; if(e.isIntersecting) v.play().catch(()=>{}); else v.pause();
+  }),{rootMargin:'200px'});
+  document.querySelectorAll('video').forEach(v=>{v.muted=true; if(!v.closest('.pronto')) io.observe(v)});
+
+
+  /* Coming Soon: 5 segundos de cada proyecto; el clic lleva a ese proyecto en su página */
+  (function(){
+    const P=[['blushes','Dance portrait · Amsterdam','Blushes on<br>my Cheeks'],['helix','Short film · Chile','Helix<br>Evolution'],
+             ['venus','Coming soon','Venus<br>in Vitro'],['amateurs','Coming soon','Amateurs']];
+    const sec=document.getElementById('pronto'), vs=[...sec.querySelectorAll('video')], barras=[...sec.querySelectorAll('.pronto-barras i')],
+          meta=document.getElementById('pronto-meta'), tit=document.getElementById('pronto-titulo'), ver=document.getElementById('pronto-ver');
+    const DUR=5000; let k=0, ini=0, visible=false;
+    function ir(n){ k=n; vs.forEach((v,j)=>{ v.classList.toggle('activo',j===k); if(j===k){ v.currentTime=0; if(visible) v.play().catch(()=>{}); } else v.pause(); });
+      meta.textContent=P[k][1]; tit.innerHTML=P[k][2]; ver.href='work-in-progress/'+P[k][0]+'.html'; sec.dataset.href=ver.getAttribute('href'); ini=performance.now(); }
+    function paso(t){ if(visible){ const p=Math.min(1,(t-ini)/DUR); barras.forEach((b,j)=>b.style.setProperty('--p',j<k?1:j===k?p:0)); if(p>=1) ir((k+1)%P.length); } else ini=t-(parseFloat(barras[k].style.getPropertyValue('--p'))||0)*DUR;
+      requestAnimationFrame(paso); }
+    new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; if(visible) vs[k].play().catch(()=>{}); else vs[k].pause(); }),{threshold:.3}).observe(sec);
+    ir(0); requestAnimationFrame(paso);
+  })();
+
+  /* Cada panel con obra es cliqueable entero: lleva a su ficha */
+  document.querySelectorAll('.panel').forEach(p=>{
+    const v=p.querySelector('a.ver'); if(!v)return;
+    p.dataset.href=v.getAttribute('href'); p.dataset.sec=v.dataset.sec;
+    p.addEventListener('click',e=>{ if(e.target.closest('a'))return; irA(p.querySelector('a.ver').getAttribute('href'),p.dataset.sec); });
+  });
+
+  /* Cabecera blanca sobre video, oscura sobre las cintas claras */
+  const cab=document.querySelector('.cab');
+  function tono(){
+    const s=document.elementsFromPoint(innerWidth/2,40).map(e=>e.closest('section')).find(Boolean);
+    cab.classList.toggle('clara',!!(s&&((s.classList.contains('cinta')&&!s.classList.contains('oscura'))||s.classList.contains('claro'))));
+    cab.classList.toggle('sobre-verde',!!(s&&s.classList.contains('verde')));
+    if(s&&s.classList.contains('cierre')&&s.classList.contains('verde')) cab.classList.add('clara');
+  }
+  addEventListener('scroll',tono,{passive:true}); tono();
+
+  /* Transición: la página entra desde la derecha con el logo en el color de la sección */
+  const telon=document.querySelector('.telon');
+  function irA(href,sec){
+    telon.dataset.sec=sec; telon.classList.remove('entra'); void telon.offsetWidth; telon.classList.add('entra');
+    setTimeout(()=>location.href=href,900);
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[data-sec]'); if(!a)return;
+    e.preventDefault(); irA(a.href,a.dataset.sec);
+  });
+  addEventListener('pageshow',()=>telon.classList.remove('entra'));
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+})();
+</script>
 </body>
 </html>

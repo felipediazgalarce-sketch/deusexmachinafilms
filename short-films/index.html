@@ -1,263 +1,492 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Short Films — dEUSeXmACHINA films</title>
-<meta name="description" content="Short films by dEUSeXmACHINAfilms: EL CORAZÓN NO ES UNA BOMBA, EXPLORADORES DE LA REDONDA, MORAR, ECDISIS/LICUAR, ESCAPE, misoginia PANDORA and misoginia EVA. Full credits, cast and festival screenings.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short Films — dEUS eX mACHINA films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0a0a0a;--blanco:#f7f6f3;--crema:#efece6;--verde:#0aa1b8;--verde-claro:#4fd3e6;
+  --font:"Jost",-apple-system,BlinkMacSystemFont,"Futura",sans-serif;--mano:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:var(--blanco);color:var(--negro);font-family:var(--font);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{all:unset;cursor:pointer}
+.logo{display:block;aspect-ratio:489.5/322.34;background:currentColor;-webkit-mask:url(../assets/logo.svg) center/contain no-repeat;mask:url(../assets/logo.svg) center/contain no-repeat}
+
+.cab{position:fixed;inset:0 0 auto 0;z-index:150;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(var(--blanco) 62%,rgba(247,246,243,0))}
+.cab .logo{height:48px;width:auto;transition:background-color .25s}
+.cab .logo:hover{background-color:var(--verde)}
+.cab nav{display:flex;gap:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.cab nav a{transition:color .2s} .cab nav a:hover,.cab nav a.actual{color:var(--verde)}
+.cab nav .idiomas{margin-left:14px;opacity:.75}
+.menu-btn{display:none;font-family:var(--mano);font-size:28px;line-height:1}
+
+.top{padding:96px 28px 0;display:flex;align-items:baseline;gap:18px}
+.top h1{font-weight:200;letter-spacing:.06em;line-height:1.04;font-size:clamp(48px,7vw,110px);text-transform:uppercase}
+.top small{font-family:var(--mano);font-size:30px;font-weight:600;white-space:nowrap}
+
+/* Arriba: la portada del disco elegido, horizontal y completa, con sus datos encima.
+   El cursor es la palabra "play" en cualquier parte de la portada */
+.portada{position:relative;margin:26px 0 60px;color:#fff;cursor:none}
+/* La portada entera cabe en la pantalla, debajo del menú, sin recortarse */
+.portada .marco{position:relative;width:min(100%,calc((100vh - 100px)*var(--r,1.7778)));margin:0 auto;background:#000;overflow:hidden}
+.portada img{display:block;width:100%;height:auto;transition:opacity .45s}
+.portada.cambia img,.portada.cambia .sobre-datos{opacity:0}
+.sobre-datos{position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.55);transition:opacity .45s}
+.sobre-datos .izq{position:absolute;left:28px;bottom:28px;max-width:calc(100% - var(--der,30%) - 84px)}
+.sobre-datos .der{position:absolute;top:28px;right:28px;bottom:28px;width:30%;display:flex;flex-direction:column;align-items:stretch;text-align:left}
+.sobre-datos .der dl{width:100%;column-fill:balance}
+.sobre-datos .artista{font-size:16px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.portada .marco{container-type:inline-size}
+.sobre-datos h2{font-weight:500;letter-spacing:-.04em;line-height:.9;font-size:clamp(34px,7.4cqw,120px)}
+.sobre-datos .alt{font-size:18px;margin-top:10px;opacity:.9}
+.sobre-datos .datos{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin-top:18px}
+.sobre-datos dl{column-count:var(--cols,2);column-gap:26px;font-size:12.5px;line-height:1.38}
+.sobre-datos dl>div{break-inside:avoid;margin-bottom:9px}
+.sobre-datos dd{overflow-wrap:anywhere}
+.sobre-datos dt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;opacity:.72}
+.sobre-datos .laureles{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 12px;margin-bottom:18px}
+.laurel{display:block;height:54px;max-width:140px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.5));background:var(--blanco);-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;mask-mode:luminance}
+.laurel.premio{background:var(--verde-claro)}
+.cursor-play{position:fixed;z-index:160;left:0;top:0;pointer-events:none;font-family:var(--mano);font-size:40px;line-height:1;color:#fff;
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .2s;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cursor-play.on{opacity:1}
+.play-movil{display:none}
+.girar{display:none}
+
+/* Fundas: cuadradas como un disco; la portada va completa arriba, en su proporción, y el nombre abajo */
+.sobre{position:relative;aspect-ratio:1/1;background:var(--crema);color:var(--negro);display:flex;flex-direction:column;overflow:hidden}
+.sobre img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.sobre .txt{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:8% 8% 7%}
+.sobre .txt small{font-size:.74em;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.sobre .txt b{font-weight:500;letter-spacing:-.02em;line-height:1;font-size:1.25em;margin-top:.25em}
+
+/* Panel de selección, como el de la rocola */
+.panel{padding:26px 28px 6px}
+.panel-rotulo{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.panel-rotulo::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+.indice{columns:2;column-gap:56px;position:relative}
+.indice::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(0,0,0,.22)}
+.indice button{display:flex;justify-content:space-between;align-items:baseline;gap:18px;width:100%;padding:11px 0;border-bottom:1px dashed rgba(0,0,0,.22);break-inside:avoid;transition:color .2s}
+.indice button b{font-weight:500;letter-spacing:-.02em;font-size:clamp(20px,2vw,30px);line-height:1.1}
+.indice button small{font-size:12px;letter-spacing:.14em;opacity:.7;white-space:nowrap}
+.indice button:hover,.indice button.elegido{color:var(--verde)}
+.fila{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.fila button{display:block;font-size:clamp(9px,.95vw,14px);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.fila button:hover{transform:translateY(-8px)}
+.fila button:hover .txt b{color:var(--verde)}
+.sobre{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.fila button.elegido{opacity:.28;transform:none}
+
+/* Vuelo: la funda sale del panel y llega al frente */
+.vuela{position:fixed;z-index:120;pointer-events:none;transition:all .75s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 50px rgba(0,0,0,.28)}
+
+.portada .movil{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.portada .movil.listo{opacity:1}
+.portada.cambia .movil{opacity:0}
+.marco.franjas .sobre-datos{top:9.07%;bottom:9.07%}
+.sobre-datos .lau-izq{position:absolute;left:28px;top:28px;margin:0}
+.sinopsis{max-width:780px;margin:-20px auto 90px;padding:0 28px}
+.sinopsis p{font-size:19px;line-height:1.6;margin-bottom:16px}
+.sinopsis .creditos{columns:2;column-gap:40px;margin-top:34px;font-size:15px;line-height:1.5}
+.sinopsis .creditos>div{break-inside:avoid;margin-bottom:12px}
+.sinopsis .creditos dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.sinopsis .orig{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+/* Reproductor en negro */
+.rep>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sala{position:fixed;inset:0;z-index:250;background:#000;display:none;align-items:center;justify-content:center;color:#fff}
+.sala.abierta{display:flex}
+.rep{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;background:#000}
+.rep iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rep .tapa{position:absolute;inset:0;cursor:pointer}
+.controles{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:18px;padding:16px 20px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6));opacity:0;transition:opacity .3s}
+.rep:hover .controles,.rep.pausado .controles{opacity:1}
+.controles button{font-family:var(--mano);font-size:26px;line-height:1;transition:color .2s}
+.controles button:hover,.cerrar:hover{color:var(--verde-claro)}
+.controles .tiempo{font-size:12px;letter-spacing:.08em;min-width:96px;font-variant-numeric:tabular-nums}
+.barra{flex:1;height:3px;background:rgba(255,255,255,.25);position:relative;cursor:pointer}
+.barra::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.barra i{position:absolute;left:0;top:0;bottom:0;background:var(--verde-claro);width:0}
+.cerrar{position:fixed;top:18px;right:26px;z-index:2;font-family:var(--mano);font-size:34px;transition:color .2s}
+.sala .quien{position:fixed;left:26px;top:22px;font-size:14px}
+.sala .quien b{font-family:var(--mano);font-weight:600;font-size:30px;display:block}
+
+/* Transición: logo negro sobre verde */
+.telon{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--negro);transform:translateX(100%);pointer-events:none}
+.telon .logo{width:min(40vw,46vh,440px);color:var(--verde)}
+.telon.cubre{transform:none}
+.telon.entra{transition:transform .7s cubic-bezier(.77,0,.18,1);transform:none}
+.telon.sale{animation:telonSale .7s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes telonSale{from{transform:none}to{transform:translateX(-100%)}}
+.aviso{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--verde);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:20px}
+
+/* Celular: el panel pasa a ser una tira que se desliza; el disco elegido arriba y su ficha debajo */
+@media (max-width:900px){
+  .cab{padding:14px 16px} .cab .logo{height:38px} .cab nav{display:none} .menu-btn{display:block}
+  .top{padding:90px 16px 0}
+  .portada{margin:18px 0 0;cursor:pointer;background:transparent;color:var(--negro)}
+  .portada .marco{width:100%;background:transparent;overflow:visible}
+  .portada img{background:#000}
+  .sobre-datos{position:static;padding:20px 16px 34px;text-shadow:none}
+  .sobre-datos .izq,.sobre-datos .der{position:static;max-width:none;width:auto;text-align:left;align-items:flex-start;display:block}
+  .sobre-datos .der{margin-top:22px}
+  .sobre-datos .laureles{justify-content:flex-start;filter:none}
+  .laurel{filter:none}
+  .laurel{background:var(--negro)} .laurel.premio{background:var(--verde)}
+  .sobre-datos .lau-izq{position:static;margin:18px 0 0}
+  .portada .movil{height:auto;aspect-ratio:var(--r,1.7778)}
+  .sobre-datos dl{column-count:2!important;font-size:13px}
+  .play-movil{display:block;position:absolute;left:50%;top:calc(100vw*9/32);transform:translate(-50%,-50%);font-family:var(--mano);font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .cursor-play{display:none}
+  .panel{padding:18px 16px 0}
+  .indice{columns:1} .indice::before{display:none}
+  .sinopsis{margin:0 auto 60px;padding:0 16px}
+  .sinopsis p{font-size:17px}
+  .panel-rotulo{padding:0 16px}
+  .fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 16px 10px;-webkit-overflow-scrolling:touch}
+  .fila button{flex:0 0 38vw;font-size:11px;scroll-snap-align:start}
+  .fila button:hover{transform:none}
+  .controles{opacity:1}
+}
+/* Al presionar play en el celular en vertical: se pide girar la pantalla */
+@media (max-width:900px) and (orientation:portrait){
+  .sala.abierta .girar{display:flex;align-items:center;gap:8px;position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;font-family:var(--mano);font-size:26px;color:#fff;pointer-events:none;animation:aviso 4s ease forwards}
+  .girar b{font-family:var(--font);font-weight:400;font-size:24px;display:inline-block;animation:girar 1.6s ease-in-out infinite}
+}
+@keyframes girar{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+@keyframes aviso{0%,80%{opacity:1}100%{opacity:0}}
+.menu-movil{position:fixed;inset:0;z-index:140;background:var(--negro);display:none;flex-direction:column;justify-content:center;gap:18px;padding:0 24px}
+.menu-movil.abierto{display:flex}
+.menu-movil a{font-size:34px;font-weight:500;color:var(--blanco)}
+.cab.menu-abierto{color:var(--blanco);background:transparent}
+
+/* Rueda 3D: el título del centro en verde; 3 arriba y 3 abajo giran hacia atrás, se achican y se difuminan */
+.rueda{position:relative;height:460px;perspective:1000px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;
+  -webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.rueda button{position:absolute;left:0;right:0;margin:-36px auto 0;width:max-content;max-width:100%;touch-action:none;top:50%;height:72px;display:flex;justify-content:center;align-items:baseline;gap:16px;
+  backface-visibility:hidden;will-change:transform,opacity,filter;cursor:none;transition:color .25s}
+.rueda button b{font-weight:500;letter-spacing:-.03em;font-size:clamp(26px,3.6vw,56px);line-height:1;white-space:nowrap}
+.rueda button small{font-size:12px;letter-spacing:.14em;opacity:.6;white-space:nowrap}
+.rueda button.centro{color:var(--verde)}
+.cursor-play.oscuro{color:var(--negro);text-shadow:none}
+@media (max-width:900px){
+  .rueda{height:360px}
+  .rueda button{height:64px;margin:-32px auto 0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 16px;text-align:center}
+  .rueda button b{font-size:clamp(19px,5.4vw,28px);white-space:normal}
+  .rueda button small{font-size:10px}
+}
+
+/* Cada obra: portada a la izquierda (60 %), sinopsis, laureles y créditos a la derecha (40 %) */
+.obra{display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:clamp(28px,3.4vw,56px);padding:26px 28px 90px;align-items:start}
+.obra .portada{margin:0;position:sticky;top:90px}
+.obra .portada .marco{width:min(100%,calc((100vh - 120px)*var(--r,1.7778)));margin:0}
+.obra .sobre-datos .izq{max-width:calc(100% - 56px)}
+.obra .sinopsis{max-width:none;margin:0;padding:0}
+.obra .sinopsis p{font-size:17px;line-height:1.6}
+.obra .sinopsis .laureles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:30px 0 6px}
+.obra .sinopsis .laurel{background:var(--negro);filter:none}
+.obra .sinopsis .laurel.premio{background:var(--verde)}
+.obra .sinopsis .creditos{columns:2;column-gap:28px;margin-top:30px;font-size:14px;line-height:1.45}
+.obra .sinopsis .creditos>div{break-inside:avoid;margin-bottom:11px}
+.obra .sinopsis .creditos dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+/* Al hacer clic, la portada crece hasta llenar la pantalla */
+.crece{position:fixed;z-index:260;background:#000;object-fit:contain;pointer-events:none;transition:left .75s cubic-bezier(.77,0,.18,1),top .75s cubic-bezier(.77,0,.18,1),width .75s cubic-bezier(.77,0,.18,1),height .75s cubic-bezier(.77,0,.18,1),opacity .35s}
+.sala{transition:opacity .35s}
+@media (max-width:900px){
+  .obra{display:block;padding:0 0 60px}
+  .obra .portada{position:relative;top:auto;margin:18px 0 0}
+  .obra .portada .marco{width:100%}
+  .obra .sinopsis{padding:0 16px}
+}
+
+/* Lista: tres bandas que corren con todas las portadas en movimiento */
+.panel{display:none}
+body.modo-lista .obra{display:none}
+body.modo-obra .bandas{display:none}
+.top h1 a{transition:color .2s} .top h1 a:hover{color:var(--verde)}
+.bandas{padding:22px 0 70px;display:grid;gap:14px;overflow:hidden}
+.banda{overflow:hidden}
+.pista-b{display:flex;gap:14px;width:max-content;will-change:transform;touch-action:pan-y}
+.obra-b{position:relative;display:block;flex:none;height:clamp(160px,calc((100vh - 250px)/2),380px);color:#fff}
+.obra-b .cuadro{display:block;height:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.obra-b.vertical .cuadro{aspect-ratio:9/16}
+.obra-b video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.obra-b:hover video{transform:scale(1.03)}
+.titulo-b{position:absolute;left:14px;right:14px;bottom:12px;text-shadow:0 1px 10px rgba(0,0,0,.6);pointer-events:none}
+.titulo-b b{display:block;font-weight:500;font-size:clamp(15px,1.4vw,22px);line-height:1.1;letter-spacing:-.01em;transition:color .2s}
+.titulo-b small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.obra-b:hover .titulo-b b{color:var(--verde-claro)}
+.obra-b.vertical .titulo-b b{font-size:14px}
+@media (max-width:900px){ .bandas{padding:14px 0 50px;gap:10px} .pista-b{gap:10px} .obra-b{height:clamp(160px,calc((100svh - 210px)/2),240px)} .titulo-b{left:10px;bottom:8px} .titulo-b b{font-size:14px} }
+</style>
+<meta name="description" content="Short films by dEUS eX mACHINA films: EL CORAZÓN NO ES UNA BOMBA, EXPLORADORES DE LA REDONDA, MORAR, ECDISIS/LICUAR, ESCAPE, misoginia PANDORA and misoginia EVA. Full credits, cast and festival screenings.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#0aa1b8">
 <link rel="canonical" href="https://deusexmachinafilms.art/short-films/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,700;1,300&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=148">
-<script type="application/ld+json">[{"@type": "VideoObject", "name": "The Heart Is Not a Bomb", "description": "A group of rebels crosses through the building of the Ministry of Culture of Chile, while the former Minister Paulina Urrutia gives voice to a reflection on the function of art in society, suggesting that the artistic phenomenon allows us to recognize ourselves and activate a powerful internal force capable of transforming reality", "thumbnailUrl": "https://deusexmachinafilms.art/img/corazon.jpg", "uploadDate": "2025-11-27", "embedUrl": "https://www.youtube.com/embed/NNtd6buiv-U", "url": "https://deusexmachinafilms.art/short-films/#corazon", "publisher": {"@type": "Organization", "name": "dEUSeXmACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT14M44S"}, {"@type": "VideoObject", "name": "Explorers of La Redonda", "description": "In the small town of Puerto Octay, in southern Chile, every morning the students of La Redonda School begin their day with meditation. Their desire to learn through play and imagination leads them to create a magic potion that transports them to a natural sanctuary.", "thumbnailUrl": "https://deusexmachinafilms.art/img/exploradores.jpg", "uploadDate": "2025-03-03", "embedUrl": "https://www.youtube.com/embed/zlJKGHxcm4c", "url": "https://deusexmachinafilms.art/short-films/#exploradores", "publisher": {"@type": "Organization", "name": "dEUSeXmACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT9M6S"}, {"@type": "VideoObject", "name": "To Dwell", "description": "MORAR is an invitation to stay, to remain and to allow what is already happening to pass through us. We allow ourselves to be moved by the sacred, by the whispering silence of mystery; and then, the question arises, how much distance is there between Nature and us? Does it even exist?…", "thumbnailUrl": "https://deusexmachinafilms.art/img/morar.jpg", "uploadDate": "2025-02-24", "embedUrl": "https://www.youtube.com/embed/IFP798ZNQTM", "url": "https://deusexmachinafilms.art/short-films/#morar", "publisher": {"@type": "Organization", "name": "dEUSeXmACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT7M53S"}, {"@type": "VideoObject", "name": "Ahora Somos Nosotres", "description": "Three dancers awaken to new surroundings and venture into unknown territory among the natural and historic landmarks of the island of Chiloé, in southern Chile: a journey to find home, accompanied by the music of Pájaros Kiltros.", "thumbnailUrl": "https://deusexmachinafilms.art/img/nosotres.jpg", "uploadDate": "2023-02-14", "embedUrl": "https://player.vimeo.com/video/798903970", "url": "https://deusexmachinafilms.art/short-films/#ahora-somos-nosotres", "publisher": {"@type": "Organization", "name": "dEUSeXmACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT9M56S"}, {"@type": "VideoObject", "name": "Ecdysis: Actions for Shedding Skin. Liquefy", "description": "Short essay film about human transformation in the digital age. Recorded during the Covid 19 pandemic in Valdivia and Valparaiso, Chile, the film presents a group of humans dancing in nature and the city. They are the result of the virtual experiment of a group of stage researchers who sought to approach the ecdysis and metamorphosis of insects, as a metaphor for the profound cultural transformation of society by integrating virtuality into everyday life, a questioning of the notion of presence. The voice-over of the process of how a butterfly is born intersects with another voice asking a series of questions about who we are and how we participate in society", "thumbnailUrl": "https://deusexmachinafilms.art/img/licuar.jpg", "uploadDate": "2025-03-03", "embedUrl": "https://www.youtube.com/embed/FqOBFxX5uBc", "url": "https://deusexmachinafilms.art/short-films/#ecdisis-licuar", "publisher": {"@type": "Organization", "name": "dEUSeXmACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT9M19S"}, {"@type": "VideoObject", "name": "Escape", "description": "This documentary-style dance piece invites us to reflect on and address the dangers of free market capitalism, corrupt leadership, and COVID as a response to social revolution.", "thumbnailUrl": "https://deusexmachinafilms.art/img/escape.jpg", "uploadDate": "2025-03-03", "embedUrl": "https://www.youtube.com/embed/EfCxbCzm9sE", "url": "https://deusexmachinafilms.art/short-films/#escape", "publisher": {"@type": "Organization", "name": "dEUSeXmACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT14M18S"}, {"@type": "VideoObject", "name": "misoginia Pandora", "description": "Pandora is trapped in the city, she wants to free herself from the Box of All Evils. Pandora reflects on consumer society, she decides to break the normal course of the spaces where goods are traded, her weapon is her body, her dance.", "thumbnailUrl": "https://deusexmachinafilms.art/img/pandora.jpg", "uploadDate": "2025-03-03", "embedUrl": "https://www.youtube.com/embed/5uiqnHk1Ly8", "url": "https://deusexmachinafilms.art/short-films/#pandora", "publisher": {"@type": "Organization", "name": "dEUSeXmACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT4M46S"}]</script>
+<script type="application/ld+json">[{"@type": "VideoObject", "name": "The Heart Is Not a Bomb", "description": "A group of rebels crosses through the building of the Ministry of Culture of Chile, while the former Minister Paulina Urrutia gives voice to a reflection on the function of art in society, suggesting that the artistic phenomenon allows us to recognize ourselves and activate a powerful internal force capable of transforming reality", "thumbnailUrl": "https://deusexmachinafilms.art/img/corazon.jpg", "uploadDate": "2025-11-27", "embedUrl": "https://www.youtube.com/embed/NNtd6buiv-U", "url": "https://deusexmachinafilms.art/short-films/#corazon", "publisher": {"@type": "Organization", "name": "dEUS eX mACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT14M44S"}, {"@type": "VideoObject", "name": "Explorers of La Redonda", "description": "In the small town of Puerto Octay, in southern Chile, every morning the students of La Redonda School begin their day with meditation. Their desire to learn through play and imagination leads them to create a magic potion that transports them to a natural sanctuary.", "thumbnailUrl": "https://deusexmachinafilms.art/img/exploradores.jpg", "uploadDate": "2025-03-03", "embedUrl": "https://www.youtube.com/embed/zlJKGHxcm4c", "url": "https://deusexmachinafilms.art/short-films/#exploradores", "publisher": {"@type": "Organization", "name": "dEUS eX mACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT9M6S"}, {"@type": "VideoObject", "name": "To Dwell", "description": "MORAR is an invitation to stay, to remain and to allow what is already happening to pass through us. We allow ourselves to be moved by the sacred, by the whispering silence of mystery; and then, the question arises, how much distance is there between Nature and us? Does it even exist?…", "thumbnailUrl": "https://deusexmachinafilms.art/img/morar.jpg", "uploadDate": "2025-02-24", "embedUrl": "https://www.youtube.com/embed/IFP798ZNQTM", "url": "https://deusexmachinafilms.art/short-films/#morar", "publisher": {"@type": "Organization", "name": "dEUS eX mACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT7M53S"}, {"@type": "VideoObject", "name": "Ahora Somos Nosotres", "description": "Three dancers awaken to new surroundings and venture into unknown territory among the natural and historic landmarks of the island of Chiloé, in southern Chile: a journey to find home, accompanied by the music of Pájaros Kiltros.", "thumbnailUrl": "https://deusexmachinafilms.art/img/nosotres.jpg", "uploadDate": "2023-02-14", "embedUrl": "https://player.vimeo.com/video/798903970", "url": "https://deusexmachinafilms.art/short-films/#ahora-somos-nosotres", "publisher": {"@type": "Organization", "name": "dEUS eX mACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT9M56S"}, {"@type": "VideoObject", "name": "Ecdysis: Actions for Shedding Skin. Liquefy", "description": "Short essay film about human transformation in the digital age. Recorded during the Covid 19 pandemic in Valdivia and Valparaiso, Chile, the film presents a group of humans dancing in nature and the city. They are the result of the virtual experiment of a group of stage researchers who sought to approach the ecdysis and metamorphosis of insects, as a metaphor for the profound cultural transformation of society by integrating virtuality into everyday life, a questioning of the notion of presence. The voice-over of the process of how a butterfly is born intersects with another voice asking a series of questions about who we are and how we participate in society", "thumbnailUrl": "https://deusexmachinafilms.art/img/licuar.jpg", "uploadDate": "2025-03-03", "embedUrl": "https://www.youtube.com/embed/FqOBFxX5uBc", "url": "https://deusexmachinafilms.art/short-films/#ecdisis-licuar", "publisher": {"@type": "Organization", "name": "dEUS eX mACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT9M19S"}, {"@type": "VideoObject", "name": "Escape", "description": "This documentary-style dance piece invites us to reflect on and address the dangers of free market capitalism, corrupt leadership, and COVID as a response to social revolution.", "thumbnailUrl": "https://deusexmachinafilms.art/img/escape.jpg", "uploadDate": "2025-03-03", "embedUrl": "https://www.youtube.com/embed/EfCxbCzm9sE", "url": "https://deusexmachinafilms.art/short-films/#escape", "publisher": {"@type": "Organization", "name": "dEUS eX mACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT14M18S"}, {"@type": "VideoObject", "name": "misoginia Pandora", "description": "Pandora is trapped in the city, she wants to free herself from the Box of All Evils. Pandora reflects on consumer society, she decides to break the normal course of the spaces where goods are traded, her weapon is her body, her dance.", "thumbnailUrl": "https://deusexmachinafilms.art/img/pandora.jpg", "uploadDate": "2025-03-03", "embedUrl": "https://www.youtube.com/embed/5uiqnHk1Ly8", "url": "https://deusexmachinafilms.art/short-films/#pandora", "publisher": {"@type": "Organization", "name": "dEUS eX mACHINA films", "url": "https://deusexmachinafilms.art/"}, "director": {"@type": "Person", "name": "Felipe Díaz Galarce"}, "inLanguage": "es", "duration": "PT4M46S"}]</script>
 <link rel="alternate" hreflang="en" href="https://deusexmachinafilms.art/short-films/">
 <link rel="alternate" hreflang="es" href="https://deusexmachinafilms.art/es/short-films/">
 <link rel="alternate" hreflang="de" href="https://deusexmachinafilms.art/de/short-films/">
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/short-films/">
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
 
-<header>
-  <a class="logo" href="../" aria-label="dEUSeXmACHINA films — home">
-    <img src="../img/logo-cabecera.png" alt="dEUSeXmACHINA films" width="300" height="198"><img class="logo-hover" src="../img/logo-cabecera-verde.png" alt="" aria-hidden="true" width="300" height="198">
-  </a>
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <nav id="menu">
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a class="actual" href="../short-films/">Short Films</a></li>
-      <li><a href="../music-video/">Music Video</a></li>
-      <li><a href="../collaborations/">Performing Arts</a></li>
-      <li><a href="../the-session/">The Session</a></li>
-      <li><a href="../work-in-progress/">Work in progress</a></li>
-      <li><a href="../about-us/">About US</a></li>
-      <li><span class="idioma" role="group" aria-label="Language / Idioma / Sprache"><button type="button" class="bandera-btn" data-lang="en" lang="en" title="English">EN</button><button type="button" class="bandera-btn" data-lang="es" lang="es" title="Español">ES</button><button type="button" class="bandera-btn" data-lang="de" lang="de" title="Deutsch">DE</button></span></li>
-    </ul>
+<header class="cab">
+  <a href="../" class="logo" aria-label="dEUS eX mACHINA films, home"></a>
+  <nav aria-label="Main">
+    <a href="../short-films/" class="actual">Short Films</a>
+    <a href="../music-video/">Music Video</a>
+    <a href="../collaborations/">Performing Arts</a>
+    <a href="../work-in-progress/">Coming Soon</a>
+    <a href="../the-session/">The Session</a>
+    <a href="../about-us/">About</a>
+    <span class="idiomas"><a href="/short-films/" lang="en">EN</a> · <a href="/es/short-films/" lang="es">ES</a> · <a href="/de/short-films/" lang="de">DE</a></span>
   </nav>
+  <button class="menu-btn" id="menu-btn">menu</button>
 </header>
+<nav class="menu-movil" id="menu-movil" aria-label="Main">
+  <a href="../short-films/">Short Films</a><a href="../music-video/">Music Video</a><a href="../collaborations/">Performing Arts</a>
+  <a href="../work-in-progress/">Coming Soon</a><a href="../the-session/">The Session</a><a href="../about-us/">About</a>
+</nav>
 
-<div class="page-head">
-  <h1>Short Films</h1>
-  <div class="sub">09 films</div>
-</div>
+<main>
+  <section class="top"><h1><a href="../short-films/">Short Films</a></h1></section>
+  <section class="bandas" id="bandas" aria-label="Short Films"></section>
 
-<main id="main">
+  <section class="panel">
+    <div class="rueda" id="indice" aria-label="Titles"></div>
+  </section>
 
-  <article class="obra" id="perspectiva">
-
-    <div class="ratio" data-video="IdVenghHG8A" data-titulo="LA PERSPECTIVA DEL ENCUENTRO">
-      <img src="../img/perspectiva.jpg?v=2" alt="LA PERSPECTIVA DEL ENCUENTRO" width="1920" height="1080"><span class="sellos linea" aria-label="Festivals"><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="6° Festival MAGMA 2026 — Danza Contemporánea" style="--laurel:url(../img/laureles/magma-2026.png?v=2);aspect-ratio:655/240"></span><span class="sello-pais">Chile · 2026</span></span></span><span class="marco"><span class="marco-tipo">Trailer</span><h2>The Perspective of Encounter</h2><p class="alt">La perspectiva del encuentro</p></span>
+  <div class="obra">
+  <section class="portada" id="portada" title="play">
+    <div class="marco">
+      <img id="portada-img" alt="">
+      <video class="movil" id="movil" muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="sobre-datos" id="ficha"></div>
+      <span class="play-movil">play</span>
     </div>
-    <p class="sinopsis">An essay documentary filmed during mundomoebio's tour of China in November 2016, based on the reflections of Rocío Rivera Marchevsky, the company's director. A significant moment in which the bond through the body allowed us to understand the cultural transformations we are experiencing today: an invitation to recognize the being that we are through movement, to encounter otherness in a collective construction, from the richness of our singularities and differences. To open ourselves to a perspective in which dance becomes part of society.</p>
-    <div class="ficha"><span>2026</span><span>Duration: 8:21</span><span>Essay documentary — Dance</span><span>Chile — China</span></div>
-    <dl class="creditos">
-      <dt>Director · Cinematography · Editing</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Text · Voice-over</dt><dd>Rocío Rivera Marchevsky</dd>
-      <dt>Dance</dt><dd>Rocío Rivera Marchevsky, David Legue, Daniela Villanueva, Mariella Valdebenito</dd>
-      <dt>Music</dt><dd>Claudio Clavija</dd>
-      <dt>Lighting</dt><dd>Gonzalo Mena</dd>
-      <dt>Costumes</dt><dd>Yosselyn Escobar, Mundomoebio</dd>
-      <dt>Dramaturgical support · Music technician</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Additional camera</dt><dd>David Legue, Rocío Rivera Marchevsky, Gonzalo Mena</dd>
-      <dt>Editing supervision</dt><dd>Sarah Stachová</dd>
-      <dt>Image · Sound post-production</dt><dd>dEUSeXmACHINAfilms</dd>
-      <dt>Executive producers</dt><dd>Felipe Díaz Galarce, Rocío Rivera Marchevsky</dd>
-      <dt>Pre-production</dt><dd>Rocío Rivera Marchevsky</dd>
-      <dt>Producers (China)</dt><dd>Belén García Noblejas (Beijing), Antonieta Landa (Shanghai)</dd>
-      <dt>Translators</dt><dd>Natalia Rojas, Andrea Mella</dd>
-      <dt>In collaboration with</dt><dd>Instituto Cervantes de Beijing, Modern Drama Valley Festival de Jing'han, Shanghai</dd>
-      <dt>Supporters</dt><dd>Programa Otras Instituciones Colaboradoras del Consejo Nacional de la Cultura y las Artes de Chile PAOC, escenalborde, Sala de Arte Escénico UPLA, Parque Cultural de Valparaíso, Centro Comunitario Manuel Rodríguez, Centro Cultural Planeta Polanco</dd>
-      <dt>Funded by</dt><dd>FONDART, Embassy of Chile in China (DIRAC), CENTEX, Mundomoebio, dEUSeXmACHINAfilms</dd>
-      <dt>Thanks to</dt><dd>Edmundo Bustos (Cultural Attaché, Embassy of Chile in China, 2016), the participants of the "mide un segundo" workshops in China, Miri Klein, Juan Díaz Figueroa</dd>
-    </dl>
-  </article>
+  </section>
 
-  <article class="obra" id="corazon">
-    
-    
-    <div class="ratio" data-video="NNtd6buiv-U" data-titulo="EL CORAZÓN NO ES UNA BOMBA">
-      <img src="../img/corazon.jpg?v=2" alt="EL CORAZÓN NO ES UNA BOMBA" width="1920" height="1080"><span class="sellos linea" aria-label="Festivals"><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Cine y Derechos Humanos — Spain · 2025" style="--laurel:url(../img/laureles/barcelona-2025.png);aspect-ratio:370/240"></span><span class="sello-pais">Spain · 2025</span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — InShadow — Portugal · 2025" style="--laurel:url(../img/laureles/inshadow-2025.png);aspect-ratio:404/240"></span><span class="sello-pais">Portugal · 2025</span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Mexico City Videodance — Mexico · 2025" style="--laurel:url(../img/laureles/mexico-2025.png);aspect-ratio:371/240"></span><span class="sello-pais">Mexico · 2025</span></span></span><span class="marco"><span class="marco-tipo">Trailer</span><h2>The Heart Is Not a Bomb</h2><p class="alt">El corazón no es una bomba</p></span>
-    </div>
-    <p class="sinopsis">A group of rebels crosses through the building of the Ministry of Culture of Chile, while the former Minister Paulina Urrutia gives voice to a reflection on the function of art in society, suggesting that the artistic phenomenon allows us to recognize ourselves and activate a powerful internal force capable of transforming reality</p>
-    <p class="sinopsis">The project began with an invitation from the Extension Center of the Ministry of Culture, Arts and Heritage of Chile (CENTEX) to hold a videodance laboratory. It was first conceived as an exercise in dance for the camera. After the laboratory, however, director Felipe Díaz Galarce decided to write a text reflecting on the role of art in society, which would become the voice-over of an essay short film. To give it a voice, he invited actress and former minister Paulina Urrutia, one of the leading figures behind the creation of the Ministry.</p>
-    <div class="ficha"><span>2025</span><span>Duration: 14:44</span><span>Documentary — Essay — Dance</span><span>Chile</span></div>
-    <dl class="creditos">
-      <dt>Written and directed by</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Executive Producer</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Producers</dt><dd>David Legue / Cristóbal Racordon Veliz (CENTEX)</dd>
-      <dt>With the support of</dt><dd>Extension Center of the Ministry of Culture, Arts and Heritage of Chile (CENTEX).</dd>
-      <dt>Choreographic direction</dt><dd>David Legue</dd>
-      <dt>Narrated by</dt><dd>Paulina Urrutia</dd>
-      <dt>Cast</dt><dd>Josefa Torres, Diego Clark Rojas, Alejandra Parga, Milca Galea Robles, Blanche Brunel, Anette Barraza Mena, Vanessa Bravo Espinoza, Nicole Ignacia, Lorena Núñez-Parra, Nicol Sánchez Santis, Mauricio Lagos Morales, Isidora Pizarro Torres, Seba Gaytán, Camila Henríquez Hurtubia, Montserrat Salas Acevedo, Javiera Rosas, Bgirl-Marche, Abril Cáceres Guzmán.</dd>
-      <dt>DOP / Camera</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Drone</dt><dd>Kev thomas, Felipe Díaz Galarce</dd>
-      <dt>Cámara adicional</dt><dd>Aníbal Aravena</dd>
-      <dt>Post producción image</dt><dd>dEUSeXmACHINAfilms</dd>
-      <dt>Edit</dt><dd>Felipe Díaz Galarce, David Legue</dd>
-      <dt>Music</dt><dd>César Bernal (contrabajo), Luciano Laterra (piano), Méniére (electrónica), Javier Kurten (electrónica), Pablo Rivera (batería grabada por Rodrigo Pardo)</dd>
-      <dt>Sound post production</dt><dd>Fábrica del Ruido Records</dd>
-      <dt>Thanks to</dt><dd>Rocío Rivera Marchevsky, Sarah Stachova, Daniel Benítez, Cristian González, Miguel Alvayay, Juan Díaz Figueroa.</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="exploradores">
-    
-    <div class="ratio" data-video="zlJKGHxcm4c" data-titulo="EXPLORADORES DE LA REDONDA">
-      <img src="../img/exploradores.jpg?v=2" alt="EXPLORADORES DE LA REDONDA" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Watch now</span><h2>Explorers of La Redonda</h2><p class="alt">Exploradores de la Redonda</p></span>
-    </div>
-    <p class="sinopsis">In the small town of Puerto Octay, in southern Chile, every morning the students of La Redonda School begin their day with meditation. Their desire to learn through play and imagination leads them to create a magic potion that transports them to a natural sanctuary.</p>
-    <div class="ficha"><span>2025</span><span>Duration: 09:06</span><span>Documentary — Experimental</span><span>Chile</span></div>
-    <dl class="creditos">
-      <dt>Co-produced by</dt><dd>La Redonda and dEUSeXmACHINAfilms.</dd>
-      <dt>Directed, Script, DOP &amp; Editing by</dt><dd>Felipe Díaz Galarce.</dd>
-      <dt>Producers</dt><dd>Magdalena Ibañez &amp; Felipe Díaz Galarce</dd>
-      <dt>Associate producer</dt><dd>David Órdenes</dd>
-      <dt>Children</dt><dd>Alina Browne Ibañez, Leonor Salinas Casas, Loenora Ordenes Nuñez, Mailén García Hechtle, Pedro Villalobos Campos, Lyra Leuba Potdar, Matilda Herrera Herrera, Emma Herrera Herrera, Diego Salinas Casas, Amalia Browne Ibañez, Antonia Ordenes Nuñez, Florencia Paredes Concha, Trinidad Villalobos Campos, Olmo Giraud Acuña, Lila Roo &amp; Jack (dog)</dd>
-      <dt>Guides</dt><dd>Natalia Casas Aguirre, Pablo Salinas Olivares, Magdalena Ibañez Bulnes, Francisca Siebert Hechenleitner, Francisco Pauner Díaz, Pilar Rojas Gaete, Cata Said &amp; David Ordenes.</dd>
-      <dt>Transport</dt><dd>Magdalena Montenegro.</dd>
-      <dt>Translate &amp; Subtitles</dt><dd>Iván Stevens.</dd>
-      <dt>Thanks to</dt><dd>Familia Carromatto</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="morar">
-    
-    <div class="ratio" data-video="IFP798ZNQTM" data-titulo="MORAR">
-      <img src="../img/morar.jpg?v=2" alt="MORAR" width="1920" height="1080"><span class="sellos linea" aria-label="Festivals"><span class="sello premio sello-img" role="img" aria-label="Best Choreography — Movimiento Audiovisual" style="--laurel:url(../img/laureles/movimiento-2023.png);aspect-ratio:370/240"></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Max Sir — Ukraine · 2024" style="--laurel:url(../img/laureles/max-sir-2024.png);aspect-ratio:371/240"></span><span class="sello-pais">Ukraine · 2024</span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Bridges — United States · 2023" style="--laurel:url(../img/laureles/bridges-2023.png);aspect-ratio:371/240"></span><span class="sello-pais">United States · 2023</span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Cuerpo Digital — Bolivia · 2023" style="--laurel:url(../img/laureles/cuerpo-digital-2023.png);aspect-ratio:371/240"></span><span class="sello-pais">Bolivia · 2023</span></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h2>To Dwell</h2><p class="alt">Morar</p></span>
-    </div>
-    <p class="sinopsis">MORAR is an invitation to stay, to remain and to allow what is already happening to pass through us. We allow ourselves to be moved by the sacred, by the whispering silence of mystery; and then, the question arises, how much distance is there between Nature and us? Does it even exist?…</p>
-    <p class="sinopsis">A dance/offering that is born by, with and for La Peña, a natural sanctuary located on the southern coast of the Pacific Ocean. A meeting of women discovering everything that surrounds them.</p>
-    <div class="ficha"><span>2023</span><span>Duration: 07:53</span><span>Essay dance documentary</span><span>Chile</span></div>
-    <dl class="creditos">
-      <dt>Direction, DOP &amp; Edit</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Choreographed by</dt><dd>Simona Luna Lanza</dd>
-      <dt>Script</dt><dd>Simona Luna Lanza &amp; Felipe Díaz Galarce</dd>
-      <dt>Cast (Dance, writing and voices)</dt><dd>Simona Luna Lanza, Shamira Sanhueza Sanhueza, Valentina Balart Marmolejo, Fernanda Flores Guzmán, Paulina Solita Bianchi Valdés, Natalia Crispi Galleguillos, Thayna Olave, Maria Eugenia Lagos García-Burr</dd>
-      <dt>Post Color / Sonido</dt><dd>dEUSeXmACHINAfilms</dd>
-      <dt>Drone</dt><dd>Kev Tomas</dd>
-      <dt>Music</dt><dd>Elías André</dd>
-      <dt>Executive Production</dt><dd>Felipe Díaz Galarce &amp; Alejandra Canales</dd>
-      <dt>Thanks to</dt><dd>Rocío Rivera Marchevsky, Cecilia Muñoz, David Legue, Omar Rivera Rivera.</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="ahora-somos-nosotres">
-    
-    <div class="ratio" data-vimeo="798903970" data-titulo="AHORA SOMOS NOSOTRES">
-      <img src="../img/nosotres.jpg?v=2" alt="AHORA SOMOS NOSOTRES" width="1920" height="1080"><span class="sellos linea" aria-label="Festivals"><span class="sello premio sello-img" role="img" aria-label="Best Sound &amp; Music — Style, Experimental, Fashion Film Festival" style="--laurel:url(../img/laureles/style-experimental-2023-best-sound.png);aspect-ratio:371/240"></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Style, Experimental, Fashion Film Festival — 2023" style="--laurel:url(../img/laureles/style-experimental-2023.png);aspect-ratio:371/240"></span><span class="sello-pais">2023</span></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h2>Ahora Somos Nosotres</h2><p class="alt solo-en">Now We Are Us</p></span>
-    </div>
-    <p class="sinopsis">Three dancers awaken to new surroundings and venture into unknown territory among the natural and historic landmarks of the island of Chiloé, in southern Chile: a journey to find home, accompanied by the music of Pájaros Kiltros.</p>
-    <div class="ficha"><span>2022</span><span>Duration: 09:56</span><span>Chile — USA</span></div>
-    <dl class="creditos">
-      <dt>Choreographed and directed by</dt><dd>Heidi Duckler</dd>
-      <dt>DOP and Editing</dt><dd>Felipe Díaz Galarce.</dd>
-      <dt>Dancers</dt><dd>Rebecca Lee, Jobel Medina, Javan Mngrezzo.</dd>
-      <dt>Music</dt><dd>Pájaros Kiltros</dd>
-      <dt>Co-produced by</dt><dd>Heidi Duckler Dance and dEUSeXmACHINAfilms.</dd>
-      <dt>Suporting</dt><dd>Mid Atlantic Arts Foundation, Fitich Festival.</dd>
-      <dt>Thanks to</dt><dd>Gabriella Recabarren Bahamonde, Léa Le Cloarec.</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="ecdisis-licuar">
-    
-    <div class="ratio" data-video="FqOBFxX5uBc" data-titulo="ECDISIS acciones para mudar de piel. LICUAR">
-      <img src="../img/licuar.jpg?v=2" alt="ECDISIS acciones para mudar de piel. LICUAR" width="1920" height="1080"><span class="sellos" aria-label="Festivals"><span class="sello"><span class="st"><em>Official Selection</em><b>Cine Bio-Bío</b><i>Chile</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Santiago a Mil</b><i>Chile</i></span></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h2>Ecdysis: Actions for Shedding Skin. Liquefy</h2><p class="alt">Ecdisis acciones para mudar de piel. Licuar</p></span>
-    </div>
-    <p class="sinopsis">Short essay film about human transformation in the digital age. Recorded during the Covid 19 pandemic in Valdivia and Valparaiso, Chile, the film presents a group of humans dancing in nature and the city. They are the result of the virtual experiment of a group of stage researchers who sought to approach the ecdysis and metamorphosis of insects, as a metaphor for the profound cultural transformation of society by integrating virtuality into everyday life, a questioning of the notion of presence. The voice-over of the process of how a butterfly is born intersects with another voice asking a series of questions about who we are and how we participate in society</p>
-    <div class="ficha"><span>2021</span><span>Duration: 9:19</span><span>Essay dance documentary</span><span>Chile</span></div>
-    <dl class="creditos">
-      <dt>Colective authory by</dt><dd>Mundomoebio</dd>
-      <dt>Co-produced by</dt><dd>Mundomoebio and dEUSeXmACHINAfilms.</dd>
-      <dt>Research, creation, design &amp; performers</dt><dd>Rocío Rivera Marchevsky, Daniela Villanueva Tolosa, David Legue Legue, Felipe Díaz Galarce, Omar Rivera Rivera, Alexandra Farías Aguirre.</dd>
-      <dt>DOP &amp; Edit</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Training</dt><dd>Daniela Villanueva Tolosa, Rocío Rivera Marchevsky, David Legue Legue</dd>
-      <dt>General Producers</dt><dd>Alexandra Farías Aguirre, Rocío Rivera Marchevsky</dd>
-      <dt>Post producción</dt><dd>dEUSeXmACHINAfilms</dd>
-      <dt>Cámara adicional</dt><dd>Mariella Valdebenito Ruffo, Manuel López</dd>
-      <dt>Drone</dt><dd>Nico Durán</dd>
-      <dt>Stagecraft theater</dt><dd>Omar Rivera Rivera, Claudia Fuentes</dd>
-      <dt>Stagecraft collaborator</dt><dd>Jorge Espinoza</dd>
-      <dt>Theater sound</dt><dd>Miguel Jáuregui Arévalo</dd>
-      <dt>Photo</dt><dd>Nelson Campos Ros</dd>
-      <dt>Scientific advice</dt><dd>Laboratorio Costero de Recursos Acuáticos Calfuco de la Universidad Austral de Chile, Museo de Historia Natural de Valparaíso.</dd>
-      <dt>Suporting</dt><dd>Parque Cultural de Valparaíso, Centro Cultural Matucana 100, Teatro Municipal de Quilpué Juan Bustos Ramírez</dd>
-      <dt>Finance</dt><dd>Fondart Regional 2020 Mundomoebio</dd>
-      <dt>Collaborators</dt><dd>Mariella Valdebenito, Lukax Santana, Daniel Nunes, Turba</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="escape">
-    
-    <div class="ratio" data-video="EfCxbCzm9sE" data-titulo="ESCAPE">
-      <img src="../img/escape.jpg?v=2" alt="ESCAPE" width="1920" height="1080"><span class="sellos" aria-label="Festivals"><span class="sello premio sello-img" role="img" aria-label="Honorable Mention — Mexico City Videodance" style="--laurel:url(../img/laureles/mexico-2020-mencion.png);aspect-ratio:370/240"></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Bucharest Dance Film — Romania · 2020" style="--laurel:url(../img/laureles/bucharest-2020.png);aspect-ratio:371/240"></span><span class="sello-pais">Romania · 2020</span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — InShadow — Portugal · 2020" style="--laurel:url(../img/laureles/inshadow-2020.png);aspect-ratio:287/240"></span><span class="sello-pais">Portugal · 2020</span></span><span class="sello premio sello-img" role="img" aria-label="Finalist — Dance Camera West" style="--laurel:url(../img/laureles/dance-camera-west-2021-finalist.png);aspect-ratio:370/240"></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — LA Dance Shorts — United States · 2020" style="--laurel:url(../img/laureles/la-dance-shorts-2020.png);aspect-ratio:371/240"></span><span class="sello-pais">United States · 2020</span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Screendance Miami — United States · 2021" style="--laurel:url(../img/laureles/screendance-miami-2021.png);aspect-ratio:453/240"></span><span class="sello-pais">United States · 2021</span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — CAPITOL Dance &amp; Cinema — United States · 2020" style="--laurel:url(../img/laureles/capitol-2020.png);aspect-ratio:371/240"></span><span class="sello-pais">United States · 2020</span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Cascadia Dance &amp; Cinema — Canada · 2020" style="--laurel:url(../img/laureles/cascadia-2020.png);aspect-ratio:371/240"></span><span class="sello-pais">Canada · 2020</span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Artes Mediales</b><i>Chile</i></span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Fintdaz — Chile · 2020" style="--laurel:url(../img/laureles/fintdaz-2020.png);aspect-ratio:371/240"></span><span class="sello-pais">Chile · 2020</span></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h2>Escape</h2></span>
-    </div>
-    <p class="sinopsis">This documentary-style dance piece invites us to reflect on and address the dangers of free market capitalism, corrupt leadership, and COVID as a response to social revolution.</p>
-    <div class="ficha"><span>2020</span><span>Duration: 14:18</span><span>Essay dance documentary</span><span>Chile — USA</span></div>
-    <dl class="creditos">
-      <dt>Co-produced by</dt><dd>Heidi Duckler Dance and dEUSeXmACHINAfilms.</dd>
-      <dt>Direction</dt><dd>Heidi Duckler.</dd>
-      <dt>Production design</dt><dd>María Fernanda Videla Urra.</dd>
-      <dt>Script</dt><dd>Heidi Duckler, Himerría Wortham, Felipe Díaz Galarce.</dd>
-      <dt>DOP and Editing</dt><dd>Felipe Díaz Galarce.</dd>
-      <dt>Dancers</dt><dd>Himerria Wortham, Tess Hewlitt, Ryan Walker Page.</dd>
-      <dt>Music</dt><dd>Elías André, Daniel Celsi.</dd>
-      <dt>Aditional camera</dt><dd>David Legue, Mariafernanda Altamirano Fernandez, Aníbal Aravena.</dd>
-      <dt>Drone</dt><dd>Nico Durán, Nicolás Briones Dos Santos.</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="pandora">
-    
-    <div class="ratio" data-video="5uiqnHk1Ly8" data-titulo="misoginia PANDORA">
-      <img src="../img/pandora.jpg?v=2" alt="misoginia PANDORA" width="1920" height="1080"><span class="sellos largo" aria-label="Festivals"><span class="sello premio"><span class="st"><em>Best Film</em><b>Imagitari DJK Fest</b><i>Indonesia · 2018</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Iowa ScreenDance</b><i>United States</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Festival ABC</b><i>Spain</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Dança em Foco</b><i>Brazil</i></span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Video Danza Chile — Chile · 2017" style="--laurel:url(../img/laureles/fivc-2017.png);aspect-ratio:290/240"></span><span class="sello-pais">Chile · 2017</span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Cine Ituzaingó</b><i>Argentina</i></span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Flexiff — Australia · 2017" style="--laurel:url(../img/laureles/flexiff-2017.png);aspect-ratio:315/240"></span><span class="sello-pais">Australia · 2017</span></span><span class="sello"><span class="st"><em>Official Selection</em><b>FIDIC Cocoa</b><i>Argentina</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Intermediaciones</b><i>Colombia</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>São Carlos Videodance</b><i>Brazil</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>La mida no importa</b><i>Spain</i></span></span><span class="sello-bloque"><span class="sello sello-img" role="img" aria-label="Official Selection — Bugarte — Colombia · 2017" style="--laurel:url(../img/laureles/bugarte-2017.png);aspect-ratio:179/240"></span><span class="sello-pais">Colombia · 2017</span></span><span class="sello"><span class="st"><em>Official Selection</em><b>MiTS</b><i>Spain</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Sardinian Festival</b><i>Italy</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>CCPC</b><i>Costa Rica</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Bekraf Fest</b><i>Indonesia</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>FICESMI</b><i>Argentina</i></span></span></span><span class="marco"><span class="marco-tipo">Watch now</span><h2>misoginia Pandora</h2><p class="alt solo-en">Misogyny Pandora</p></span>
-    </div>
-    <p class="sinopsis">Pandora is trapped in the city, she wants to free herself from the Box of All Evils. Pandora reflects on consumer society, she decides to break the normal course of the spaces where goods are traded, her weapon is her body, her dance.</p>
-    <div class="ficha"><span>2018</span><span>Duration: 04:46</span><span>Essay dance documentary</span><span>Chile — Sweden</span></div>
-    <dl class="creditos">
-      <dt>Co-Produced by</dt><dd>dEUSeXmACHINAfilms &amp; TURBA</dd>
-      <dt>Direction</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Script</dt><dd>Javiera Acuña Rosati y Felipe Díaz Galarce</dd>
-      <dt>DOP and Editing</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Assistant camera</dt><dd>Eduardo Hinojosa</dd>
-      <dt>Music</dt><dd>Drömmen-Staden «una vida mejor» de Jorge Alcaide, Oskar Fredrik Symfonietta och Kör.</dd>
-      <dt>Performer</dt><dd>Javiera Acuña Rosati.</dd>
-      <dt>Distribution</dt><dd>Irvin Castro</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="eva">
-    
-    <div class="ratio" data-video="oR5ceRhGGgg" data-titulo="misoginia EVA">
-      <img src="../img/eva.jpg" alt="misoginia EVA" width="1920" height="1080"><span class="sellos columna" aria-label="Festivals"><span class="sello"><span class="st"><em>Official Selection</em><b>Danzalborde</b><i>Chile · 2016</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>InVe</b><i>Chile · 2016</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>Athens Video Dance Project</b><i>Greece · 2016</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>El Cruce</b><i>Argentina · 2016</i></span></span><span class="sello"><span class="st"><em>Official Selection</em><b>LUMEN</b><i>Chile · 2016</i></span></span></span><span class="marco"><span class="marco-tipo">Teaser</span><h2>misoginia EVA</h2><p class="alt solo-en">Misogyny Eve</p></span>
-    </div>
-    <p class="sinopsis">The first part of the series Misoginia: Eva, Pandora, Lilith. A woman walks through the city, its temples, its subway and its street festivals, discovering her own sensuality.</p>
-    <div class="ficha"><span>2016</span><span>Duration: 04:41</span><span>Videodance</span><span>Chile</span></div>
-    <dl class="creditos">
-      <dt>Production</dt><dd>TURBA</dd>
-      <dt>Direction</dt><dd>Felipe Díaz Galarce &amp; Wayra Galland Carbo</dd>
-      <dt>Performer</dt><dd>Paula Aguirre</dd>
-      <dt>Music</dt><dd>«Eva» Bernardo Naranjo; «Las Estaciones de Eva» AZKO &amp; Daniel Benítez Pérez</dd>
-      <dt>Graphics</dt><dd>Gonzalo Olivares</dd>
-    </dl>
-  </article>
-
+  <section class="sinopsis" id="sinopsis"></section>
+  </div>
 </main>
 
-<footer class="contacto-banda" id="contacto">
-  <p class="cb-texto">To request more information, email us directly.</p>
-  <a class="cb-mail" href="mailto:felipediazgalarce@gmail.com">info@deusexmachinafilms.art</a>
-  <p class="cb-links"><a href="tel:+436706523489">+43 670 652 3489</a><a href="https://wa.me/436706523489" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/felipe-d%C3%ADaz-galarce-96b893441/" target="_blank" rel="noopener">LinkedIn</a></p>
-  <p class="cb-pie">© <span id="year">2026</span> dEUSeXmACHINA Films — Chile · Austria</p>
-</footer>
-<script src="../script.js?v=149"></script>
-<script data-goatcounter="https://deusexmachinafilms.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<span class="cursor-play" id="cursor-play" aria-hidden="true">play</span>
+<div class="sala" id="sala" role="dialog" aria-label="Short film">
+  <p class="quien" id="quien"></p>
+  <button class="cerrar" id="cerrar">close ×</button>
+  <span class="girar" aria-hidden="true"><b>↻</b> turn your phone</span>
+  <div class="rep pausado" id="rep"><div id="yt"></div><div class="tapa"></div>
+    <div class="controles"><button id="pp">play</button><span class="tiempo" id="tiempo">0:00</span><div class="barra" id="barra"><i></i></div><button id="son">sound off</button></div>
+  </div>
+</div>
+
+<script src="../assets/bandas.js"></script>
+<script>
+(async function(){
+  /* Los 9 cortos, con los mismos datos, sinopsis, créditos y laureles de la página actual del sitio */
+  const media={perspectiva:'perspectiva',corazon:'corazon',exploradores:'exploradores',morar:'morar','ahora-somos-nosotres':'nosotres',
+    'ecdisis-licuar':'licuar',escape:'escape',pandora:'pandora',eva:'eva'};
+  const corto={'ecdisis-licuar':'Ecdysis: Liquefy'};
+  const J=await fetch('../assets/short-films.json?v=3').then(r=>r.json());
+  const PR=await fetch('../assets/laureles/proporciones.json?v=2').then(r=>r.json());
+  const RAMAS=await fetch('../assets/laureles/ramas.json?v=3').then(r=>r.json()).catch(()=>({}));  /* alto de las ramas dentro de cada laurel: todas las ramas miden lo mismo */
+  const V=J.map(o=>({id:o.id,img:media[o.id],yt:o.yt,vimeo:o.vimeo,titulo:o.titulo,nombre:corto[o.id]||o.titulo,original:o.original,
+    genero:o.ficha.find(f=>/—|documentary|Videodance/i.test(f)&&!/^Duration/.test(f))||'',
+    datos:o.ficha.map(f=>f.replace(/^Duration:\s*/,'')),sinopsis:o.sinopsis,cred:o.creditos,
+    lau:o.laureles.map(l=>[l.png,l.label,l.verde]),tipo:o.tipo}));
+  const indice=document.getElementById('indice'), portada=document.getElementById('portada'), pimg=document.getElementById('portada-img'),
+        ficha=document.getElementById('ficha'), sinopsis=document.getElementById('sinopsis'), cp=document.getElementById('cursor-play');
+  indice.innerHTML=V.map((v,i)=>`<button data-i="${i}"><b>${v.nombre}</b><small>${v.datos[0]}</small></button>`).join('');
+  const botones=[...indice.children];
+  let actual=-1;
+  const clips={perspectiva:'../assets/clips/perspectiva-v2.mp4',corazon:'../assets/clips/corazon-v4.mp4','ecdisis-licuar':'../assets/clips/licuar-6s.mp4',morar:'../assets/clips/morar-6s.mp4'};
+  /* Portadas que repiten más largo (6 s, para que alcancen a verse 3 planos o más) */
+  const bucleDe={'ecdisis-licuar':6,morar:6,corazon:99};
+  const movil=document.getElementById('movil'); movil.muted=true;
+  movil.addEventListener('playing',()=>movil.classList.add('listo'));
+  movil.addEventListener('timeupdate',()=>{ if(movil.currentTime>=((V[actual]&&bucleDe[V[actual].id])||99)) movil.currentTime=0; });
+  const textoPlay=()=>'play';
+
+  /* Si los créditos no caben dentro de la portada, la letra se achica un poco (nunca menos de 10 px) */
+  function ajustar(){
+    const m=document.querySelector('.sobre-datos'), dl=document.querySelector('.sobre-datos .der .laureles'); if(!dl||innerWidth<=900)return;
+    let t=12.5; dl.style.fontSize=''; dl.style.columnCount=''; dl.parentElement.style.width=''; document.querySelector('.sobre-datos').style.removeProperty('--der');
+    const sale=()=>[...dl.children].some(x=>x.getBoundingClientRect().bottom>m.getBoundingClientRect().bottom-20);
+    while(sale()&&t>10.5){ t-=.5; dl.style.fontSize=t+'px'; }
+    if(sale()){ dl.style.columnCount=3; dl.parentElement.style.width='46%'; document.querySelector('.sobre-datos').style.setProperty('--der','46%'); t=12; dl.style.fontSize=t+'px'; while(sale()&&t>9.5){ t-=.5; dl.style.fontSize=t+'px'; } }
+    const ls=[...document.querySelectorAll('.sobre-datos .laurel')].filter(()=>document.querySelectorAll('.sobre-datos .laurel').length>8); let k=1; while(sale()&&k>.6){ k-=.1; ls.forEach(l=>{ l.style.height=Math.round(54*k)+'px'; l.style.width=Math.round(parseFloat(l.dataset.w)*k)+'px'; }); }
+  }
+  addEventListener('resize',()=>requestAnimationFrame(ajustar));
+  pimg.addEventListener('load',()=>requestAnimationFrame(ajustar));
+  function mostrar(i,suave){
+    const v=V[i];
+    const pintar=()=>{
+      if(actual!==i) return;
+      movil.classList.remove('listo'); movil.src=clips[v.id]||`../video/home/${v.img}.mp4`; if(!document.getElementById('sala').classList.contains('abierta')) movil.play().catch(()=>{});
+      pimg.onload=()=>document.querySelector('.portada .marco').style.setProperty('--r',(pimg.naturalWidth/pimg.naturalHeight).toFixed(4)); pimg.src=v.id==='perspectiva'?'../assets/portadas/perspectiva.jpg':`../img/${v.img}.jpg`; document.querySelector('.portada .marco').classList.toggle('franjas',v.id==='pandora'); pimg.alt=v.titulo;
+      ficha.innerHTML=`<div class="izq"><p class="artista">${v.genero}</p><h2>${v.titulo}</h2>${v.original&&v.original!==v.titulo?`<p class="alt">${v.original}</p>`:''}
+        <div class="datos">${v.datos.filter(d=>d!==v.genero).map(d=>`<span>${d}</span>`).join('')}</div></div>
+        ${v.lau.length===1?`<div class="laureles lau-izq">${v.lau.map(([p,t,g])=>`<i class="laurel${g?' premio':''}" title="${t.replace(/"/g,'&quot;')}" data-w="${p==='magma-2026'?212:Math.min(140,Math.round(54*(PR[p]||1.5)))}" style="--src:url(../assets/laureles/${p}.png);${p==='magma-2026'?'height:80px;width:212px;max-width:none':`width:${Math.min(140,Math.round(54*(PR[p]||1.5)))}px`}"></i>`).join('')}</div>`:''}
+        <div class="der">
+        ${v.lau.length>1?`<div class="laureles">${v.lau.map(([p,t,g])=>`<i class="laurel${g?' premio':''}" title="${t.replace(/"/g,'&quot;')}" data-w="${p==='magma-2026'?212:Math.min(140,Math.round(54*(PR[p]||1.5)))}" style="--src:url(../assets/laureles/${p}.png);${p==='magma-2026'?'height:80px;width:212px;max-width:none':`width:${Math.min(140,Math.round(54*(PR[p]||1.5)))}px`}"></i>`).join('')}</div>`:''}</div>`;
+      sinopsis.innerHTML=v.sinopsis.map(p=>`<p>${p}</p>`).join('')+`<dl class="creditos">${v.cred.map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl>`; columna();
+      document.querySelector('.play-movil').textContent=textoPlay(v); cp.textContent=textoPlay(v);
+      portada.classList.remove('cambia');
+      requestAnimationFrame(ajustar);
+    };
+    botones.forEach((b,j)=>b.classList.toggle('elegido',j===i));
+    actual=i;
+    if(suave){ portada.classList.add('cambia'); setTimeout(pintar,420); } else pintar();
+  }
+  /* Rueda: se gira con scroll, arrastrando o con las flechas. Al detenerse, la portada del título verde corre abajo.
+     Clic en el título verde: play. Clic en otro título: la rueda lo trae al centro. */
+  const rueda=document.getElementById('indice'), N=botones.length, PASO=24;
+  let pos=0, meta=0, animando=false, quieto=null, suelta=null, arr=null, arrastrado=false;
+  const envolver=d=>{ d=((d%N)+N)%N; return d>N/2?d-N:d; };
+  const esp=()=>innerWidth<=900?58:74;
+  function pintarRueda(){
+    const R=esp()/Math.sin(PASO*Math.PI/180);
+    botones.forEach((b,i)=>{ const d=envolver(i-pos), a=Math.abs(d);
+      b.style.transform=`translateZ(${-R}px) rotateX(${(-d*PASO).toFixed(2)}deg) translateZ(${R}px) scale(${(1-Math.min(a,4)*.07).toFixed(3)})`;
+      b.style.opacity=a>3.5?0:Math.max(0,1-a*.26).toFixed(3);
+      b.style.filter=a<.05?'none':`blur(${(a*1.3).toFixed(2)}px)`;
+      b.style.visibility=a>3.7?'hidden':'visible';
+      b.tabIndex=a<.5?0:-1;
+      b.classList.toggle('centro',a<.5); });
+  }
+  function animar(){ pos+=(meta-pos)*.16; if(Math.abs(meta-pos)<.002) pos=meta; pintarRueda();
+    if(pos!==meta) requestAnimationFrame(animar); else { animando=false; asentado(); } }
+  function ir(m){ meta=m; if(!animando){ animando=true; requestAnimationFrame(animar); } }
+  function asentado(){ const i=((Math.round(meta)%N)+N)%N; clearTimeout(quieto); quieto=setTimeout(()=>{ if(i!==actual) mostrar(i,true); },120); }
+  rueda.addEventListener('wheel',e=>{ if(!e.target.closest('button')) return; e.preventDefault(); const dy=e.deltaMode===1?e.deltaY*30:e.deltaY; ir(meta+dy/110);
+    clearTimeout(suelta); suelta=setTimeout(()=>ir(Math.round(meta)),140); },{passive:false});
+  rueda.addEventListener('pointerdown',e=>{ if(!e.target.closest('button')) return; arr={y:e.clientY,m:meta,mov:false}; });
+  addEventListener('pointermove',e=>{ if(!arr)return; const dy=e.clientY-arr.y; if(Math.abs(dy)>6) arr.mov=true; if(arr.mov) ir(arr.m-dy/esp()); });
+  addEventListener('pointerup',()=>{ if(!arr)return; const mov=arr.mov; arr=null; if(mov){ arrastrado=true; ir(Math.round(meta)); setTimeout(()=>arrastrado=false,0); } });
+  addEventListener('pointercancel',()=>{ if(arr){ arr=null; ir(Math.round(meta)); } });
+  botones.forEach((b,i)=>b.onclick=()=>{ if(arrastrado) return; const d=envolver(i-meta);
+    if(Math.abs(d)<.5){ clearTimeout(quieto); if(i!==actual) mostrar(i,false); abrir(i); } else ir(Math.round(meta+d)); });
+  rueda.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'){ e.preventDefault(); ir(Math.round(meta)+1); } else if(e.key==='ArrowUp'){ e.preventDefault(); ir(Math.round(meta)-1); } });
+  addEventListener('resize',pintarRueda);
+  pintarRueda();
+  /* Cursor sobre la rueda: "scroll"; sobre el título verde: "play" */
+  rueda.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; const t=e.target.closest('button'); if(!t){ cp.classList.remove('on'); return; } cp.textContent=t.classList.contains('centro')?'play':'scroll'; cp.classList.add('on','oscuro'); });
+  rueda.addEventListener('mouseleave',()=>cp.classList.remove('on','oscuro'));
+  portada.onclick=()=>actual>=0&&abrir(actual);
+  /* Desde el home (#escape, #pandora…): la rueda llega con esa obra al centro y la página baja a su video */
+  /* (el arranque lo decide modo(): lista de bandas u obra) */
+
+  /* Cursor "play" sobre toda la portada */
+  portada.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; cp.textContent='play'; cp.classList.remove('oscuro'); cp.classList.add('on'); });
+  portada.addEventListener('mouseleave',()=>cp.classList.remove('on'));
+
+  /* Reproductor propio sobre YouTube, en negro */
+  const sala=document.getElementById('sala'), rep=document.getElementById('rep'), pp=document.getElementById('pp'), son=document.getElementById('son'),
+        barra=document.getElementById('barra'), tiempo=document.getElementById('tiempo');
+  const fmt=s=>{s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  let yt=null, sonando=false, mudo=false;
+  const estado=s=>{ sonando=s; rep.classList.toggle('pausado',!s); pp.textContent=s?'pause':'play'; };
+  const api=new Promise(r=>{ window.onYouTubeIframeAPIReady=r; const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
+  /* La portada crece hasta llenar la pantalla al abrir, y vuelve a su lugar al cerrar (en computador) */
+  const marcoEl=document.querySelector('.portada .marco'), grande=()=>innerWidth>900;
+  function foto(){
+    try{ if(movil.readyState>=2&&movil.videoWidth){ const c=document.createElement('canvas'); c.width=movil.videoWidth; c.height=movil.videoHeight; c.getContext('2d').drawImage(movil,0,0); return c; } }catch(e){}
+    const im=document.createElement('img'); im.src=pimg.src; return im;
+  }
+  const ubicar=(el,r)=>Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  function expandir(){
+    if(!grande()) return;
+    const el=foto(); el.className='crece'; ubicar(el,marcoEl.getBoundingClientRect()); document.body.appendChild(el);
+    sala.style.opacity='0'; void el.offsetWidth;
+    ubicar(el,{left:0,top:0,width:innerWidth,height:innerHeight});
+    setTimeout(()=>{ sala.style.opacity='1'; setTimeout(()=>el.remove(),380); },760);
+  }
+  function encoger(){
+    if(!grande()) return;
+    const el=foto(); el.className='crece'; ubicar(el,{left:0,top:0,width:innerWidth,height:innerHeight}); document.body.appendChild(el); void el.offsetWidth;
+    ubicar(el,marcoEl.getBoundingClientRect());
+    setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),380); },760);
+  }
+  /* Laureles y créditos pasan a la columna derecha: sinopsis, laureles, créditos */
+  function columna(){
+    const lau=ficha.querySelector('.laureles'), dl=ficha.querySelector('dl')||sinopsis.querySelector('dl');
+    if(lau){ lau.className='laureles'; sinopsis.appendChild(lau);
+      /* En la columna, todos los laureles a la misma altura y con su proporción real */
+      lau.querySelectorAll('.laurel').forEach(l=>{ const n=(/laureles\/([^.]+)\.png/.exec(l.style.getPropertyValue('--src'))||[])[1];
+        const r=n==='magma-2026'?212/80:(PR[n]||1.5), H=Math.min(140,Math.round(80/(RAMAS[n]||.95))); l.style.height=H+'px'; l.style.width=Math.round(H*r)+'px'; l.style.maxWidth='none'; }); }
+    if(dl){ dl.className='creditos'; dl.removeAttribute('style'); sinopsis.appendChild(dl); }
+  }
+  async function abrir(i){
+    const v=V[i]; document.getElementById('quien').innerHTML=`<b>${v.titulo}</b>${v.datos[0]}`;
+    expandir(); sala.classList.add('abierta'); document.body.style.overflow='hidden';
+    if(matchMedia('(max-width:900px)').matches){ const g=sala.querySelector('.girar'); g.style.animation='none'; void g.offsetWidth; g.style.animation='';
+      try{ sala.requestFullscreen&&sala.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{}); }catch(e){} } document.getElementById('cursor-play').classList.remove('on');
+    movil.pause();
+    if(v.vimeo){ abrirVimeo(v); return; }
+    quitarVimeo();
+    await api;
+    if(yt){ yt.loadVideoById(v.yt); return; }
+    yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:v.yt,
+      playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0},
+      events:{onStateChange:e=>{ if(e.data===1)estado(true); if(e.data===2||e.data===0)estado(false); }}});
+  }
+  /* Ahora Somos Nosotres está en Vimeo: mismo reproductor, Vimeo por debajo */
+  let vm=null, vmT=0, vmD=0;
+  function quitarVimeo(){ const f=rep.querySelector('iframe.vimeo'); if(f){ f.remove(); vm=null; } const y=rep.querySelector('#yt'); if(y) y.style.display=''; }
+  function abrirVimeo(v){
+    yt&&yt.stopVideo&&yt.stopVideo(); const y=rep.querySelector('#yt'); if(y) y.style.display='none';
+    const f=document.createElement('iframe'); f.className='vimeo'; f.allow='autoplay; fullscreen';
+    f.src=`https://player.vimeo.com/video/${v.vimeo}?autoplay=1&controls=0&title=0&byline=0&portrait=0&dnt=1`;
+    rep.insertBefore(f,rep.querySelector('.tapa'));
+    const iniciar=()=>{ vm=new Vimeo.Player(f); vm.on('play',()=>estado(true)); vm.on('pause',()=>estado(false)); vm.on('ended',()=>estado(false)); vm.on('timeupdate',x=>{vmT=x.seconds;vmD=x.duration}); };
+    if(window.Vimeo) iniciar(); else { const sc=document.createElement('script'); sc.src='https://player.vimeo.com/api/player.js'; sc.onload=iniciar; document.head.appendChild(sc); }
+  }
+  function cerrar(){ if(sala.classList.contains('abierta')) encoger(); movil.play().catch(()=>{}); vm&&vm.pause&&vm.pause().catch(()=>{}); quitarVimeo(); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} yt&&yt.stopVideo&&yt.stopVideo(); estado(false); sala.classList.remove('abierta'); document.body.style.overflow=''; }
+  const alternar=()=>{ if(vm){ sonando?vm.pause():vm.play(); return; } if(!yt)return; sonando?yt.pauseVideo():yt.playVideo(); };
+  rep.querySelector('.tapa').onclick=alternar; pp.onclick=alternar;
+  son.onclick=()=>{ mudo=!mudo; if(vm) vm.setMuted(mudo); else if(yt){ mudo?yt.mute():yt.unMute(); } son.textContent=mudo?'sound on':'sound off'; };
+  barra.onclick=e=>{ const r=barra.getBoundingClientRect(), f=(e.clientX-r.left)/r.width; if(vm){ vm.setCurrentTime(f*vmD); return; } if(!yt)return; yt.seekTo(f*yt.getDuration(),true); };
+  setInterval(()=>{ let t,d; if(vm){ t=vmT; d=vmD; } else { if(!yt||!yt.getDuration)return; t=yt.getCurrentTime(); d=yt.getDuration(); } if(d){ barra.firstElementChild.style.width=(t/d*100)+'%'; tiempo.textContent=fmt(t)+' / '+fmt(d);} },400);
+  document.getElementById('cerrar').onclick=cerrar;
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&sala.classList.contains('abierta'))cerrar(); });
+
+  /* Menú del celular */
+  const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
+
+  /* Transición de llegada y de vuelta */
+  const telon=document.querySelector('.telon');
+  setTimeout(()=>{ telon.className='telon sale'; },80);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]'); if(!a||!/^(?!https?:|mailto:|tel:|#)/.test(a.getAttribute('href')))return;
+    e.preventDefault(); telon.className='telon'; void telon.offsetWidth; telon.classList.add('entra'); setTimeout(()=>location.href=a.href,750);
+  });
+  addEventListener('pageshow',e=>{ if(e.persisted) telon.className='telon sale'; });
+
+  /* Dos vistas en la misma página: sin #obra, las tres bandas; con #obra, la página personal de esa obra */
+  const bandas=crearBandas(document.getElementById('bandas'),V.map(v=>({href:'#'+v.id,src:clips[v.id]||`../video/home/${v.img}.mp4`,poster:v.id==='perspectiva'?'../assets/portadas/perspectiva.jpg':`../img/${v.img}.jpg`,titulo:v.nombre,sub:v.datos[0],bucle:bucleDe[v.id]})));
+  function modo(){
+    const i=V.findIndex(v=>'#'+v.id===location.hash);
+    if(sala.classList.contains('abierta')) cerrar();
+    if(i>=0){ document.body.className='modo-obra'; bandas.pausar(); actual=-1; mostrar(i,false); }
+    else { document.body.className='modo-lista'; movil.pause(); bandas.seguir(); }
+    scrollTo(0,0);
+  }
+  addEventListener('hashchange',modo);
+  modo();
+  /* Clic en una obra de las bandas: telón y se entra a su página */
+  document.getElementById('bandas').addEventListener('click',e=>{ const a=e.target.closest('a.obra-b'); if(!a) return; e.preventDefault();
+    telon.className='telon'; void telon.offsetWidth; telon.classList.add('entra');
+    setTimeout(()=>{ location.hash=a.getAttribute('href'); setTimeout(()=>{ telon.className='telon sale'; },60); },750); });
+})();
+</script>
 </body>
 </html>
