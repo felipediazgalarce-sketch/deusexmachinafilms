@@ -504,16 +504,16 @@ a{color:inherit;text-decoration:none}
   document.querySelectorAll('.cinta[data-lista]').forEach(c=>{
     const k=c.dataset.lista, pista=c.querySelector('.pista');
     /* Short Films, Music Video y Performing Arts: la portada corre en video (las mismas de cada sección, 6-7 s) */
-    const vid=x=>k==='short'?(({perspectiva:'assets/clips/perspectiva-v2.mp4',corazon:'assets/clips/corazon-v5.mp4','ecdisis-licuar':'assets/clips/licuar-6s.mp4',morar:'assets/clips/morar-6s.mp4'})[x[3]]||`video/home/${x[0]}.mp4`)
-      :k==='music'?({oliver:'video/home/oliver.mp4',sol:'assets/clips/sol-v2.mp4',ivolier:'video/home/cruza.mp4','elias-andre':'video/home/miel.mp4','al-aire':'assets/clips/alaire-v3.mp4',ramato:'video/home/ramato.mp4','emmanuel-bermedo':'video/home/bermedo.mp4'})[x[3]]
-      :k==='arts'?(({tibia:'assets/artes/tibia-portada.mp4',membrana:'assets/artes/membrana-portada.mp4'})[x[3]]||`video/home/${x[3]}.mp4`):null;
+    const vid=x=>k==='short'?(({perspectiva:'assets/clips/perspectiva-v2-tira.mp4',corazon:'assets/clips/corazon-v5-tira.mp4','ecdisis-licuar':'assets/clips/licuar-6s-tira.mp4',morar:'assets/clips/morar-6s-tira.mp4'})[x[3]]||`video/home/${x[0]}-tira.mp4`)
+      :k==='music'?({oliver:'video/home/oliver-tira.mp4',sol:'assets/clips/sol-v2-tira.mp4',ivolier:'video/home/cruza-tira.mp4','elias-andre':'video/home/miel-tira.mp4','al-aire':'assets/clips/alaire-v3-tira.mp4',ramato:'video/home/ramato-tira.mp4','emmanuel-bermedo':'video/home/bermedo-tira.mp4'})[x[3]]
+      :k==='arts'?(({tibia:'assets/artes/tibia-portada-tira.mp4',membrana:'assets/artes/membrana-portada-tira.mp4'})[x[3]]||`video/home/${x[3]}-tira.mp4`):null;
     const img=x=>`img/${x[0]}.jpg${x[0]==='venus'?'?v=4':''}`;
     const items=L[k].map(x=>`<a href="${({short:'short-films/',music:'music-video/',arts:'collaborations/',wip:'work-in-progress/'})[k]}#${x[3]}" data-sec="${k}">${vid(x)?`<video muted loop playsinline preload="none" poster="${img(x)}" data-src="${vid(x)}"></video>`:`<img src="${img(x)}" alt="" loading="lazy">`}<b>${x[1]}</b><small>${x[2]}</small></a>`).join('');
     pista.innerHTML=items+items;
   });
   /* Solo se reproducen las portadas que están a la vista */
   const vistas=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
-    if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }),{rootMargin:'0px 300px'});
+    if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }),{rootMargin:innerWidth<=900?'0px':'0px 300px'});
   document.querySelectorAll('.cinta[data-lista] .pista video').forEach(v=>{ v.muted=true; vistas.observe(v); });
 
   /* Cintas en movimiento: se detienen solo con el cursor sobre una obra (imagen o título).
@@ -589,7 +589,7 @@ a{color:inherit;text-decoration:none}
   /* Todos los videos se reproducen solos (fuera de pantalla se pausan para no gastar batería) */
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     const v=e.target; if(e.isIntersecting) v.play().catch(()=>{}); else v.pause();
-  }),{rootMargin:'200px'});
+  }),{rootMargin:innerWidth<=900?'0px':'200px'});
   document.querySelectorAll('video').forEach(v=>{v.muted=true; if(!v.closest('.pronto')) io.observe(v)});
 
 
