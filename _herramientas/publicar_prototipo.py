@@ -106,7 +106,7 @@ def main():
         s = plantilla.replace('__ID__', pid).replace('__TITULO__', tit)
         s = limpiar(s)
         s = reescribir(s, True, 'work-in-progress/')
-        s = idiomas(s, 'work-in-progress/')
+        s = idiomas(s, 'work-in-progress/' + pid + '.html')
         url = f'https://deusexmachinafilms.art/work-in-progress/{pid}.html'
         meta = (f'<meta name="description" content="{html.escape(tit)}: a film in development by {NOMBRE}.">\n'
                 f'<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n'

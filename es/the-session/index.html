@@ -1,235 +1,361 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es" data-version="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Session — dEUSeXmACHINA films</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Session — dEUS eX mACHINA films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0a0a0a;--blanco:#f7f6f3;--verde:#0aa1b8;--verde-claro:#4fd3e6;
+  --font:"Jost",-apple-system,BlinkMacSystemFont,"Futura",sans-serif;--mano:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:var(--blanco);color:var(--negro);font-family:var(--font);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{all:unset;cursor:pointer}
+.logo{display:block;aspect-ratio:489.5/322.34;background:currentColor;-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat}
+
+.cab{position:fixed;inset:0 0 auto 0;z-index:150;display:flex;justify-content:space-between;align-items:center;padding:16px 28px}
+.cab .logo{height:48px;width:auto;transition:background-color .25s}
+.cab .logo:hover{background-color:var(--verde)}
+.cab nav{display:flex;gap:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.cab nav a{transition:color .2s} .cab nav a:hover,.cab nav a.actual{color:var(--verde)}
+.cab nav .idiomas{margin-left:14px;opacity:.75}
+.cab{background:linear-gradient(var(--blanco) 62%,rgba(247,246,243,0));transition:background .3s,color .3s}
+.cab.sobre-negro{color:#fff;background:transparent}
+
+.top{padding:40px 28px 0;display:flex;align-items:baseline;gap:18px}
+/* Portada */
+.hero{position:relative;background:#000;overflow:hidden;color:#fff}
+.hero video{display:block;width:100%;aspect-ratio:16/9;max-height:100vh;object-fit:contain;background:#000}
+.sonido{position:absolute;right:28px;bottom:28px;z-index:3;font-family:var(--mano);font-size:26px;color:#fff;background:rgba(0,0,0,.35);padding:2px 16px 4px;border-radius:20px;transition:color .2s}
+.sonido:hover{color:var(--verde-claro)}
+.hero-img{position:absolute;inset:0;display:flex;justify-content:center;gap:0}
+.hero-img img{height:100%;width:auto;object-fit:contain;opacity:.9}
+.hero-velo{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 45%);pointer-events:none}
+.hero-txt{position:absolute;left:0;right:0;bottom:0;padding:0 28px clamp(30px,5vw,60px)}
+.hero .kicker .nombre{text-transform:none;letter-spacing:.08em}
+.hero .kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+.hero h1{font-family:var(--mano);font-weight:600;font-size:clamp(64px,10vw,150px);line-height:1;margin:6px 0 4px}
+.hero .lema{font-size:clamp(18px,2vw,24px);font-weight:300}
+/* Manifiesto */
+.manifiesto{margin:0 auto;padding:clamp(60px,9vw,110px) 28px;text-align:center}
+@media (min-width:901px){.manifiesto p{white-space:nowrap;font-size:min(30px,2.05vw)!important}.manifiesto .menor{font-size:min(19px,1.22vw)!important}}
+.manifiesto p{text-wrap:balance}
+.manifiesto p{font-size:clamp(20px,2.4vw,30px);line-height:1.45;font-weight:300}
+.manifiesto p+p{margin-top:22px}
+.manifiesto .menor{font-size:clamp(16px,1.6vw,20px);opacity:.75}
+/* Rótulos de sección */
+.rotulo-sec{display:flex;align-items:center;gap:18px;padding:0 28px 22px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.65}
+.rotulo-sec::after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
+/* Palabras sobre las cartas: "A real person." etc. */
+.carta .palabra{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;color:#fff;font-weight:500;letter-spacing:-.01em;font-size:clamp(15px,1.5vw,20px);line-height:1.1;text-shadow:0 1px 10px rgba(0,0,0,.55);pointer-events:none}
+.carta .palabra em{font-style:normal;color:var(--verde-claro)}
+/* "play" pequeño al pasar el cursor */
+.carta .play{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);font-family:var(--mano);font-size:26px;color:#fff;
+  background:rgba(0,0,0,.35);padding:2px 14px 4px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none}
+.carta:hover .play{opacity:1}
+/* El proceso */
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,0,0,.12);margin:0 28px clamp(60px,9vw,110px);border:1px solid rgba(0,0,0,.12)}
+.pasos>div{background:var(--blanco);padding:26px 20px 30px;display:grid;gap:9px;align-content:start}
+.pasos .num{font-family:var(--mano);font-size:28px;color:var(--verde)}
+.pasos h3{font-weight:500;font-size:22px;letter-spacing:-.01em}
+.pasos p{font-size:14px;line-height:1.6;opacity:.75}
+/* Coda */
+.coda{max-width:720px;margin:0 auto;padding:clamp(70px,11vw,140px) 28px;text-align:center}
+.coda p{font-weight:200;font-size:clamp(18px,2.4vw,26px);line-height:1.75}
+.coda strong{display:block;margin-top:26px;font-weight:500;color:var(--verde)}
+/* Pie */
+.contacto{background:var(--negro);color:var(--blanco);padding:64px 24px 36px;text-align:center}
+.contacto p{font-size:15px;opacity:.85}
+.contacto .mail{display:inline-block;font-size:clamp(24px,3.4vw,46px);font-weight:500;margin:12px 0 18px;transition:color .2s}
+.contacto .links{display:flex;justify-content:center;gap:26px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.contacto a:hover{color:var(--verde-claro)}
+.contacto .pie-final{margin-top:36px;font-size:12px;opacity:.55}
+.top h2{font-family:var(--mano);font-weight:600;font-size:clamp(48px,6vw,90px);line-height:1}
+.top small{font-size:16px;letter-spacing:.02em;opacity:.7}
+.ayuda{padding:6px 28px 0;font-size:13px;opacity:.6}
+.ayuda .tactil{display:none}
+@media (hover:none){.ayuda .pc{display:none}.ayuda .tactil{display:inline}}
+
+/* Mazo de cartas: la del centro se reproduce sola */
+.mazo{position:relative;height:min(60vh,580px);margin-top:6px;user-select:none;overflow-x:clip;cursor:grab}
+.mazo.arrastrando{cursor:grabbing}
+.carta{position:absolute;left:50%;top:50%;height:88%;background:#111;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28);
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .4s,filter .4s;will-change:transform;cursor:pointer}
+.carta img,.carta video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
+.carta video{opacity:0;transition:opacity .3s}
+.carta.activa video.listo{opacity:1}
+.carta:not(.activa){filter:brightness(.82)}
+.pie{text-align:center;margin:4px 0 50px;font-size:14px;letter-spacing:.02em;min-height:1.4em}
+.pie .musica,.sala .musica{display:block;margin-top:4px;font-size:13px;opacity:.7}
+.pie b{font-family:var(--mano);font-weight:600;font-size:34px;margin-right:10px}
+
+/* Al hacer clic: todo a negro y se reproduce grande */
+.sala{position:fixed;inset:0;z-index:250;background:#000;display:none;place-items:center}
+.sala.abierta{display:grid}
+.sala video{max-width:100vw;height:100vh;width:auto;object-fit:contain}
+.sala .cerrar{position:fixed;top:18px;right:26px;z-index:2;color:#fff;font-family:var(--mano);font-size:34px;transition:color .2s}
+.sala .cerrar:hover{color:var(--verde-claro)}
+.sala .quien{position:fixed;left:26px;bottom:22px;color:#fff;font-size:14px}
+.sala .quien b{font-family:var(--mano);font-weight:600;font-size:34px;display:block}
+
+/* Transición: llega con el logo blanco sobre verde */
+.telon{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--verde);transform:translateX(100%);pointer-events:none}
+.telon .logo{width:min(40vw,46vh,440px);color:var(--blanco)}
+.telon.cubre{transform:none;transition:none}
+.telon.entra{transition:transform .7s cubic-bezier(.77,0,.18,1);transform:none}
+.telon.sale{animation:telonSale .7s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes telonSale{from{transform:none}to{transform:translateX(-100%)}}
+
+.aviso{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--verde);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:20px}
+
+@media (max-width:900px){
+  .cab{padding:14px 16px} .cab .logo{height:38px} .cab nav>a{display:none}
+  .top{padding:30px 16px 0} .ayuda{padding:6px 16px 0}
+  .hero-txt{padding:0 16px 28px} .manifiesto{padding:60px 16px} .rotulo-sec{padding:0 16px 18px}
+  .pasos{grid-template-columns:1fr 1fr;margin:0 16px 60px}
+  .mazo{height:min(62vh,520px)}
+}
+/* Textos tecleados sobre la portada */
+.tecleo{font-weight:300;font-size:clamp(18px,1.9vw,27px);line-height:1.4;max-width:min(980px,90%);min-height:calc(1.4em*4);display:flex;align-items:flex-end;margin-bottom:clamp(18px,2.4vw,34px);text-shadow:0 1px 12px rgba(0,0,0,.55);white-space:pre-line}
+.tecleo .linea{display:block}
+.caret{display:inline-block;width:.08em;height:1.05em;background:currentColor;margin-left:.08em;vertical-align:-.15em;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.tecleo{flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:0}
+/* La escritura va al centro del video de portada */
+.hero-centro{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:0 28px;pointer-events:none;color:#fff}
+/* Cursor sobre el mazo: "play" en la carta del centro, "scroll" a los lados */
+.mazo{cursor:none} .mazo.arrastrando{cursor:none}
+.cursor-mazo{position:fixed;z-index:160;left:0;top:0;pointer-events:none;font-family:var(--mano);font-size:40px;line-height:1;color:var(--negro);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
+.cursor-mazo.on{opacity:1} .cursor-mazo.play{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+@media (hover:hover){ .carta:hover .play{opacity:0} }
+/* Los 4 pasos: los recuadros entran uno tras otro y la línea verde se dibuja */
+.pasos>div{position:relative;opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.pasos>div::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--verde);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.pasos.visto>div{opacity:1;transform:none}
+.pasos.visto>div::after{width:100%}
+.pasos>div:nth-child(2),.pasos>div:nth-child(2)::after{transition-delay:.25s}
+.pasos>div:nth-child(3),.pasos>div:nth-child(3)::after{transition-delay:.5s}
+.pasos>div:nth-child(4),.pasos>div:nth-child(4)::after{transition-delay:.75s}
+@media (prefers-reduced-motion:reduce){.pasos>div{opacity:1;transform:none;transition:none}.pasos>div::after{width:100%;transition:none}}
+@media (max-width:900px){
+  .hero{display:flex;flex-direction:column}
+  .hero-txt{position:static;padding:22px 16px 28px}
+  .hero-velo{display:none}
+  .tecleo{min-height:0;font-size:15px;max-width:100%}
+  .hero-centro{bottom:auto;height:calc(100vw*9/16);padding:0 16px}
+  .mazo{cursor:auto} .cursor-mazo{display:none}
+  .sonido{bottom:auto;top:calc(100vw*9/16 - 52px);right:16px}
+}
+</style>
 <meta name="description" content="THE SESSION es una práctica audiovisual basada en el encuentro entre una persona real, un lugar real, una cámara, el movimiento y el tiempo. En la sesión sucede la película.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#0aa1b8">
 <link rel="canonical" href="https://deusexmachinafilms.art/es/the-session/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="THE SESSION — dEUSeXmACHINA films">
+<meta property="og:title" content="THE SESSION — dEUS eX mACHINA films">
 <meta property="og:description" content="No creamos todo. Creamos las condiciones para que algo suceda.">
 <meta property="og:url" content="https://deusexmachinafilms.art/es/the-session/">
 <meta property="og:image" content="https://deusexmachinafilms.art/img/session/session-hero.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,700;1,300&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=148">
 <link rel="alternate" hreflang="en" href="https://deusexmachinafilms.art/the-session/">
 <link rel="alternate" hreflang="es" href="https://deusexmachinafilms.art/es/the-session/">
 <link rel="alternate" hreflang="de" href="https://deusexmachinafilms.art/de/the-session/">
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/the-session/">
 <meta property="og:locale" content="es_CL">
+<style>@media(max-width:700px){.top h1,.top h2{font-size:min(48px,11vw)!important;overflow-wrap:break-word}}</style>
 </head>
-<body class="session">
-<a class="skip" href="#main">Ir al contenido principal</a>
+<body>
+<div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
 
-<header>
-  <a class="logo" href="../" aria-label="dEUSeXmACHINA films — home">
-    <img src="../../img/logo-cabecera.png" alt="dEUSeXmACHINA films" width="300" height="198"><img class="logo-hover" src="../../img/logo-cabecera-verde.png" alt="" aria-hidden="true" width="300" height="198">
-  </a>
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <nav id="menu">
-    <ul>
-      <li><a href="../">Inicio</a></li>
-      <li><a href="../short-films/">Cortometrajes</a></li>
-      <li><a href="../music-video/">Videoclips</a></li>
-      <li><a href="../collaborations/">Artes escénicas</a></li>
-      <li><a class="actual" href="../the-session/">The Session</a></li>
-      <li><a href="../work-in-progress/">En desarrollo</a></li>
-      <li><a href="../about-us/">Sobre nosotros</a></li>
-      <li><span class="idioma" role="group" aria-label="Language / Idioma / Sprache"><button type="button" class="bandera-btn" data-lang="en" lang="en" title="English">EN</button><button type="button" class="bandera-btn" data-lang="es" lang="es" title="Español">ES</button><button type="button" class="bandera-btn" data-lang="de" lang="de" title="Deutsch">DE</button></span></li>
-    </ul>
+<header class="cab">
+  <a href="../" class="logo" aria-label="dEUS eX mACHINA films, inicio"></a>
+  <nav aria-label="Main">
+    <a href="../short-films/">Cortometrajes</a>
+    <a href="../music-video/">Videoclips</a>
+    <a href="../collaborations/">Artes escénicas</a>
+    <a href="../work-in-progress/">Próximamente</a>
+    <a href="../the-session/" class="actual">The Session</a>
+    <a href="../about-us/">Nosotros</a>
+    <span class="idiomas"><a href="/the-session/" lang="en">EN</a> · <a href="/es/the-session/" lang="es">ES</a> · <a href="/de/the-session/" lang="de">DE</a></span>
   </nav>
 </header>
 
-<main id="main">
-
-  <!-- ============ PORTADA ============ -->
-  <div class="ses-hero">
-    <img src="../../img/session/session-hero.jpg?v=3" alt="The Session — Marlie, Amsterdam · Nina, Valdivia · Matilde, Valparaíso" width="1920" height="1080">
-    <div class="ses-hero-movil" aria-hidden="true">
-      <img src="../../img/session/session-hero-1.jpg?v=1" alt="">
-      <img src="../../img/session/session-hero-2.jpg?v=1" alt="">
-      <img src="../../img/session/session-hero-3.jpg?v=1" alt="">
-    </div>
-    <div class="velo"></div>
-    <div class="texto">
-      <p class="kicker">Una práctica de dEUSeXmACHINA films</p>
+<main>
+  <!-- Portada (texto de la versión anterior del sitio) -->
+  <section class="hero">
+    <video id="hero-video" src="/assets/session/matilde-h.mp4" autoplay loop playsinline preload="auto" poster="/img/session/p/matilde.jpg"></video>
+    <div class="hero-velo"></div>
+    <div class="hero-centro"><p class="tecleo" id="tecleo" aria-live="off"><span class="linea"><span id="tecleo-txt"></span><i class="caret"></i></span></p></div>
+    <button class="sonido" id="sonido" hidden>activar sonido</button>
+    <div class="hero-txt">
+      <p class="kicker">Una práctica de <span class="nombre">dEUS eX mACHINA films</span></p>
       <h1>The Session</h1>
       <p class="lema">La sesión es donde ocurre la película.</p>
     </div>
-  </div>
-
-  <!-- ============ MANIFIESTO ============ -->
-  <section class="ses-manifiesto">
-    <p>Una práctica audiovisual a partir del encuentro entre un(a) bailarín(a) y un cineasta.</p>
-    <p class="menor">Elegimos un lugar, observamos el ambiente, imaginamos un trayecto. Sin saber cuándo empieza, lo dejamos fluir hacia donde el tiempo lo lleve.</p>
-    <p>No hay error ni accidente: es la presencia bailando la incertidumbre.</p>
   </section>
 
-  <!-- ============ INTRODUCCION VISUAL ============ -->
-  <p class="ses-rotulo">Introducción visual</p>
-  <div class="ses-secuencia">
-    <div class="ses-paso">
-      <div class="ses-fondos">
-        <img src="../../img/session/marlie-encuentro.jpg" alt="A real person. A real place. A camera. Time. Presence." loading="lazy" width="1920" height="1080">
-        <img src="../../img/session/nina-hero.jpg" alt="" loading="lazy">
-        <img src="../../img/session/s/matilde-slide.jpg?v=1" alt="" loading="lazy">
-        <img src="../../img/session/s/mix-1.jpg?v=1" alt="" loading="lazy">
-        <img src="../../img/session/s/mix-2.jpg?v=1" alt="" loading="lazy">
-        <img src="../../img/session/s/mix-3.jpg?v=1" alt="" loading="lazy">
-        <img src="../../img/session/s/mix-4.jpg?v=1" alt="" loading="lazy">
-        <img src="../../img/session/s/mix-5.jpg?v=1" alt="" loading="lazy">
-      </div>
-      <div class="rotulo">
-        <span class="frase">
-          <span class="fijo"></span><span class="ciclo"><span>Una persona real.</span><span>Un lugar real.</span><span>Un camarógrafo real.</span><span>Un tiempo real.</span><span>Una presencia real.</span></span>
-        </span>
-      </div>
-    </div>
-  </div>
-  </div>
+  <!-- Los textos que explican The Session se teclean sobre la portada (TEXTOS en el script) -->
+  <!-- El proceso -->
+  <p class="rotulo-sec">El proceso</p>
+  <div class="pasos">
+    <div><span class="num">01</span><h3>Encuentro</h3><p>Quien baila y quien filma.</p></div>
+    <div><span class="num">02</span><h3>Lugar</h3><p>El acuerdo de una trayectoria.</p></div>
+    <div><span class="num">03</span><h3>Una toma</h3><p>Una secuencia improvisada.</p></div>
+    <div><span class="num">04</span><h3>Película</h3><p>Presencia capturada.</p></div>
   </div>
 
-  <!-- ============ EL PROCESO ============ -->
-  <section style="padding-top:clamp(60px,9vw,110px)">
-    <p class="ses-rotulo">El proceso</p>
-    <div class="ses-proceso">
-      <div class="ses-pasos">
-        <div class="ses-paso-min"><span class="num">01</span><h3>Encuentro</h3><p>Dos personas, antes de filmar nada.</p></div>
-        <div class="ses-paso-min"><span class="num">02</span><h3>Lugar</h3><p>El acuerdo de una trayectoria.</p></div>
-        <div class="ses-paso-min"><span class="num">03</span><h3>Una toma</h3><p>Una secuencia improvisada.</p></div>
-        <div class="ses-paso-min"><span class="num">04</span><h3>Película</h3><p>Presencia capturada.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LAS TRES TOMAS ============ -->
-  </div>
-
-
-  <!-- ============ LAS SESIONES ============
-       Una portada por sesion. Arriba las horizontales, abajo las de Instagram.
-       Para agregar una: duplicar un <a class="ses-celda"> y cambiar enlace,
-       foto (img/session/p/), lugar y nombre.
-       =============================================== -->
-  <p class="ses-rotulo" style="padding-top:clamp(40px,6vw,70px)">Las sesiones</p>
-  <div class="ses-grilla horizontales">
-    <div class="ses-celda ratio" data-video="gX9evYfyFUc" data-titulo="The Session — Marlie, Amsterdam">
-      <img src="../../img/session/p/marlie.jpg?v=1" alt="Marlie, Amsterdam" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/marlie.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Amsterdam</span><span class="nombre">Marlie</span></span>
-    </div>
-    <div class="ses-celda ratio" data-video="tFNeAQiZg58" data-titulo="The Session — Nina, Valdivia">
-      <img src="../../img/session/p/nina.jpg?v=1" alt="Nina, Valdivia" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/nina.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valdivia</span><span class="nombre">Nina</span></span>
-    </div>
-    <a class="ses-celda" href="https://www.instagram.com/reel/C2qe4YzO25V/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/matilde.jpg?v=1" alt="Matilde, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/matilde.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Matilde</span></span>
-    </a>
-  </div>
-  <div class="ses-grilla verticales">
-    <a class="ses-celda" href="https://www.instagram.com/reel/CY1faxhLXlC/" data-instagram="CY1faxhLXlC" target="_blank" rel="noopener">
-      <img src="../../img/session/p/shanghai.jpg?v=1" alt="mundomoebio, Shanghai" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/shanghai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Shanghai</span><span class="nombre">mundomoebio</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/p/CW_ZSi7Ji7R/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/paulina-matus-1.jpg?v=1" alt="Paulina Matus 1, Colchagua" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/paulina-matus-1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Colchagua</span><span class="nombre">Paulina Matus 1</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CZ7ixzgJtFq/" data-instagram="CZ7ixzgJtFq" target="_blank" rel="noopener">
-      <img src="../../img/session/p/paulina-matus.jpg?v=1" alt="Paulina Matus 2, Colchagua" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/paulina-matus.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Colchagua</span><span class="nombre">Paulina Matus 2</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/C6Wa2C7ukXr/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/catalina-matus.jpg?v=2" alt="Catalina Matus, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/catalina-matus.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Catalina Matus</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/C2arcH9OW-m/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/fer-molteni.jpg?v=1" alt="Fer Molteni, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/fer-molteni.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Fer Molteni</span></span>
-    </a>
-    <a class="ses-celda" id="alejandra-parga" href="https://www.instagram.com/reel/Cro_OhdJnZr/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/alejandra-parga.jpg?v=1" alt="Alejandra Parga 1, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/alejandra-parga.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Alejandra Parga 1</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/p/CvvNF7OJd0S/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/alejandra-parga-2.jpg?v=1" alt="Alejandra Parga 2, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/alejandra-parga-2.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Alejandra Parga 2</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CvFsKySMfKL/" data-instagram="CvFsKySMfKL" target="_blank" rel="noopener">
-      <img src="../../img/session/p/simona-lanza.jpg?v=3" alt="Simona Lanza, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/simona-lanza.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Simona Lanza</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/Cu5XC_VOKSU/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/nahua.jpg?v=3" alt="Nahua, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/nahua.mp4?v=5" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Nahua</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CnwvFZThcL9/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/vale-camus.jpg?v=1" alt="Vale Camus, Valparaíso" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/vale-camus.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valparaíso</span><span class="nombre">Vale Camus</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CnSJBWQBv59/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/lima.jpg?v=1" alt="mundomoebio, Lima" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/lima.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Lima</span><span class="nombre">mundomoebio</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/Cg0jnm7vTeH/" data-instagram="Cg0jnm7vTeH" target="_blank" rel="noopener">
-      <img src="../../img/session/p/cristina-vol.jpg?v=2" alt="Cristina Vol, Pichilemu" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/cristina-vol.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Pichilemu</span><span class="nombre">Cristina Vol</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CZP-PzjNf-6/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/amaranta.jpg?v=3" alt="Amaranta, Puerto Natales" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/amaranta.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Puerto Natales</span><span class="nombre">Amaranta</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/CY5nv87tP-S/" target="_blank" rel="noopener">
-      <img src="../../img/session/p/javiera-carromatto.jpg?v=1" alt="Javiera Carromatto, Valdivia" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/javiera-carromatto.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Valdivia</span><span class="nombre">Javiera Carromatto</span></span>
-    </a>
-    <a class="ses-celda" href="https://www.instagram.com/reel/Cup1K_xNmGS/" data-instagram="Cup1K_xNmGS" target="_blank" rel="noopener">
-      <img src="../../img/session/p/catalina-fernanda.jpg?v=2" alt="Catalina Fernanda, Viña del Mar" loading="lazy">
-      <video class="ses-bucle" src="../../video/session/catalina-fernanda.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="ses-celda-txt"><span class="lugar">Viña del Mar</span><span class="nombre">Catalina Fernanda</span></span>
-    </a>
-  </div>
-
-  <!-- ============ CODA ============ -->
-  <section class="ses-coda">
-    <p>Una persona entra en un lugar.<br>La cámara empieza a moverse.<br>Ocurre algo inesperado.<br>La película emerge.
-    <strong>La sesión es donde ocurre la película.</strong></p>
-  </section>
+  <!-- Las sesiones: el mazo -->
+  <section class="top"><h2>Las sesiones</h2></section>
+  <p class="ayuda"><span class="pc">Desplázate a la izquierda o a la derecha para recorrer las cartas. Haz clic en una para verla.</span><span class="tactil">Desliza para recorrer las cartas. Toca una para verla.</span></p>
+  <div class="mazo" id="mazo" aria-label="The Session"></div>
+  <p class="pie" id="pie"></p>
 
 </main>
 
-<footer class="contacto-banda" id="contacto">
-  <p class="cb-texto">Para más información, escríbenos directamente.</p>
-  <a class="cb-mail" href="mailto:felipediazgalarce@gmail.com">info@deusexmachinafilms.art</a>
-  <p class="cb-links"><a href="tel:+436706523489">+43 670 652 3489</a><a href="https://wa.me/436706523489" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/felipe-d%C3%ADaz-galarce-96b893441/" target="_blank" rel="noopener">LinkedIn</a></p>
-  <p class="cb-pie">© <span id="year">2026</span> dEUSeXmACHINA Films — Chile · Austria</p>
+<footer class="contacto">
+  <p>Para más información, escríbenos directamente.</p>
+  <a class="mail" href="mailto:felipediazgalarce@gmail.com">info@deusexmachinafilms.art</a>
+  <p class="links"><a href="tel:+436706523489">+43 670 652 3489</a><a href="https://wa.me/436706523489">WhatsApp</a><a href="https://www.linkedin.com/in/felipe-d%C3%ADaz-galarce-96b893441/">LinkedIn</a></p>
+  <p class="pie-final">© 2026 dEUS eX mACHINA films — Chile · Austria</p>
 </footer>
-<script src="../../script.js?v=149"></script>
-<script data-goatcounter="https://deusexmachinafilms.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="sala" id="sala" role="dialog" aria-label="The Session"><button class="cerrar" id="cerrar" aria-label="Close">cerrar ×</button><video id="sala-video" playsinline></video><p class="quien" id="sala-quien"></p></div>
+
+<script>
+(function(){
+  /* Las 17 sesiones. Datos: archivo, nombre, lugar, proporción (si no es 4:5), música, archivo completo, 'propio' = portada y bucle del prototipo */
+  const S=[['somos-cuerpo-somos','somos.cuerpo.somos','Valdivia',0,'Nicholas Britell · Agape','','propio'],
+    ['shanghai','mundomoebio','Shanghai'],['paulina-matus-1','Paulina Matus 1','Colchagua',0,'Gustavo Bravetti · Babel'],['paulina-matus','Paulina Matus 2','Colchagua',0,'Patrick Watson · Je te laisserai des mots'],
+    ['catalina-matus','Catalina Matus','Valparaíso',0,'Nosaj Thing · Try (feat. Toro y Moi)'],['fer-molteni','Fer Molteni','Valparaíso',0,'Coucou Chloe · Flip U (feat. Sega Bodega)'],
+    ['alejandra-parga','Alejandra Parga 1','Valparaíso',0,'Lole y Manuel · Tu Mirá'],['alejandra-parga-2','Alejandra Parga 2','Valparaíso',0,'Alberto Iglesias'],
+    ['simona-lanza','Simona Lanza','Valparaíso',0,'Frank and Tony · Bring Me the Sun'],['nahua','Nahua','Valparaíso',0,'Kenny Segal · little dinosaurs'],
+    ['vale-camus','Vale Camus','Valparaíso',0,'Odelly · Mon Démon'],['lima','mundomoebio','Lima',0,'dkj · Aces'],['cristina-vol','Cristina Vol','Pichilemu'],
+    ['amaranta','Amaranta','Puerto Natales',0,'Madonna, Sickick · Frozen'],['javiera-carromatto','Javiera Carromatto','Valdivia',0,'Emile Mosseri · Jacob and the Stone'],
+    ['catalina-fernanda','Catalina Fernanda','Viña del Mar',0,'London Grammar · Wasting My Young Years']];
+  const mazo=document.getElementById('mazo'), pie=document.getElementById('pie');
+  const sala=document.getElementById('sala'), sv=document.getElementById('sala-video');
+  const poster=i=>S[i][6]==='propio'?`/assets/session/p/${S[i][0]}.jpg`:`/img/session/p/${S[i][0]}.jpg`;
+  const bucle=i=>S[i][6]==='propio'?`/assets/session/p/${S[i][0]}-bucle.mp4`:`/video/session/${S[i][0]}.mp4`;
+  /* Una palabra al azar en cada carta, sin repetir la de la carta vecina */
+  const W=['person','place','improvisation','presence']; let ult='';
+  const pal=S.map(()=>{ let w; do{ w=W[Math.floor(Math.random()*W.length)]; }while(w===ult); ult=w; return w; });
+  mazo.innerHTML=S.map(([k,n],i)=>`<div class="carta" data-i="${i}" style="aspect-ratio:${S[i][3]||4/5}"><img src="${poster(i)}" alt="${n}"><video muted loop playsinline preload="none"></video><span class="palabra"> <em>${pal[i]}.</em></span><span class="play">play</span></div>`).join('');
+  const cartas=[...mazo.children];
+  const desde=S.findIndex(x=>'#'+x[0]===location.hash);
+  let activa=desde>=0?desde:Math.floor(S.length/2);
+  function ordenar(){
+    const b0=Math.min(120,innerWidth*.2), b1=Math.min(70,innerWidth*.07);
+    cartas.forEach((c,i)=>{
+      const d=i-activa, a=Math.abs(d), sg=Math.sign(d);
+      const x=sg*(a===0?0:b0+(a-1)*b1), esc=Math.max(.55,1-a*.11), rot=d*3.2;
+      c.style.transform=`translate(-50%,-50%) translateX(${x}px) rotate(${rot}deg) scale(${esc})`;
+      c.style.zIndex=100-a; c.style.opacity=a>6?0:1; c.classList.toggle('activa',a===0);
+      const v=c.querySelector('video');
+      if(a===0){ if(!v.src) v.src=bucle(i); v.oncanplay=()=>v.classList.add('listo'); v.play().catch(()=>{}); }
+      else if(v.src){ v.pause(); }
+    });
+    pie.innerHTML=`<b>${S[activa][1]}</b>${S[activa][2]}`+(S[activa][4]?`<span class="musica">Música: ${S[activa][4]}</span>`:'');
+  }
+  ordenar(); addEventListener('resize',ordenar);
+  if(desde>=0) requestAnimationFrame(()=>scrollTo({top:mazo.getBoundingClientRect().top+scrollY-140}));
+
+  /* Pasa sola a la siguiente cada 4 segundos (se detiene con el cursor encima o con la sesión abierta) */
+  const ir=n=>{ activa=(n+S.length)%S.length; ordenar(); };
+  let pausa=false; setInterval(()=>{ if(!pausa&&!document.hidden&&!sala.classList.contains('abierta')) ir(activa+1); },4000);
+  mazo.addEventListener('mouseenter',()=>pausa=true); mazo.addEventListener('mouseleave',()=>pausa=false);
+  /* Scroll lateral (trackpad o rueda con Shift) */
+  let acum=0; mazo.addEventListener('wheel',e=>{ const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0); if(!dx)return;
+    e.preventDefault(); acum+=dx; if(Math.abs(acum)>40){ ir(activa+(acum>0?1:-1)); acum=0; } },{passive:false});
+  /* Arrastrar con el mouse */
+  let xa=null, movido=false; mazo.addEventListener('mousedown',e=>{xa=e.clientX; movido=false;});
+  addEventListener('mousemove',e=>{ if(xa===null)return; const dx=e.clientX-xa; if(Math.abs(dx)>60){ mazo.classList.add('arrastrando'); ir(activa+(dx<0?1:-1)); xa=e.clientX; movido=true; } });
+  addEventListener('mouseup',()=>{ xa=null; mazo.classList.remove('arrastrando'); });
+  /* Flechas del teclado */
+  addEventListener('keydown',e=>{ if(sala.classList.contains('abierta'))return; if(e.key==='ArrowRight')ir(activa+1); if(e.key==='ArrowLeft')ir(activa-1); });
+  /* Deslizar en el celular */
+  let x0=null; mazo.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  mazo.addEventListener('touchend',e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>30){ ir(activa+(dx<0?1:-1)); movido=true; setTimeout(()=>movido=false,50);} });
+
+  /* Clic en la del centro: todo a negro y la sesión completa en grande, con sonido */
+  function abrir(i){
+    const k=S[i][0]; sv.onerror=()=>{ sv.onerror=null; sv.src=bucle(i); sv.loop=true; sv.play().catch(()=>{}); };
+    sv.loop=false; sv.src=`/assets/session/${S[i][5]||k}.mp4`; sv.muted=false;
+    document.getElementById('sala-quien').innerHTML=`<b>${S[i][1]}</b>${S[i][2]} · The Session`+(S[i][4]?`<span class="musica">Música: ${S[i][4]}</span>`:'');
+    sala.classList.add('abierta'); document.body.style.overflow='hidden'; hv.muted=true; callada=true; hv.pause(); rotular();
+    cartas[activa].querySelector('video').pause(); sv.play().catch(()=>{});
+  }
+  function cerrar(){ hv.play().catch(()=>{}); sv.pause(); sv.removeAttribute('src'); sv.load(); sala.classList.remove('abierta'); document.body.style.overflow=''; ordenar(); }
+  mazo.addEventListener('click',e=>{ const c=e.target.closest('.carta'); if(!c)return;
+    if(movido){movido=false; return;} const i=+c.dataset.i; if(i!==activa){ activa=i; ordenar(); return; } abrir(i); });
+  /* Palabra del cursor sobre el mazo */
+  const cm=document.createElement('span'); cm.className='cursor-mazo'; cm.setAttribute('aria-hidden','true'); document.body.appendChild(cm);
+  let ux=0, uy=0;
+  function rotuloCursor(){ const el=document.elementFromPoint(ux,uy), c=el&&el.closest('.carta'), centro=c&&+c.dataset.i===activa;
+    cm.textContent=centro?'play':'scroll'; cm.classList.toggle('play',!!centro); }
+  mazo.addEventListener('mousemove',e=>{ ux=e.clientX; uy=e.clientY; cm.style.left=ux+'px'; cm.style.top=uy+'px'; cm.classList.add('on'); rotuloCursor(); });
+  mazo.addEventListener('mouseleave',()=>cm.classList.remove('on'));
+  setInterval(()=>{ if(cm.classList.contains('on')) rotuloCursor(); },300);
+  document.getElementById('cerrar').addEventListener('click',cerrar);
+  sv.addEventListener('click',()=>sv.paused?sv.play():sv.pause());
+  sv.addEventListener('ended',cerrar);
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&sala.classList.contains('abierta'))cerrar(); });
+
+  /* Textos que explican The Session, tecleados uno tras otro sobre la portada */
+  const TEXTOS=[
+    'Una práctica audiovisual a partir del encuentro entre un(a) bailarín(a) y un cineasta.',
+    'Elegimos un lugar, observamos el ambiente, imaginamos un trayecto. Sin saber cuándo empieza, lo dejamos fluir hacia donde el tiempo lo lleve.',
+    'No hay error ni accidente: es la presencia bailando la incertidumbre.',
+    'Una persona entra en un lugar. La cámara empieza a moverse. Algo inesperado sucede. Surge la película.'];
+  const tt=document.getElementById('tecleo-txt');
+  const espera=ms=>new Promise(r=>setTimeout(r,ms));
+  (async()=>{
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){ tt.textContent=TEXTOS.join('\n\n'); return; }
+    await espera(900);
+    for(let k=0;;k=(k+1)%TEXTOS.length){
+      const t=TEXTOS[k];
+      for(let c=1;c<=t.length;c++){ tt.textContent=t.slice(0,c); const ch=t[c-1]; await espera(ch==='\n'?380:/[.,:]/.test(ch)?220:34+Math.random()*40); }
+      await espera(1800+t.length*22);
+      for(let c=t.length;c>=0;c-=2){ tt.textContent=t.slice(0,c); await espera(10); }
+      await espera(450);
+    }
+  })();
+  /* Los 4 pasos entran cuando aparecen en pantalla */
+  const pasos=document.querySelector('.pasos');
+  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ pasos.classList.add('visto'); o.disconnect(); } }),{threshold:.35}).observe(pasos);
+
+  /* Portada: Matilde suena al llegar y se calla cuando se baja a ver el resto de la página.
+     Botón: "sound off" mientras suena, "sound on" cuando está en silencio */
+  const hv=document.getElementById('hero-video'), bs=document.getElementById('sonido');
+  let callada=false;
+  const rotular=()=>{ bs.hidden=false; bs.textContent=hv.muted?'activar sonido':'silenciar'; };
+  hv.muted=false;
+  hv.play().then(rotular).catch(()=>{ hv.muted=true; hv.play().catch(()=>{}); rotular(); });
+  const activar=()=>{ if(!callada&&hv.muted){ hv.muted=false; hv.play().catch(()=>{}); rotular(); } };
+  bs.addEventListener('click',e=>{ e.stopPropagation(); hv.muted=!hv.muted; callada=hv.muted; hv.play().catch(()=>{}); rotular(); });
+  ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,e=>{ if(e.target===bs)return; activar(); },{once:true,passive:true}));
+  new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting||e.intersectionRatio<.5){ if(!hv.muted){hv.muted=true; callada=true;} rotular(); } }),{threshold:[0,.5]}).observe(hv);
+
+  /* Cabecera blanca mientras está sobre la portada negra */
+  const cab=document.querySelector('.cab'), hero=document.querySelector('.hero');
+  function tono(){ cab.classList.toggle('sobre-negro', hero.getBoundingClientRect().bottom>60); }
+  addEventListener('scroll',tono,{passive:true}); tono();
+
+  /* Transición de llegada y de vuelta al home */
+  const telon=document.querySelector('.telon');
+  setTimeout(()=>{ telon.className='telon sale'; },80);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]'); if(!a||!/portada\.html|short-films\.html/.test(a.getAttribute('href')))return;
+    e.preventDefault(); telon.className='telon'; void telon.offsetWidth; telon.classList.add('entra');
+    setTimeout(()=>location.href=a.href,750);
+  });
+  addEventListener('pageshow',e=>{ if(e.persisted){telon.className='telon sale'} });
+})();
+</script>
 </body>
 </html>

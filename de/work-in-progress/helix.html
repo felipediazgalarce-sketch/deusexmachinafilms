@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de" data-version="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helix Evolution — Demnächst — dEUS eX mACHINA films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0a0a0a;--blanco:#f7f6f3;--verde:#0aa1b8;--verde-claro:#4fd3e6;
+  --font:"Jost",-apple-system,BlinkMacSystemFont,"Futura",sans-serif;--mano:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:var(--blanco);color:var(--negro);font-family:var(--font);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{all:unset;cursor:pointer}
+.logo{display:block;aspect-ratio:489.5/322.34;background:currentColor;-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat}
+
+.cab{position:fixed;inset:0 0 auto 0;z-index:150;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(var(--blanco) 62%,rgba(247,246,243,0))}
+.cab .logo{height:48px;width:auto;transition:background-color .25s}
+.cab .logo:hover{background-color:var(--verde)}
+.cab nav{display:flex;gap:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.cab nav a{transition:color .2s} .cab nav a:hover,.cab nav a.actual{color:var(--verde)}
+.cab nav .idiomas{margin-left:14px;opacity:.75}
+.menu-btn{display:none;font-family:var(--mano);font-size:28px;line-height:1}
+
+.top{padding:96px 28px 0;display:flex;align-items:baseline;gap:18px}
+.top h1{font-weight:200;letter-spacing:.06em;line-height:1.04;font-size:clamp(48px,7vw,110px);text-transform:uppercase}
+.top h1 a{transition:color .2s} .top h1 a:hover{color:var(--verde)}
+
+/* Portada fija a la izquierda (más pequeña), sinopsis y créditos a la derecha */
+.obra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3.4vw,56px);padding:26px 28px 90px;align-items:start}
+.portada{position:sticky;top:90px;margin:0;color:#fff;cursor:none}
+.marco{position:relative;width:min(100%,calc((100vh - 120px)*var(--r,1.7778)));background:#000;overflow:hidden}
+.marco img{display:block;width:100%;height:auto}
+.sobre-datos{position:absolute;left:24px;right:24px;bottom:22px;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.sobre-datos .estado{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.sobre-datos h2{font-weight:500;letter-spacing:-.04em;line-height:.92;font-size:clamp(30px,3.6vw,60px)}
+.sobre-datos .alt{font-size:15px;margin-top:8px}
+.play-movil{display:none}
+.sinopsis p{font-size:17px;line-height:1.6;margin-bottom:16px}
+.sinopsis .estado{font-size:15px;opacity:.75}
+.sinopsis .cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:22px}
+.creditos{columns:2;column-gap:28px;margin-top:30px;font-size:14px;line-height:1.45}
+.creditos>div{break-inside:avoid;margin-bottom:11px}
+.creditos dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+
+/* Cursor "play" sobre la portada */
+.cursor-play{position:fixed;z-index:160;left:0;top:0;pointer-events:none;font-family:var(--mano);font-size:40px;line-height:1;color:#fff;
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .2s;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cursor-play.on{opacity:1}
+
+/* Al dar play, la portada crece hasta llenar la pantalla y vuelve al cerrar */
+.crece{position:fixed;z-index:260;background:#000;object-fit:contain;pointer-events:none;transition:left .75s cubic-bezier(.77,0,.18,1),top .75s cubic-bezier(.77,0,.18,1),width .75s cubic-bezier(.77,0,.18,1),height .75s cubic-bezier(.77,0,.18,1),opacity .35s}
+.sala{position:fixed;inset:0;z-index:250;background:#000;display:none;align-items:center;justify-content:center;color:#fff;transition:opacity .35s}
+.sala.abierta{display:flex}
+.rep{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;background:#000}
+.rep iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cerrar{position:fixed;top:18px;right:26px;z-index:2;font-family:var(--mano);font-size:34px;transition:color .2s}
+.cerrar:hover{color:var(--verde-claro)}
+.sala .quien{position:fixed;left:26px;top:22px;font-size:14px}
+.sala .quien b{font-family:var(--mano);font-weight:600;font-size:30px;display:block}
+.girar{display:none}
+
+.telon{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--blanco);transform:translateX(100%);pointer-events:none}
+.telon .logo{width:min(40vw,46vh,440px);color:var(--verde)}
+.telon.cubre{transform:none}
+.telon.entra{transition:transform .7s cubic-bezier(.77,0,.18,1);transform:none}
+.telon.sale{animation:telonSale .7s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes telonSale{from{transform:none}to{transform:translateX(-100%)}}
+.aviso{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--verde);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:20px}
+
+@media (max-width:900px){
+  .cab{padding:14px 16px} .cab .logo{height:38px} .cab nav{display:none} .menu-btn{display:block}
+  .top{padding:78px 16px 0}
+  .obra{display:block;padding:0 0 60px}
+  .portada{position:relative;top:auto;margin:18px 0 22px;cursor:pointer}
+  .marco{width:100%}
+  .sobre-datos{left:16px;bottom:14px} .sobre-datos h2{font-size:clamp(28px,8vw,44px)}
+  .play-movil{display:block;position:absolute;right:16px;bottom:12px;font-family:var(--mano);font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .sinopsis{padding:0 16px}
+  .creditos{columns:1}
+  .cursor-play{display:none}
+  @media (orientation:portrait){ .sala.abierta .girar{display:flex;align-items:center;gap:8px;position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;font-family:var(--mano);font-size:26px;color:#fff;pointer-events:none;animation:aviso 4s ease forwards} }
+}
+@keyframes aviso{0%,80%{opacity:1}100%{opacity:0}}
+.menu-movil{position:fixed;inset:0;z-index:140;background:var(--negro);display:none;flex-direction:column;justify-content:center;gap:18px;padding:0 24px}
+.menu-movil.abierto{display:flex}
+.menu-movil a{font-size:34px;font-weight:500;color:var(--blanco)}
+</style>
+<meta name="description" content="Helix Evolution: ein Film in Entwicklung von dEUS eX mACHINA films.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0aa1b8">
+<link rel="canonical" href="https://deusexmachinafilms.art/de/work-in-progress/helix.html">
+<link rel="alternate" hreflang="en" href="https://deusexmachinafilms.art/work-in-progress/helix.html">
+<link rel="alternate" hreflang="es" href="https://deusexmachinafilms.art/es/work-in-progress/helix.html">
+<link rel="alternate" hreflang="de" href="https://deusexmachinafilms.art/de/work-in-progress/helix.html">
+<link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/work-in-progress/helix.html">
+<meta property="og:locale" content="de_AT">
+<style>@media(max-width:700px){.top h1,.top h2{font-size:min(48px,11vw)!important;overflow-wrap:break-word}}</style>
+</head>
+<body>
+<div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
+
+<header class="cab">
+  <a href="../" class="logo" aria-label="dEUS eX mACHINA films, Startseite"></a>
+  <nav aria-label="Main">
+    <a href="../short-films/">Kurzfilme</a>
+    <a href="../music-video/">Musikvideos</a>
+    <a href="../collaborations/">Darstellende Künste</a>
+    <a href="../work-in-progress/" class="actual">Demnächst</a>
+    <a href="../the-session/">The Session</a>
+    <a href="../about-us/">Über uns</a>
+    <span class="idiomas"><a href="/work-in-progress/helix.html" lang="en">EN</a> · <a href="/es/work-in-progress/helix.html" lang="es">ES</a> · <a href="/de/work-in-progress/helix.html" lang="de">DE</a></span>
+  </nav>
+  <button class="menu-btn" id="menu-btn">menu</button>
+</header>
+<nav class="menu-movil" id="menu-movil" aria-label="Main">
+  <a href="../short-films/">Kurzfilme</a><a href="../music-video/">Musikvideos</a><a href="../collaborations/">Darstellende Künste</a>
+  <a href="../work-in-progress/">Demnächst</a><a href="../the-session/">The Session</a><a href="../about-us/">Über uns</a>
+</nav>
+
+<main>
+  <div class="top"><h1><a href="../work-in-progress/#helix">Demnächst</a></h1></div>
+  <div class="obra">
+    <figure class="portada" id="portada">
+      <div class="marco" id="marco">
+        <img id="portada-img" alt="">
+        <div class="sobre-datos"><p class="estado">Demnächst</p><h2 id="titulo"></h2><p class="alt" id="alt"></p></div>
+        <span class="play-movil">play</span>
+      </div>
+    </figure>
+    <section class="sinopsis" id="sinopsis"></section>
+  </div>
+</main>
+
+<span class="cursor-play" id="cursor-play" aria-hidden="true">play</span>
+<div class="sala" id="sala" role="dialog" aria-label="Trailer">
+  <p class="quien" id="quien"></p>
+  <button class="cerrar" id="cerrar">schließen ×</button>
+  <span class="girar" aria-hidden="true"><b>↻</b> Handy drehen</span>
+  <div class="rep"><div id="yt"></div></div>
+</div>
+
+<script src="/assets/de/coming-soon-datos.js"></script>
+<script>
+(function(){
+  const p=window.CS_P.find(x=>x.id==='helix');
+  const img=document.getElementById('portada-img'), marco=document.getElementById('marco'), portada=document.getElementById('portada');
+  img.src=p.img; img.alt=p.titulo;
+  img.onload=()=>marco.style.setProperty('--r',img.naturalWidth/img.naturalHeight);
+  document.getElementById('titulo').textContent=p.titulo;
+  document.getElementById('alt').textContent=p.alt&&p.alt!==p.titulo?p.alt:'';
+  document.getElementById('sinopsis').innerHTML=`${p.sinopsis.map(x=>`<p>${x}</p>`).join('')}<p class="estado">${p.estado}</p>${p.cat?`<p class="cat">${p.cat}</p>`:''}<dl class="creditos">${p.cred.map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl>`;
+
+  /* Cursor "play" sobre la portada */
+  const cp=document.getElementById('cursor-play');
+  portada.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; cp.classList.add('on'); });
+  portada.addEventListener('mouseleave',()=>cp.classList.remove('on'));
+
+  /* Play: la portada crece a pantalla completa y corre el tráiler; al cerrar vuelve a su lugar */
+  const sala=document.getElementById('sala'), grande=()=>innerWidth>900; let yt=null;
+  const api=new Promise(r=>{ window.onYouTubeIframeAPIReady=r; const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
+  const ubicar=(el,r)=>Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  const pantalla=()=>({left:0,top:0,width:innerWidth,height:innerHeight});
+  function crecer(desde,hasta,fin){ const el=document.createElement('img'); el.src=img.src; el.className='crece'; ubicar(el,desde); document.body.appendChild(el); void el.offsetWidth; ubicar(el,hasta); setTimeout(()=>fin(el),760); }
+  async function abrir(){
+    document.getElementById('quien').innerHTML=`<b>${p.titulo}</b>Demnächst`; cp.classList.remove('on');
+    if(grande()){ sala.style.opacity='0'; crecer(marco.getBoundingClientRect(),pantalla(),el=>{ sala.style.opacity='1'; setTimeout(()=>el.remove(),380); }); }
+    sala.classList.add('abierta'); document.body.style.overflow='hidden';
+    if(!grande()){ try{ sala.requestFullscreen&&sala.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{}); }catch(e){} }
+    await api;
+    if(yt){ yt.loadVideoById(p.yt); return; }
+    yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:p.yt,playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3}});
+  }
+  function cerrar(){
+    try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){}
+    yt&&yt.stopVideo&&yt.stopVideo(); sala.classList.remove('abierta'); document.body.style.overflow='';
+    if(grande()) crecer(pantalla(),marco.getBoundingClientRect(),el=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),380); });
+  }
+  portada.onclick=abrir;
+  document.getElementById('cerrar').onclick=cerrar;
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&sala.classList.contains('abierta'))cerrar(); });
+
+  /* Menú del celular */
+  const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; };
+
+  /* Llegada y salida con el telón */
+  const telon=document.querySelector('.telon');
+  setTimeout(()=>{ telon.className='telon sale'; },80);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]'); if(!a||!/^(?!https?:|mailto:|tel:|#)/.test(a.getAttribute('href')))return;
+    e.preventDefault(); telon.className='telon'; void telon.offsetWidth; telon.classList.add('entra'); setTimeout(()=>location.href=a.href,750);
+  });
+  addEventListener('pageshow',e=>{ if(e.persisted) telon.className='telon sale'; });
+})();
+</script>
+</body>
+</html>

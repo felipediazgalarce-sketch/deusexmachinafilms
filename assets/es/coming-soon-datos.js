@@ -1,0 +1,26 @@
+/* Proyectos en desarrollo: textos y créditos (los usan coming-soon.html y cada página de proyecto) */
+window.CS_P=[
+    {id:'blushes',clip:'/assets/clips/blushes-v2.mp4',yt:'zNNREmmg2Eo',titulo:'Blushes on my Cheeks',alt:'Rubor en mis mejillas',
+     estado:'Estado: Filmada y editada. Ahora en postproducción: corrección de color, sonido y derechos musicales.',
+     sinopsis:['BLUSHES ON MY CHEEKS es un retrato de danza de Marlie Salomé, filmado en un solo día en las calles de Ámsterdam. Entre puentes, canales y bicicletas, Marlie baila en público mientras su propia voz reflexiona sobre la ciudad, sobre cómo llegó a la danza y sobre lo que se siente al ser observada mientras baila.',
+       'El título nace de sus propias palabras: el esfuerzo se ve en su cuerpo, «no solo en mi respiración o en el rubor de mis mejillas». Una película sobre la danza como una forma de ser uno mismo en el espacio público, donde el movimiento es «más que un simple movimiento».'],
+     cred:[['Producción','Una producción de dEUS eX mACHINA films'],['Una película de','Felipe Díaz Galarce'],['Elenco','Marlie Salomé'],['Música','Metronomy, “Lying Low” · Hanan Townshend, “Water Theme No.3”'],['Asesoría creativa','Sarah Stachová'],['Apoyo de casting','The Movers'],['Agradecimientos','Oliver Aron, Miri Klein.']]},
+    {id:'helix',clip:'/video/home/helix-trailer.mp4',yt:'sOBAO7SCWIc',titulo:'Helix Evolution',alt:'Evolución Helix',
+     estado:'Estado: Rodada por completo. En desarrollo de postproducción: escritura y grabación de voz en off.',
+     sinopsis:['En esta playa del Pacífico sur hay una plataforma de sedimentos fósiles de hace más de 70 millones de años, cuando allí todavía vivían dinosaurios.',
+       'Entre los animales que sobrevivieron al meteorito hay aves y caracoles, que siguieron evolucionando hasta hoy.',
+       '«Helix Evolution» es un cortometraje sobre la contemplación de este paisaje particular, reconocido poco a poco por un humano que adopta la movilidad de un ave.'],
+     cat:'Catálogo CinemaChile · New Chilean Films 2025',
+     cred:[['Producción','Una producción de dEUS eX mACHINA films'],['Dirección, fotografía y montaje','Felipe Díaz Galarce'],['Productor ejecutivo','Felipe Díaz Galarce'],['También produce','Alejandra Canales'],['Elenco','Simona Luna Lanza'],['Dron','Kev Tomas'],['Música','Elias André'],['Diseño sonoro','Felipe Díaz Galarce']]},
+    {id:'venus',clip:'/assets/clips/venus.mp4',yt:'ELj1Lxpu4gc',titulo:'Venus in Vitro',alt:'Venus in vitro',trailerTexto:'play',
+     estado:'Estado: Rodada por completo. En desarrollo de postproducción: voz en off, efectos gráficos animados, efectos de sonido, banda sonora, montaje y etalonaje.',
+     sinopsis:['Año 2052, Venus despierta sin recuerdos en una ciudad detenida en el tiempo. No sabe si es humana o un robot orgánico. La ausencia de sentimientos la lleva a buscar emociones mediante experimentos perceptivos que le generan visiones vívidas: un bosque frondoso, un caballo blanco y una niña. ¿Quién podría ser esa niña? ¿Ella misma, su hija perdida, o el anhelo de ser madre? La duda de si son recuerdos, programación o deseos impulsa a Venus a viajar al desierto en busca de respuestas sobre su vínculo con la niña y sobre su propia naturaleza.'],
+     cred:[['Producción','Una producción de dEUS eX mACHINA films'],['Producción ejecutiva y dirección','Felipe Díaz Galarce'],['Producción y guion','Felipe Díaz Galarce, Taira Quezada'],['Elenco','Taira Quezada'],['Fotografía y montaje','Felipe Díaz Galarce'],['Agradecimientos','Fionna Galland, Gaby Paz.']]},
+    {id:'amateurs',clip:'/assets/clips/amateurs.mp4',yt:'gQzG00K118A',titulo:'Amateurs',
+     estado:'Estado: Rodada por completo. En desarrollo de postproducción: con un primer corte, revisión y remontaje, etalonaje y revisión de la banda sonora.',
+     sinopsis:['Un cineasta amateur intenta hacer su primera película registrando la vida real de una madre y su hijo: playa, crisis, separación y un nuevo amor con una mujer. La película entrelaza las imágenes de ficción con fragmentos de la infancia del director y material de detrás de cámara que muestra cuatro intentos fallidos por falta de recursos, experiencia, ética y estética. «Amateurs» reflexiona sobre qué es lo esencial para que exista una película y, al mismo tiempo, una familia: dos realidades paralelas que comparten imperfección, autenticidad y pasión, componentes que terminan dando vida a un ensayo cinematográfico sobre quienes intentan crear sin saber lo que eso implica.'],
+     cat:'Catálogo CinemaChile · New Chilean Films 2025',
+     cred:[['Producción','Una producción de dEUS eX mACHINA films'],['Producción, guion, montaje y dirección','Felipe Díaz Galarce'],['Asistencia de dirección','Sibila Sotomayor Van Rysseghem, Yurié Álvarez'],['Elenco','Diana del Río Iribarra, Javiera Acuña Rosati, Felipe Díaz Galarce, Damián Olivares del Río, Sibila Sotomayor Van Rysseghem, Francisca Zuñiga, Humberto Cerda.'],['Cámara','Felipe Díaz Galarce, Wayra Galland, Juan Tamayo.'],['Asistente de cámara','Daniel Tapia.'],['Dirección de arte','Laura Corona, Sibila Sotomayor Van Rysseghem.'],['Sonido','Pablo Morales, Anibal Aravena, Francisca Zuñiga'],['Música','Theodio Kandisky, Daniel Alvarado.']]}
+];
+/* Portada fija de cada proyecto (la misma del sitio actual) */
+window.CS_P.forEach(p=>p.img=`/img/${p.id}.jpg`);

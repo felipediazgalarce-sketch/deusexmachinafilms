@@ -76,6 +76,43 @@ META_ES = {
       "THE SESSION — Nina, Valdivia. Un encuentro entre una bailarina, un bosque del sur de Chile y una cámara en movimiento.",
       "THE SESSION — Nina, Valdivia", "Una persona entra en un lugar. La cámara empieza a moverse."),
 }
+# --- Diseño nuevo (dic. 2026): textos dentro del codigo, rutas absolutas y datos por idioma ---
+import sys, shutil
+sys.path.insert(0, os.path.join(RAIZ, "_herramientas")); import i18n_nuevo as I18N
+NUEVO = json.load(open(os.path.join(RAIZ, "_herramientas", "nuevo.json"), encoding="utf-8")); NUEVO.pop("_nota", None)
+for _k, (_es, _de) in NUEVO.items():
+    if _es: ES[_k] = _es
+    if _de: DE[_k] = _de
+PROYECTOS = {"blushes": "Blushes on my Cheeks", "helix": "Helix Evolution", "venus": "Venus in Vitro", "amateurs": "Amateurs"}
+DISENO_NUEVO = ["", "short-films/", "music-video/", "collaborations/", "work-in-progress/", "about-us/", "the-session/"] + \
+               ["work-in-progress/%s.html" % k for k in PROYECTOS]
+PAGINAS = PAGINAS + ["work-in-progress/%s.html" % k for k in PROYECTOS]
+META["work-in-progress/"] = ("Demnächst — dEUS eX mACHINA films", META["work-in-progress/"][1].replace("Filme in Entwicklung", "Demnächst: Filme in Entwicklung"), None, None)
+META_ES["work-in-progress/"] = ("Próximamente — dEUS eX mACHINA films", META_ES["work-in-progress/"][1].replace("Películas en desarrollo", "Próximamente: películas en desarrollo"), None, None)
+for _k, _t in PROYECTOS.items():
+    META["work-in-progress/%s.html" % _k] = ("%s — Demnächst — dEUS eX mACHINA films" % _t, "%s: ein Film in Entwicklung von dEUS eX mACHINA films." % _t, None, None)
+    META_ES["work-in-progress/%s.html" % _k] = ("%s — Próximamente — dEUS eX mACHINA films" % _t, "%s: una película en desarrollo de dEUS eX mACHINA films." % _t, None, None)
+def _nombre(x):
+    return x.replace('dEUSeXmACHINAfilms', 'dEUS eX mACHINA films').replace('dEUSeXmACHINA films', 'dEUS eX mACHINA films').replace('dEUSeXmACHINA', 'dEUS eX mACHINA')
+for _M in (META, META_ES):
+    for _k, _v in list(_M.items()): _M[_k] = tuple(_nombre(x) if x else x for x in _v)
+
+def absolutas(t, lang):
+    """Las paginas nuevas arman rutas en el codigo: se vuelven absolutas para que sirvan en /es/ y /de/."""
+    t = re.sub(r'(?<=["\'`(])(?:\.\./)*(assets|img|video)/', r'/\1/', t)
+    t = t.replace('/assets/short-films.json', '/assets/%s/short-films.json' % lang)
+    t = t.replace('/assets/coming-soon-datos.js', '/assets/%s/coming-soon-datos.js' % lang)
+    return t
+
+def datos_por_idioma(lang, DIC):
+    I18N.LANG = lang
+    d = os.path.join(RAIZ, "assets", lang); os.makedirs(d, exist_ok=True)
+    sf = json.load(open(os.path.join(RAIZ, "assets", "short-films.json"), encoding="utf-8"))
+    json.dump(I18N.datos_json(sf, DIC, "short-films.json"), open(os.path.join(d, "short-films.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    cs = open(os.path.join(RAIZ, "assets", "coming-soon-datos.js"), encoding="utf-8").read()
+    cs = re.sub(r'(?<=["\'`(])(?:\.\./)*(assets|img|video)/', r'/\1/', cs)
+    open(os.path.join(d, "coming-soon-datos.js"), "w", encoding="utf-8").write(I18N.script(cs, DIC, "coming-soon-datos.js"))
+
 ACTIVO = re.compile(r'\.(css|js|png|jpe?g|svg|webp|gif|mp4|webm|ico|pdf)(\?[^"]*)?$', re.I)
 
 def hreflang(p):
@@ -141,16 +178,23 @@ def meta(t, p, lang='de'):
         t = t.replace('</head>', '<meta property="og:locale" content="%s">\n</head>' % ('de_AT' if lang == 'de' else 'es_CL'), 1)
     return t
 
+for lang, DIC in (("de", DE), ("es", ES)): datos_por_idioma(lang, DIC)
 for p in PAGINAS:
-    ruta = os.path.join(RAIZ, p, "index.html")
+    ruta = os.path.join(RAIZ, p) if p.endswith(".html") else os.path.join(RAIZ, p, "index.html")
     en = open(ruta, encoding="utf-8").read()
     en = poner_hreflang(en, p)
     open(ruta, "w", encoding="utf-8").write(en)
     for lang, DIC in (("de", DE), ("es", ES)):
         t = re.sub(r'<html lang="en"[^>]*>', '<html lang="%s" data-version="%s">' % (lang, lang), en, 1)
         t = meta(t, p, lang)
-        t = rutas(traducir_textos(t, DIC))
-        destino = os.path.join(RAIZ, lang, p, "index.html")
+        if p in DISENO_NUEVO:
+            I18N.LANG = lang
+            t = rutas(I18N.pagina(absolutas(t, lang), DIC, p))
+            # palabras mas largas que en ingles (CORTOMETRAJES, DARSTELLENDE...): los titulos se ajustan en el celular
+            t = t.replace('</head>', '<style>@media(max-width:700px){.top h1,.top h2{font-size:min(48px,11vw)!important;overflow-wrap:break-word}}</style>\n</head>', 1)
+        else:
+            t = rutas(traducir_textos(t, DIC))
+        destino = os.path.join(RAIZ, lang, p) if p.endswith(".html") else os.path.join(RAIZ, lang, p, "index.html")
         os.makedirs(os.path.dirname(destino), exist_ok=True)
         open(destino, "w", encoding="utf-8").write(t)
         print(lang + "/" + p)

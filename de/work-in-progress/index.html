@@ -1,148 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de" data-version="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>In Arbeit — dEUSeXmACHINA films</title>
-<meta name="description" content="Filme in Entwicklung und Postproduktion bei dEUSeXmACHINAfilms: HELIX EVOLUTION, VENUS IN VITRO und AMATEURS.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demnächst — dEUS eX mACHINA films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0a0a0a;--blanco:#f7f6f3;--verde:#0aa1b8;--verde-claro:#4fd3e6;
+  --font:"Jost",-apple-system,BlinkMacSystemFont,"Futura",sans-serif;--mano:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:var(--negro);color:var(--blanco);font-family:var(--font);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{all:unset;cursor:pointer}
+.logo{display:block;aspect-ratio:489.5/322.34;background:currentColor;-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat}
+
+.cab{position:fixed;inset:0 0 auto 0;z-index:150;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+.cab .logo{height:48px;width:auto;transition:background-color .25s}
+.cab .logo:hover{background-color:var(--verde-claro)}
+.cab nav{display:flex;gap:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.cab nav a{transition:color .2s} .cab nav a:hover,.cab nav a.actual{color:var(--verde-claro)}
+.cab nav .idiomas{margin-left:14px;opacity:.75}
+.menu-btn{display:none;font-family:var(--mano);font-size:28px;line-height:1}
+
+/* Pase de proyectos: cada uno 6 segundos, luego corre al siguiente */
+.pase{position:relative;height:100vh;min-height:520px;overflow:hidden;background:#000;user-select:none}
+.pista{display:flex;height:100%;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.lamina{position:relative;flex:0 0 100%;height:100%}
+.lamina video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.datos{position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.izq{position:absolute;left:28px;bottom:58px;max-width:58%}
+.izq .estado{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:10px}
+.izq h2{font-weight:500;letter-spacing:-.04em;line-height:.9;font-size:clamp(46px,8vw,130px)}
+.izq .alt{font-size:18px;margin-top:10px}
+.der{position:absolute;top:92px;right:28px;width:30%}
+.der dl{column-count:2;column-gap:24px;font-size:12.5px;line-height:1.38}
+.der dl>div{break-inside:avoid;margin-bottom:9px}
+.der dt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;opacity:.75}
+/* Controles: play/pause, tráiler y la barra de los 6 segundos */
+.controles{position:absolute;left:28px;right:28px;bottom:20px;display:flex;align-items:center;gap:22px;z-index:5}
+.controles button{font-family:var(--mano);font-size:28px;line-height:1;transition:color .2s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.controles button:hover{color:var(--verde-claro)}
+.barra{flex:1;height:2px;background:rgba(255,255,255,.25);position:relative}
+.barra i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--verde-claro)}
+/* El cursor dice back / next / pause según dónde esté */
+.pase{cursor:none}
+.cursor{position:fixed;z-index:160;left:0;top:0;pointer-events:none;font-family:var(--mano);font-size:40px;line-height:1;color:#fff;
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .2s;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cursor.on{opacity:1}
+.controles,.controles *{cursor:pointer}
+/* Texto del proyecto debajo */
+.texto{max-width:780px;margin:0 auto;padding:60px 28px 90px}
+.texto p{font-size:19px;line-height:1.6;margin-bottom:16px}
+.texto .estado{font-size:15px;opacity:.75}
+.texto .cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:22px}
+.texto .creditos{columns:2;column-gap:40px;margin-top:34px;font-size:15px;line-height:1.5}
+.texto .creditos>div{break-inside:avoid;margin-bottom:12px}
+.texto .creditos dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.texto>*{transition:opacity .4s} .texto.cambia>*{opacity:0}
+
+/* Reproductor del tráiler en negro */
+.sala{position:fixed;inset:0;z-index:250;background:#000;display:none;align-items:center;justify-content:center}
+.sala.abierta{display:flex}
+.rep{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;background:#000}
+.rep iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cerrar{position:fixed;top:18px;right:26px;z-index:2;font-family:var(--mano);font-size:34px;transition:color .2s}
+.cerrar:hover{color:var(--verde-claro)}
+.sala .quien{position:fixed;left:26px;top:22px;font-size:14px}
+.sala .quien b{font-family:var(--mano);font-weight:600;font-size:30px;display:block}
+.girar{display:none}
+
+/* Transición: Coming Soon llega con el logo verde sobre blanco */
+.telon{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--blanco);transform:translateX(100%);pointer-events:none}
+.telon .logo{width:min(40vw,46vh,440px);color:var(--verde)}
+.telon.cubre{transform:none}
+.telon.entra{transition:transform .7s cubic-bezier(.77,0,.18,1);transform:none}
+.telon.sale{animation:telonSale .7s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes telonSale{from{transform:none}to{transform:translateX(-100%)}}
+.aviso{position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:70;background:var(--verde);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:20px}
+
+/* Celular: el video arriba en su proporción, título encima, créditos debajo; se desliza con el dedo */
+@media (max-width:900px){
+  .cab{padding:14px 16px} .cab .logo{height:38px} .cab nav{display:none} .menu-btn{display:block}
+  .pase{height:auto;min-height:0;cursor:auto;padding-top:64px;background:var(--negro);display:flex;flex-direction:column}
+  .pista{align-items:flex-start}
+  .lamina{height:auto}
+  .lamina video{position:relative;height:auto;aspect-ratio:16/9}
+  .datos{position:relative;text-shadow:none;pointer-events:auto}
+  .izq{position:static;max-width:none;padding:16px 16px 0;text-shadow:none}
+  .izq h2{font-size:clamp(32px,10vw,54px)} .izq .alt{font-size:14px;margin-top:4px} .izq .estado{font-size:10px;margin-bottom:6px}
+  .der{position:static;width:auto;padding:18px 16px 70px}
+  .der dl{font-size:13px}
+  .controles{position:static;order:-1;margin:0;padding:10px 16px 0;gap:16px}
+  .controles button{font-size:24px}
+  .pista{order:-2}
+  .cursor{display:none}
+  .texto{padding:20px 16px 60px} .texto p{font-size:17px}
+  @media (orientation:portrait){ .sala.abierta .girar{display:flex;align-items:center;gap:8px;position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;font-family:var(--mano);font-size:26px;color:#fff;pointer-events:none;animation:aviso 4s ease forwards} }
+}
+@keyframes aviso{0%,80%{opacity:1}100%{opacity:0}}
+.menu-movil{position:fixed;inset:0;z-index:140;background:var(--negro);display:none;flex-direction:column;justify-content:center;gap:18px;padding:0 24px}
+.menu-movil.abierto{display:flex}
+.menu-movil a{font-size:34px;font-weight:500;color:var(--blanco)}
+</style>
+<meta name="description" content="Demnächst: Filme in Entwicklung und Postproduktion bei dEUS eX mACHINA films: HELIX EVOLUTION, VENUS IN VITRO und AMATEURS.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#0aa1b8">
 <link rel="canonical" href="https://deusexmachinafilms.art/de/work-in-progress/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,700;1,300&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=148">
 <link rel="alternate" hreflang="en" href="https://deusexmachinafilms.art/work-in-progress/">
 <link rel="alternate" hreflang="es" href="https://deusexmachinafilms.art/es/work-in-progress/">
 <link rel="alternate" hreflang="de" href="https://deusexmachinafilms.art/de/work-in-progress/">
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/work-in-progress/">
 <meta property="og:locale" content="de_AT">
+<style>@media(max-width:700px){.top h1,.top h2{font-size:min(48px,11vw)!important;overflow-wrap:break-word}}</style>
 </head>
 <body>
-<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
 
-<header>
-  <a class="logo" href="../" aria-label="dEUSeXmACHINA films — home">
-    <img src="../../img/logo-cabecera.png" alt="dEUSeXmACHINA films" width="300" height="198"><img class="logo-hover" src="../../img/logo-cabecera-verde.png" alt="" aria-hidden="true" width="300" height="198">
-  </a>
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <nav id="menu">
-    <ul>
-      <li><a href="../">Start</a></li>
-      <li><a href="../short-films/">Kurzfilme</a></li>
-      <li><a href="../music-video/">Musikvideos</a></li>
-      <li><a href="../collaborations/">Darstellende Künste</a></li>
-      <li><a href="../the-session/">The Session</a></li>
-      <li><a class="actual" href="../work-in-progress/">In Arbeit</a></li>
-      <li><a href="../about-us/">Über uns</a></li>
-      <li><span class="idioma" role="group" aria-label="Language / Idioma / Sprache"><button type="button" class="bandera-btn" data-lang="en" lang="en" title="English">EN</button><button type="button" class="bandera-btn" data-lang="es" lang="es" title="Español">ES</button><button type="button" class="bandera-btn" data-lang="de" lang="de" title="Deutsch">DE</button></span></li>
-    </ul>
+<header class="cab">
+  <a href="../" class="logo" aria-label="dEUS eX mACHINA films, Startseite"></a>
+  <nav aria-label="Main">
+    <a href="../short-films/">Kurzfilme</a>
+    <a href="../music-video/">Musikvideos</a>
+    <a href="../collaborations/">Darstellende Künste</a>
+    <a href="../work-in-progress/" class="actual">Demnächst</a>
+    <a href="../the-session/">The Session</a>
+    <a href="../about-us/">Über uns</a>
+    <span class="idiomas"><a href="/work-in-progress/" lang="en">EN</a> · <a href="/es/work-in-progress/" lang="es">ES</a> · <a href="/de/work-in-progress/" lang="de">DE</a></span>
   </nav>
+  <button class="menu-btn" id="menu-btn">menu</button>
 </header>
+<nav class="menu-movil" id="menu-movil" aria-label="Main">
+  <a href="../short-films/">Kurzfilme</a><a href="../music-video/">Musikvideos</a><a href="../collaborations/">Darstellende Künste</a>
+  <a href="../work-in-progress/">Demnächst</a><a href="../the-session/">The Session</a><a href="../about-us/">Über uns</a>
+</nav>
 
-<div class="page-head">
-  <h1>In Arbeit</h1>
-  <div class="sub">04 Filme in Entwicklung</div>
-</div>
-
-<main id="main">
-
-  <article class="obra" id="blushes">
-
-    <div class="ratio" data-video="zNNREmmg2Eo" data-titulo="BLUSHES ON MY CHEEKS">
-      <img src="../../img/blushes.jpg?v=4" alt="BLUSHES ON MY CHEEKS" width="1920" height="843"><span class="marco"><span class="marco-tipo">Trailer</span><h2>Blushes on my Cheeks</h2><p class="alt">Röte auf meinen Wangen</p></span>
+<main>
+  <section class="pase" id="pase" aria-label="Demnächst">
+    <div class="pista" id="pista"></div>
+    <div class="controles">
+      <button id="trailer">open</button>
+      <div class="barra" id="barra"><i></i></div>
     </div>
-    <p class="sinopsis">BLUSHES ON MY CHEEKS ist ein Tanzporträt von Marlie Salomé, an einem einzigen Tag auf den Straßen Amsterdams gedreht. Zwischen Brücken, Grachten und Fahrrädern tanzt Marlie in der Öffentlichkeit, während ihre eigene Stimme über die Stadt nachdenkt, darüber, wie sie zum Tanz kam, und darüber, wie es sich anfühlt, beim Tanzen beobachtet zu werden.</p>
-    <p class="sinopsis">Der Titel stammt aus ihren eigenen Worten: Die Anstrengung zeigt sich in ihrem Körper, „nicht nur an meinem Atem oder an der Röte auf meinen Wangen“. Ein Film über Tanz als eine Art, im öffentlichen Raum man selbst zu sein, in dem Bewegung „mehr als nur eine Bewegung“ ist.</p>
-    <p class="sinopsis"><strong>Stand:</strong> Gedreht und geschnitten. Jetzt in der Postproduktion: Farbkorrektur, Ton und Musikrechte.</p>
-    <dl class="creditos">
-      <dt>Produktion</dt><dd>Eine Produktion von dEUSeXmACHINAfilms</dd>
-      <dt>Ein Film von</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Besetzung</dt><dd>Marlie Salomé</dd>
-      <dt>Musik</dt><dd>Metronomy, “Lying Low” · Hanan Townshend, “Water Theme No.3”</dd>
-      <dt>Kreative Beratung</dt><dd>Sarah Stachová</dd>
-      <dt>Casting-Unterstützung</dt><dd>The Movers</dd>
-      <dt>Dank an</dt><dd>Oliver Aron, Miri Klein.</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="helix">
-    
-    <div class="ratio" data-video="sOBAO7SCWIc" data-titulo="HELIX EVOLUTION">
-      <img src="../../img/helix.jpg?v=2" alt="HELIX EVOLUTION" width="1920" height="1080"><a class="tarjeta-cc" href="../../img/catalogo/cinemachile-2025-ficcion.jpg"><img src="../../img/catalogo/cinemachile-2025-ficcion-mini.jpg" alt="CinemaChile · New Chilean Films 2025 · Fiction short films" width="640" height="320"></a><span class="marco"><span class="marco-tipo">Trailer</span><h2>Helix Evolution</h2><p class="alt">Evolución Helix</p></span>
-    </div>
-    <p class="sinopsis">An diesem Strand im Südpazifik liegt eine Plattform aus fossilen Sedimenten, mehr als 70 Millionen Jahre alt – aus der Zeit, als dort noch Dinosaurier lebten.</p>
-    <p class="sinopsis">Zu den Tieren, die den Meteoriteneinschlag überlebten, gehören einige Vögel und Schnecken, die sich bis heute weiterentwickelt haben.</p>
-    <p class="sinopsis">„Helix Evolution“ ist ein Kurzfilm über die Betrachtung dieser besonderen Landschaft, die sich ein Mensch nach und nach erschließt, indem er die Bewegungen eines Vogels annimmt.</p>
-    <p class="sinopsis"><strong>Stand:</strong> Vollständig gedreht. Derzeit in der Postproduktion: Text und Aufnahme des Voice-overs.</p>
-    <dl class="creditos">
-      <dt>Produktion</dt><dd>Eine Produktion von dEUSeXmACHINAfilms</dd>
-      <dt>Regie, Kamera &amp; Schnitt</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Ausführende Produktion</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Weitere Produktion</dt><dd>Alejandra Canales</dd>
-      <dt>Besetzung</dt><dd>Simona Luna Lanza</dd>
-      <dt>Drohne</dt><dd>Kev Tomas</dd>
-      <dt>Musik</dt><dd>Elias André</dd>
-      <dt>Sounddesign</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-    <div class="catalogo">
-      <h3>CinemaChile-Katalog · New Chilean Films 2025</h3>
-      <div class="miniaturas"><a href="../../img/catalogo/cinemachile-2025-helix.jpg" target="_blank" rel="noopener"><img src="../../img/catalogo/cinemachile-2025-helix.jpg" alt="Helix Evolution in the CinemaChile catalogue 2025" loading="lazy" width="1026" height="1018"></a></div>
-    </div>
-  </article>
-
-  <article class="obra" id="venus">
-    
-    <div class="ratio" data-video="ELj1Lxpu4gc" data-titulo="VENUS IN VITRO">
-      <img src="../../img/venus.jpg?v=4" alt="VENUS IN VITRO" width="1920" height="1080"><span class="marco"><span class="marco-tipo">In Arbeit</span><h2>Venus in Vitro</h2><p class="alt">Venus in vitro</p></span>
-    </div>
-    <p class="sinopsis">Im Jahr 2052 erwacht Venus ohne Erinnerungen in einer Stadt, in der die Zeit stillsteht. Sie weiß nicht, ob sie ein Mensch oder ein organischer Roboter ist. Das Fehlen von Gefühlen treibt sie zu Wahrnehmungsexperimenten, die lebhafte Visionen hervorrufen: ein üppiger Wald, ein weißes Pferd und ein kleines Mädchen. Wer könnte dieses Mädchen sein – sie selbst, ihre verlorene Tochter oder die Sehnsucht, Mutter zu sein? Der Zweifel, ob es Erinnerungen, Programmierung oder Wünsche sind, führt Venus in die Wüste, wo sie Antworten über ihre Verbindung zu dem Mädchen und über ihre eigene Natur sucht.</p>
-    <p class="sinopsis"><strong>Stand:</strong> Vollständig gedreht. Derzeit in der Postproduktion: Voice-over, animierte grafische Effekte, Soundeffekte, Soundtrack, Schnitt und Color Grading.</p>
-    <dl class="creditos">
-      <dt>Produktion</dt><dd>Eine Produktion von dEUSeXmACHINAfilms</dd>
-      <dt>Ausführende Produktion &amp; Regie</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Produktion &amp; Drehbuch</dt><dd>Felipe Díaz Galarce, Taira Quezada</dd>
-      <dt>Besetzung</dt><dd>Taira Quezada</dd>
-      <dt>Kamera &amp; Schnitt</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Dank an</dt><dd>Fionna Galland, Gaby Paz.</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="amateurs">
-    
-    <div class="ratio" data-video="gQzG00K118A" data-titulo="AMATEURS">
-      <img src="../../img/amateurs.jpg?v=2" alt="AMATEURS" width="1280" height="610"><a class="tarjeta-cc" href="../../img/catalogo/cinemachile-2025-no-ficcion.jpg"><img src="../../img/catalogo/cinemachile-2025-no-ficcion-mini.jpg" alt="CinemaChile · New Chilean Films 2025 · Non fiction short films" width="640" height="319"></a><span class="marco"><span class="marco-tipo">Trailer</span><h2>Amateurs</h2></span>
-    </div>
-    <p class="sinopsis">Ein Amateurfilmer versucht, seinen ersten Film zu drehen, indem er das echte Leben einer Mutter und ihres Sohnes aufnimmt: Strand, Krise, Trennung und eine neue Liebe zu einer Frau. Der Film verwebt die fiktionalen Bilder mit Fragmenten aus der Kindheit des Regisseurs und Aufnahmen hinter den Kulissen, die vier gescheiterte Versuche zeigen – aus Mangel an Mitteln, Erfahrung, Ethik und Ästhetik. «Amateurs» fragt, was ein Film braucht, um zu existieren, und zugleich eine Familie: zwei parallele Wirklichkeiten, die Unvollkommenheit, Authentizität und Leidenschaft teilen – und daraus entsteht ein filmischer Essay über jene, die etwas erschaffen wollen, ohne zu wissen, was das bedeutet.</p>
-    <p class="sinopsis"><strong>Stand:</strong> Vollständig gedreht. Derzeit in der Postproduktion: Rohschnitt, Überarbeitung und Neuschnitt, Color Grading und Überarbeitung des Soundtracks.</p>
-    <dl class="creditos">
-      <dt>Produktion</dt><dd>Eine Produktion von dEUSeXmACHINAfilms</dd>
-      <dt>Produktion, Drehbuch, Schnitt &amp; Regie</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Regieassistenz</dt><dd>Sibila Sotomayor Van Rysseghem, Yurié Álvarez</dd>
-      <dt>Besetzung</dt><dd>Diana del Río Iribarra, Javiera Acuña Rosati, Felipe Díaz Galarce, Damián Olivares del Río, Sibila Sotomayor Van Rysseghem, Francisca Zuñiga, Humberto Cerda.</dd>
-      <dt>Kamera</dt><dd>Felipe Díaz Galarce, Wayra Galland, Juan Tamayo.</dd>
-      <dt>Kameraassistenz</dt><dd>Daniel Tapia.</dd>
-      <dt>Ausstattung</dt><dd>Laura Corona, Sibila Sotomayor Van Rysseghem.</dd>
-      <dt>Ton</dt><dd>Pablo Morales, Anibal Aravena, Francisca Zuñiga</dd>
-      <dt>Musik</dt><dd>Theodio Kandisky, Daniel Alvarado.</dd>
-    </dl>
-    <div class="catalogo">
-      <h3>CinemaChile-Katalog · New Chilean Films 2025</h3>
-      <div class="miniaturas"><a href="../../img/catalogo/cinemachile-2025-amateurs.jpg" target="_blank" rel="noopener"><img src="../../img/catalogo/cinemachile-2025-amateurs.jpg" alt="Amateurs in the CinemaChile catalogue 2025" loading="lazy" width="1024" height="1016"></a></div>
-    </div>
-  </article>
+  </section>
 </main>
 
-<footer class="contacto-banda" id="contacto">
-  <p class="cb-texto">Für weitere Informationen schreiben Sie uns direkt.</p>
-  <a class="cb-mail" href="mailto:felipediazgalarce@gmail.com">info@deusexmachinafilms.art</a>
-  <p class="cb-links"><a href="tel:+436706523489">+43 670 652 3489</a><a href="https://wa.me/436706523489" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/felipe-d%C3%ADaz-galarce-96b893441/" target="_blank" rel="noopener">LinkedIn</a></p>
-  <p class="cb-pie">© <span id="year">2026</span> dEUSeXmACHINA Films — Chile · Österreich</p>
-</footer>
-<script src="../../script.js?v=149"></script>
-<script data-goatcounter="https://deusexmachinafilms.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<span class="cursor" id="cursor" aria-hidden="true">next</span>
+<div class="sala" id="sala" role="dialog" aria-label="Trailer">
+  <p class="quien" id="quien"></p>
+  <button class="cerrar" id="cerrar">schließen ×</button>
+  <span class="girar" aria-hidden="true"><b>↻</b> Handy drehen</span>
+  <div class="rep"><div id="yt"></div></div>
+</div>
+
+<script src="/assets/de/coming-soon-datos.js"></script>
+<script>
+(function(){
+  /* Los proyectos en desarrollo, con los mismos textos y créditos de la página actual (Work in progress) */
+  const P=window.CS_P;
+  const DUR=6000;
+  const pista=document.getElementById('pista'), pase=document.getElementById('pase'), barra=document.getElementById('barra').firstElementChild,
+        cursor=document.getElementById('cursor');
+  pista.innerHTML=P.map(p=>`<div class="lamina"><video muted loop playsinline preload="auto" src="${p.clip}"></video>
+    <div class="datos"><div class="izq"><p class="estado">Demnächst</p><h2>${p.titulo}</h2>${p.alt&&p.alt!==p.titulo?`<p class="alt">${p.alt}</p>`:''}</div>
+    </div></div>`).join('');
+  const vids=[...pista.querySelectorAll('video')];
+  let i=0, pausado=false, t0=0, resto=DUR, reloj=null;
+
+  function ir(n){
+    i=(n+P.length)%P.length;
+    pista.style.transform=`translateX(${-i*100}%)`;
+    vids.forEach((v,k)=>{ if(k===i){ v.currentTime=0; if(!pausado) v.play().catch(()=>{}); } else v.pause(); });
+    resto=DUR; arrancar();
+  }
+  function arrancar(){ clearTimeout(reloj); barra.style.transition='none'; barra.style.width=((DUR-resto)/DUR*100)+'%';
+    if(pausado) return;
+    requestAnimationFrame(()=>{ barra.style.transition=`width ${resto}ms linear`; barra.style.width='100%'; });
+    t0=Date.now(); reloj=setTimeout(()=>ir(i+1),resto); }
+  function detener(){ if(pausado)return; pausado=true; clearTimeout(reloj); resto=Math.max(0,resto-(Date.now()-t0)); const w=getComputedStyle(barra).width; barra.style.transition='none'; barra.style.width=w; vids[i].pause(); }
+  function seguir(){ if(!pausado)return; pausado=false; vids[i].play().catch(()=>{}); arrancar(); }
+
+  /* Clic a la izquierda: back. A la derecha: next. Al centro: pausa o sigue */
+  const lado=x=>{ const r=pase.getBoundingClientRect(), f=(x-r.left)/r.width; return f<.3?'back':f>.7?'next':'centro'; };
+  let ultX=0;
+  function zona(){ const l=lado(ultX); cursor.textContent=l==='centro'?'open':l; }
+  pase.addEventListener('mousemove',e=>{ if(e.target.closest('.controles')){ cursor.classList.remove('on'); return; }
+    ultX=e.clientX; cursor.style.left=e.clientX+'px'; cursor.style.top=e.clientY+'px'; cursor.classList.add('on'); zona(); });
+  pase.addEventListener('mouseleave',()=>cursor.classList.remove('on'));
+  pase.addEventListener('click',e=>{ if(e.target.closest('.controles'))return; const l=lado(e.clientX);
+    if(l==='back') ir(i-1); else if(l==='next') ir(i+1); else entrar(); });
+  addEventListener('keydown',e=>{ if(sala.classList.contains('abierta'))return; if(e.key==='ArrowRight')ir(i+1); if(e.key==='ArrowLeft')ir(i-1); if(e.key==='Enter'||e.key===' '){e.preventDefault(); entrar();} });
+  /* Scroll lateral (trackpad o rueda con Shift): a la derecha el siguiente, a la izquierda el anterior */
+  let acum=0, espera=0; pase.addEventListener('wheel',e=>{ const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0); if(!dx)return;
+    e.preventDefault(); const ahora=Date.now(); if(ahora<espera){ acum=0; return; } acum+=dx; if(Math.abs(acum)>40){ ir(i+(acum>0?1:-1)); acum=0; espera=ahora+700; } },{passive:false});
+  /* Celular: deslizar el dedo */
+  let x0=null; pase.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  pase.addEventListener('touchend',e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) ir(i+(dx<0?1:-1)); });
+
+  /* Tráiler completo en el reproductor negro */
+  const sala=document.getElementById('sala'); let yt=null;
+  const api=new Promise(r=>{ window.onYouTubeIframeAPIReady=r; const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
+  document.getElementById('trailer').onclick=e=>{ e.stopPropagation(); entrar(); };
+  /* Cada proyecto tiene su propia página: portada, sinopsis y créditos */
+  function entrar(){ const t=document.querySelector('.telon'); detener(); t.className='telon'; void t.offsetWidth; t.classList.add('entra'); setTimeout(()=>location.href=`${P[i].id}.html`,750); }
+  async function abrirTrailer(){
+    const p=P[i]; document.getElementById('quien').innerHTML=`<b>${p.titulo}</b>Demnächst`;
+    detener(); cursor.classList.remove('on'); sala.classList.add('abierta'); document.body.style.overflow='hidden';
+    if(matchMedia('(max-width:900px)').matches){ try{ sala.requestFullscreen&&sala.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{}); }catch(e){} }
+    await api;
+    if(yt){ yt.loadVideoById(p.yt); return; }
+    yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:p.yt,playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3}});
+  }
+  function cerrar(){ try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} yt&&yt.stopVideo&&yt.stopVideo(); sala.classList.remove('abierta'); document.body.style.overflow=''; seguir(); }
+  document.getElementById('cerrar').onclick=cerrar;
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&sala.classList.contains('abierta'))cerrar(); });
+
+  /* Menú del celular */
+  const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; };
+
+  /* Llegada */
+  const telon=document.querySelector('.telon');
+  setTimeout(()=>{ telon.className='telon sale'; },80);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]'); if(!a||!/^(?!https?:|mailto:|tel:|#)/.test(a.getAttribute('href')))return;
+    e.preventDefault(); telon.className='telon'; void telon.offsetWidth; telon.classList.add('entra'); setTimeout(()=>location.href=a.href,750);
+  });
+  addEventListener('pageshow',e=>{ if(e.persisted) telon.className='telon sale'; });
+  /* Desde el home (#blushes, #helix…): empieza en esa obra */
+  ir(Math.max(0,P.findIndex(p=>'#'+p.id===location.hash)));
+})();
+</script>
 </body>
 </html>

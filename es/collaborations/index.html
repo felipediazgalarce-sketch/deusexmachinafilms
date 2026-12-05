@@ -1,218 +1,531 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es" data-version="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Artes escénicas — dEUSeXmACHINA films</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artes escénicas — dEUS eX mACHINA films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0a0a0a;--blanco:#f7f6f3;--crema:#efece6;--verde:#0aa1b8;--verde-claro:#4fd3e6;
+  --font:"Jost",-apple-system,BlinkMacSystemFont,"Futura",sans-serif;--mano:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:var(--blanco);color:var(--negro);font-family:var(--font);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{all:unset;cursor:pointer}
+.logo{display:block;aspect-ratio:489.5/322.34;background:currentColor;-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat}
+
+.cab{position:fixed;inset:0 0 auto 0;z-index:150;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(var(--blanco) 62%,rgba(247,246,243,0))}
+.cab .logo{height:48px;width:auto;transition:background-color .25s}
+.cab .logo:hover{background-color:var(--verde)}
+.cab nav{display:flex;gap:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.cab nav a{transition:color .2s} .cab nav a:hover,.cab nav a.actual{color:var(--verde)}
+.cab nav .idiomas{margin-left:14px;opacity:.75}
+.menu-btn{display:none;font-family:var(--mano);font-size:28px;line-height:1}
+
+.top{padding:96px 28px 0;display:flex;align-items:baseline;gap:18px}
+.top h1{font-weight:200;letter-spacing:.06em;line-height:1.04;font-size:clamp(48px,7vw,110px);text-transform:uppercase}
+.top small{font-family:var(--mano);font-size:30px;font-weight:600;white-space:nowrap}
+
+/* Arriba: la portada del disco elegido, horizontal y completa, con sus datos encima.
+   El cursor es la palabra "play" en cualquier parte de la portada */
+.portada{position:relative;margin:26px 0 60px;color:#fff;cursor:none}
+/* La portada entera cabe en la pantalla, debajo del menú, sin recortarse */
+.portada .marco{position:relative;width:min(100%,calc((100vh - 100px)*var(--r,1.7778)));margin:0 auto;background:#000;overflow:hidden}
+.portada img{display:block;width:100%;height:auto;transition:opacity .45s}
+.portada.cambia img,.portada.cambia .sobre-datos{opacity:0}
+.sobre-datos{position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.55);transition:opacity .45s}
+.sobre-datos .izq{position:absolute;left:28px;bottom:28px;max-width:calc(100% - var(--der,30%) - 84px)}
+.sobre-datos .der{position:absolute;top:28px;right:28px;bottom:28px;width:30%;display:flex;flex-direction:column;align-items:stretch;text-align:left}
+.sobre-datos .der dl{width:100%;column-fill:balance}
+.sobre-datos .artista{font-size:16px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.portada .marco{container-type:inline-size}
+.sobre-datos h2{font-weight:500;letter-spacing:-.04em;line-height:.9;font-size:clamp(34px,7.4cqw,120px)}
+.sobre-datos .alt{font-size:18px;margin-top:10px;opacity:.9}
+.sobre-datos .datos{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin-top:18px}
+.sobre-datos dl{column-count:var(--cols,2);column-gap:26px;font-size:12.5px;line-height:1.38}
+.sobre-datos dl>div{break-inside:avoid;margin-bottom:9px}
+.sobre-datos dd{overflow-wrap:anywhere}
+.sobre-datos dt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;opacity:.72}
+.sobre-datos .laureles{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 12px;margin-bottom:18px}
+.laurel{display:block;height:54px;max-width:140px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.5));background:var(--blanco);-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;mask-mode:luminance}
+.laurel.premio{background:var(--verde-claro)}
+.cursor-play{position:fixed;z-index:160;left:0;top:0;pointer-events:none;font-family:var(--mano);font-size:40px;line-height:1;color:#fff;
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .2s;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cursor-play.on{opacity:1}
+.play-movil{display:none}
+.girar{display:none}
+
+/* Fundas: cuadradas como un disco; la portada va completa arriba, en su proporción, y el nombre abajo */
+.sobre{position:relative;aspect-ratio:1/1;background:var(--crema);color:var(--negro);display:flex;flex-direction:column;overflow:hidden}
+.sobre img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.sobre .txt{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:8% 8% 7%}
+.sobre .txt small{font-size:.74em;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.sobre .txt b{font-weight:500;letter-spacing:-.02em;line-height:1;font-size:1.25em;margin-top:.25em}
+
+/* Panel de selección, como el de la rocola */
+.panel{padding:26px 28px 6px}
+.panel-rotulo{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.panel-rotulo::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+.indice{columns:2;column-gap:56px;position:relative}
+.indice::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(0,0,0,.22)}
+.indice button{display:flex;justify-content:space-between;align-items:baseline;gap:18px;width:100%;padding:11px 0;border-bottom:1px dashed rgba(0,0,0,.22);break-inside:avoid;transition:color .2s}
+.indice button b{font-weight:500;letter-spacing:-.02em;font-size:clamp(20px,2vw,30px);line-height:1.1}
+.indice button small{font-size:12px;letter-spacing:.14em;opacity:.7;white-space:nowrap}
+.indice button:hover,.indice button.elegido{color:var(--verde)}
+.fila{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.fila button{display:block;font-size:clamp(9px,.95vw,14px);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.fila button:hover{transform:translateY(-8px)}
+.fila button:hover .txt b{color:var(--verde)}
+.sobre{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.fila button.elegido{opacity:.28;transform:none}
+
+/* Vuelo: la funda sale del panel y llega al frente */
+.vuela{position:fixed;z-index:120;pointer-events:none;transition:all .75s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 50px rgba(0,0,0,.28)}
+
+.marco.franjas .sobre-datos{top:9.07%;bottom:9.07%}
+.sobre-datos .lau-izq{position:absolute;left:28px;top:28px;margin:0}
+.portada .movil{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.portada .movil.listo{opacity:1}
+.portada.cambia .movil{opacity:0}
+.sinopsis{max-width:780px;margin:-20px auto 90px;padding:0 28px}
+.sinopsis p{font-size:19px;line-height:1.6;margin-bottom:16px}
+.sinopsis .orig{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+/* Reproductor en negro */
+.rep>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sala{position:fixed;inset:0;z-index:250;background:#000;display:none;align-items:center;justify-content:center;color:#fff}
+.sala.abierta{display:flex}
+.rep{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;background:#000}
+.rep iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rep .tapa{position:absolute;inset:0;cursor:pointer}
+.controles{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:18px;padding:16px 20px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6));opacity:0;transition:opacity .3s}
+.rep:hover .controles,.rep.pausado .controles{opacity:1}
+.controles button{font-family:var(--mano);font-size:26px;line-height:1;transition:color .2s}
+.controles button:hover,.cerrar:hover{color:var(--verde-claro)}
+.controles .tiempo{font-size:12px;letter-spacing:.08em;min-width:96px;font-variant-numeric:tabular-nums}
+.barra{flex:1;height:3px;background:rgba(255,255,255,.25);position:relative;cursor:pointer}
+.barra::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.barra i{position:absolute;left:0;top:0;bottom:0;background:var(--verde-claro);width:0}
+.cerrar{position:fixed;top:18px;right:26px;z-index:2;font-family:var(--mano);font-size:34px;transition:color .2s}
+.sala .quien{position:fixed;left:26px;top:22px;font-size:14px}
+.sala .quien b{font-family:var(--mano);font-weight:600;font-size:30px;display:block}
+
+/* Transición: logo negro sobre verde */
+.telon{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--negro);transform:translateX(100%);pointer-events:none}
+.telon .logo{width:min(40vw,46vh,440px);color:var(--blanco)}
+.telon.cubre{transform:none}
+.telon.entra{transition:transform .7s cubic-bezier(.77,0,.18,1);transform:none}
+.telon.sale{animation:telonSale .7s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes telonSale{from{transform:none}to{transform:translateX(-100%)}}
+.aviso{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--verde);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:20px}
+
+/* Celular: el panel pasa a ser una tira que se desliza; el disco elegido arriba y su ficha debajo */
+@media (max-width:900px){
+  .cab{padding:14px 16px} .cab .logo{height:38px} .cab nav{display:none} .menu-btn{display:block}
+  .top{padding:90px 16px 0}
+  .portada{margin:18px 0 0;cursor:pointer;background:transparent;color:var(--negro)}
+  .portada .marco{width:100%;background:transparent;overflow:visible}
+  .portada img{background:#000}
+  .sobre-datos{position:static;padding:20px 16px 34px;text-shadow:none}
+  .sobre-datos .izq,.sobre-datos .der{position:static;max-width:none;width:auto;text-align:left;align-items:flex-start;display:block}
+  .sobre-datos .der{margin-top:22px}
+  .sobre-datos .laureles{justify-content:flex-start;filter:none}
+  .laurel{filter:none}
+  .laurel{background:var(--negro)} .laurel.premio{background:var(--verde)}
+  .portada .movil{height:auto;aspect-ratio:var(--r,1.7778)}
+  .sobre-datos dl{column-count:2!important;font-size:13px}
+  .play-movil{display:block;position:absolute;left:50%;top:calc(100vw*9/32);transform:translate(-50%,-50%);font-family:var(--mano);font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .cursor-play{display:none}
+  .panel{padding:18px 16px 0}
+  .indice{columns:1} .indice::before{display:none}
+  .sinopsis{margin:0 auto 60px;padding:0 16px}
+  .sinopsis p{font-size:17px}
+  .panel-rotulo{padding:0 16px}
+  .fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 16px 10px;-webkit-overflow-scrolling:touch}
+  .fila button{flex:0 0 38vw;font-size:11px;scroll-snap-align:start}
+  .fila button:hover{transform:none}
+  .controles{opacity:1}
+}
+/* Al presionar play en el celular en vertical: se pide girar la pantalla */
+@media (max-width:900px) and (orientation:portrait){
+  .sala.abierta .girar{display:flex;align-items:center;gap:8px;position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;font-family:var(--mano);font-size:26px;color:#fff;pointer-events:none;animation:aviso 4s ease forwards}
+  .girar b{font-family:var(--font);font-weight:400;font-size:24px;display:inline-block;animation:girar 1.6s ease-in-out infinite}
+}
+@keyframes girar{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+@keyframes aviso{0%,80%{opacity:1}100%{opacity:0}}
+.menu-movil{position:fixed;inset:0;z-index:140;background:var(--negro);display:none;flex-direction:column;justify-content:center;gap:18px;padding:0 24px}
+.menu-movil.abierto{display:flex}
+.menu-movil a{font-size:34px;font-weight:500;color:var(--blanco)}
+.cab.menu-abierto{color:var(--blanco);background:transparent}
+
+/* Rueda 3D: el título del centro en verde; 3 arriba y 3 abajo giran hacia atrás, se achican y se difuminan */
+.rueda{position:relative;height:460px;perspective:1000px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;
+  -webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.rueda button{position:absolute;left:0;right:0;margin:-36px auto 0;width:max-content;max-width:100%;touch-action:none;top:50%;height:72px;display:flex;justify-content:center;align-items:baseline;gap:16px;
+  backface-visibility:hidden;will-change:transform,opacity,filter;cursor:none;transition:color .25s}
+.rueda button b{font-weight:500;letter-spacing:-.03em;font-size:clamp(26px,3.6vw,56px);line-height:1;white-space:nowrap}
+.rueda button small{font-size:12px;letter-spacing:.14em;opacity:.6;white-space:nowrap}
+.rueda button.centro{color:var(--verde)}
+.cursor-play.oscuro{color:var(--negro);text-shadow:none}
+@media (max-width:900px){
+  .rueda{height:360px}
+  .rueda button{height:64px;margin:-32px auto 0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 16px;text-align:center}
+  .rueda button b{font-size:clamp(19px,5.4vw,28px);white-space:normal}
+  .rueda button small{font-size:10px}
+}
+
+/* Cada obra: portada a la izquierda (60 %), sinopsis, laureles y créditos a la derecha (40 %) */
+.obra{display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:clamp(28px,3.4vw,56px);padding:26px 28px 90px;align-items:start}
+.obra .portada{margin:0;position:sticky;top:90px}
+.obra .portada .marco{width:min(100%,calc((100vh - 120px)*var(--r,1.7778)));margin:0}
+.obra .sobre-datos .izq{max-width:calc(100% - 56px)}
+.obra .sinopsis{max-width:none;margin:0;padding:0}
+.obra .sinopsis p{font-size:17px;line-height:1.6}
+.obra .sinopsis .laureles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:30px 0 6px}
+.obra .sinopsis .laurel{background:var(--negro);filter:none}
+.obra .sinopsis .laurel.premio{background:var(--verde)}
+.obra .portada .teaser-lado{display:none}
+/* Obra con tráiler horizontal y teaser vertical: los dos lado a lado, a la misma altura */
+.obra .portada.con-teaser{display:grid;grid-template-columns:minmax(0,1.7778fr) minmax(0,.5625fr);gap:12px;align-items:start}
+.obra .portada.con-teaser .marco{width:100%}
+.obra .portada.con-teaser .teaser-lado{display:block;position:relative;aspect-ratio:9/16;background:#000;cursor:pointer;overflow:hidden}
+.teaser-lado video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.teaser-lado .rotulo-t{position:absolute;left:14px;bottom:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.obra .sinopsis .creditos{columns:2;column-gap:28px;margin-top:30px;font-size:14px;line-height:1.45}
+.obra .sinopsis .creditos>div{break-inside:avoid;margin-bottom:11px}
+.obra .sinopsis .creditos dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+/* Al hacer clic, la portada crece hasta llenar la pantalla */
+.crece{position:fixed;z-index:260;background:#000;object-fit:contain;pointer-events:none;transition:left .75s cubic-bezier(.77,0,.18,1),top .75s cubic-bezier(.77,0,.18,1),width .75s cubic-bezier(.77,0,.18,1),height .75s cubic-bezier(.77,0,.18,1),opacity .35s}
+.sala{transition:opacity .35s}
+@media (max-width:900px){
+  .obra{display:block;padding:0 0 60px}
+  .obra .portada{position:relative;top:auto;margin:18px 0 0}
+  .obra .portada .marco{width:100%}
+  .obra .portada.con-teaser{gap:8px;padding-right:16px}
+  .obra .sinopsis{padding:0 16px}
+}
+
+/* Lista: tres bandas que corren con todas las portadas en movimiento */
+.panel{display:none}
+body.modo-lista .obra{display:none}
+body.modo-obra .bandas{display:none}
+.top h1 a{transition:color .2s} .top h1 a:hover{color:var(--verde)}
+.bandas{padding:22px 0 70px;display:grid;gap:14px;overflow:hidden}
+.banda{overflow:hidden}
+.pista-b{display:flex;gap:14px;width:max-content;will-change:transform;touch-action:pan-y}
+.obra-b{position:relative;display:block;flex:none;height:clamp(160px,calc((100vh - 250px)/2),380px);color:#fff}
+.obra-b .cuadro{display:block;height:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.obra-b.vertical .cuadro{aspect-ratio:9/16}
+.obra-b video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.obra-b:hover video{transform:scale(1.03)}
+.titulo-b{position:absolute;left:14px;right:14px;bottom:12px;text-shadow:0 1px 10px rgba(0,0,0,.6);pointer-events:none}
+.titulo-b b{display:block;font-weight:500;font-size:clamp(15px,1.4vw,22px);line-height:1.1;letter-spacing:-.01em;transition:color .2s}
+.titulo-b small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.obra-b:hover .titulo-b b{color:var(--verde-claro)}
+.obra-b.vertical .titulo-b b{font-size:14px}
+@media (max-width:900px){ .bandas{padding:14px 0 50px;gap:10px} .pista-b{gap:10px} .obra-b{height:clamp(160px,calc((100svh - 210px)/2),240px)} .titulo-b{left:10px;bottom:8px} .titulo-b b{font-size:14px} }
+</style>
 <meta name="description" content="Cámara y video de Felipe Díaz Galarce para danza, performance y teatro en Chile: TIBIA, PAISAJE LOA, MEMBRANA, Artidanza, Al Caer la Noche y F.A.S.E. 0.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#0aa1b8">
 <link rel="canonical" href="https://deusexmachinafilms.art/es/collaborations/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,700;1,300&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=148">
 <link rel="alternate" hreflang="en" href="https://deusexmachinafilms.art/collaborations/">
 <link rel="alternate" hreflang="es" href="https://deusexmachinafilms.art/es/collaborations/">
 <link rel="alternate" hreflang="de" href="https://deusexmachinafilms.art/de/collaborations/">
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/collaborations/">
 <meta property="og:locale" content="es_CL">
+<style>@media(max-width:700px){.top h1,.top h2{font-size:min(48px,11vw)!important;overflow-wrap:break-word}}</style>
 </head>
 <body>
-<a class="skip" href="#main">Ir al contenido principal</a>
+<div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
 
-<header>
-  <a class="logo" href="../" aria-label="dEUSeXmACHINA films — home">
-    <img src="../../img/logo-cabecera.png" alt="dEUSeXmACHINA films" width="300" height="198"><img class="logo-hover" src="../../img/logo-cabecera-verde.png" alt="" aria-hidden="true" width="300" height="198">
-  </a>
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <nav id="menu">
-    <ul>
-      <li><a href="../">Inicio</a></li>
-      <li><a href="../short-films/">Cortometrajes</a></li>
-      <li><a href="../music-video/">Videoclips</a></li>
-      <li><a class="actual" href="../collaborations/">Artes escénicas</a></li>
-      <li><a href="../the-session/">The Session</a></li>
-      <li><a href="../work-in-progress/">En desarrollo</a></li>
-      <li><a href="../about-us/">Sobre nosotros</a></li>
-      <li><span class="idioma" role="group" aria-label="Language / Idioma / Sprache"><button type="button" class="bandera-btn" data-lang="en" lang="en" title="English">EN</button><button type="button" class="bandera-btn" data-lang="es" lang="es" title="Español">ES</button><button type="button" class="bandera-btn" data-lang="de" lang="de" title="Deutsch">DE</button></span></li>
-    </ul>
+<header class="cab">
+  <a href="../" class="logo" aria-label="dEUS eX mACHINA films, inicio"></a>
+  <nav aria-label="Main">
+    <a href="../short-films/">Cortometrajes</a>
+    <a href="../music-video/">Videoclips</a>
+    <a href="../collaborations/" class="actual">Artes escénicas</a>
+    <a href="../work-in-progress/">Próximamente</a>
+    <a href="../the-session/">The Session</a>
+    <a href="../about-us/">Nosotros</a>
+    <span class="idiomas"><a href="/collaborations/" lang="en">EN</a> · <a href="/es/collaborations/" lang="es">ES</a> · <a href="/de/collaborations/" lang="de">DE</a></span>
   </nav>
+  <button class="menu-btn" id="menu-btn">menu</button>
 </header>
+<nav class="menu-movil" id="menu-movil" aria-label="Main">
+  <a href="../short-films/">Cortometrajes</a><a href="../music-video/">Videoclips</a><a href="../collaborations/">Artes escénicas</a>
+  <a href="../work-in-progress/">Próximamente</a><a href="../the-session/">The Session</a><a href="../about-us/">Nosotros</a>
+</nav>
 
-<div class="page-head">
-  <h1>Artes escénicas</h1>
-  <div class="sub">10 colaboraciones</div>
-</div>
+<main>
+  <section class="top"><h1><a href="../collaborations/">Artes escénicas</a></h1></section>
+  <section class="bandas" id="bandas" aria-label="Artes escénicas"></section>
 
-<main id="main">
+  <section class="panel">
+    <div class="rueda" id="indice" aria-label="Titles"></div>
+  </section>
 
-  <article class="obra" id="tibia">
-
-    <div class="ratio" data-instagram="DLWAHCGuydk" data-titulo="TIBIA">
-      <img src="../../img/cine-tibia.jpg?v=3" alt="TIBIA" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Ver ahora</span><h2>TIBIA</h2></span>
+  <div class="obra">
+  <section class="portada" id="portada" title="play">
+    <div class="marco">
+      <img id="portada-img" alt="">
+      <video class="movil" id="movil" muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="sobre-datos" id="ficha"></div>
+      <span class="play-movil">play</span>
     </div>
-    <div class="ficha"><span>2025</span><span>Teaser de performance</span><span>Valparaíso, Chile</span></div>
-    <dl class="creditos">
-      <dt>Concepto / Performance</dt><dd>Cristian Reyes Montes, Cristóbal B. Corvalán</dd>
-      <dt>Diseño / Técnica</dt><dd>José Farías</dd>
-      <dt>Asistencia coreográfica</dt><dd>Rocío Rivera Marchevsky, María Soledad Medina</dd>
-      <dt>Imagen</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
+    <div class="teaser-lado" id="teaser-lado" title="play"><video muted loop playsinline preload="auto" aria-hidden="true"></video><span class="rotulo-t">Teaser</span></div>
+  </section>
 
-  <article class="obra" id="paisaje-loa">
-
-    <div class="ratio" data-video="wWlojiIOR60" data-titulo="PAISAJE LOA">
-      <img src="../../img/cine-paisaje-loa.jpg?v=2" alt="PAISAJE LOA" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Ver ahora</span><h2>PAISAJE LOA</h2></span>
-    </div>
-    <div class="ficha"><span>2024</span><span>Tráiler</span><span>Obra escénica inmersiva</span><span>Antofagasta, Chile</span></div>
-    <p class="sinopsis">Sobre huellas en las rocas y otras cosas que pueden danzar. Obra escénica inmersiva inspirada en el arte rupestre del Desierto de Atacama.</p>
-    <dl class="creditos">
-      <dt>Dirección e interpretación</dt><dd>Georgia del Campo Andrade</dd>
-      <dt>Música y diseño sonoro</dt><dd>José Miguel Candela</dd>
-      <dt>Arte visual</dt><dd>Sebastián Riffo Valdebenito, Simón Catalán Molina</dd>
-      <dt>Video mapping</dt><dd>Almendra Díaz Santos</dd>
-      <dt>Diseño integral</dt><dd>Katiuska Valenzuela Castillo</dd>
-      <dt>Producción general</dt><dd>Heny Roig Monge</dd>
-      <dt>Dirección de fotografía</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="membrana">
-
-    <div class="ratio" data-mp4="/video/membrana-trailer.mp4" data-titulo="MEMBRANA">
-      <img src="../../img/cine-membrana.jpg?v=5" alt="MEMBRANA" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Ver el tráiler</span><h2>MEMBRANA</h2></span>
-    </div>
-    <div class="ratio" data-instagram="C5mqkOqu9q6" data-titulo="MEMBRANA">
-      <img src="../../img/cine-membrana-ig.jpg?v=2" alt="MEMBRANA" width="1280" height="720"><span class="marco"><span class="marco-tipo">Ver ahora</span><h2>MEMBRANA</h2></span>
-    </div>
-    <div class="ficha"><span>2024</span><span>Tráiler</span><span>GAM, Santiago, Chile</span></div>
-    <dl class="creditos">
-      <dt>Dirección artística e interpretación</dt><dd>Poly Rodríguez Sanhueza</dd>
-      <dt>Interpretación y cocreación</dt><dd>Georgia Del Campo Andrade, Kamille Gutiérrez Kuruz, Katya Noriega Arancibia, María S. Medina, Javiera Sanhueza</dd>
-      <dt>Diseño sonoro</dt><dd>José Miguel Candela</dd>
-      <dt>Diseño integral</dt><dd>Katiuska Valenzuela Castillo</dd>
-      <dt>Producción</dt><dd>Marcela Olate Vega</dd>
-      <dt>Audiovisual</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Apoyo</dt><dd>Fondo Nacional de Fomento y Desarrollo de las Artes Escénicas 2023</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="artidanza-2024">
-
-    <div class="ratio" data-video="nTpzJ0Pq_Ko" data-titulo="Artidanza — Reel 2024">
-      <img src="../../img/cine-artidanza-2024.jpg?v=4" alt="Artidanza — Reel 2024" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Ver ahora</span><h2>Artidanza — Reel 2024</h2></span>
-    </div>
-    <div class="ficha"><span>2024</span><span>Reel de danza</span><span>Parque Cultural de Valparaíso, Chile</span></div>
-    <dl class="creditos">
-      <dt>Producción</dt><dd>Escuela Artidanza, Viña del Mar</dd>
-      <dt>Dirección de fotografía</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="ecdisis-25">
-
-    <div class="ratio" data-video="h8c0nGAWnFE" data-titulo="ECDISIS — Acción #25 para mudar de piel">
-      <img src="../../img/cine-ecdisis-25.jpg?v=2" alt="ECDISIS — Acción #25 para mudar de piel" width="1280" height="720"><span class="marco"><span class="marco-tipo">Ver ahora</span><h2>Ecdisis. Acción #25 para mudar de piel</h2><p class="alt">Ecdysis: Action #25 for Shedding Skin</p></span>
-    </div>
-    <div class="ficha"><span>2024</span><span>Bienal de Danza Moderna y Contemporánea de Valparaíso</span><span>Valparaíso, Chile</span></div>
-    <dl class="creditos">
-      <dt>Autores y performers</dt><dd>Rocío Rivera Marchevsky, David Legue, Felipe Díaz Galarce, Mariella Valdebenito Rufo, Cristian Reyes Montes, Miguel Jáuregui Arévalo</dd>
-      <dt>Dirección artística Mundomoebio</dt><dd>Rocío Rivera Marchevsky</dd>
-      <dt>Desarrollo conceptual, dramatúrgico y diseño iluminación</dt><dd>Rocío Rivera Marchevsky, Felipe Díaz Galarce</dd>
-      <dt>Asistencia creativa y producción audiovisual</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Diseño sonoro</dt><dd>Miguel Jáuregui Arévalo</dd>
-      <dt>Produce</dt><dd>Mundomoebio</dd>
-      <dt>Apoya</dt><dd>Sala Santo Domingo #16</dd>
-      <dt>Imagen</dt><dd>Guillermo Ribeck, Anibal Aravena</dd>
-      <dt>Edición</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="al-caer-la-noche">
-
-    <div class="ratio" data-video="mBGyi3bUoG8" data-titulo="Al Caer la Noche — desaparecidxs">
-      <img src="../../img/cine-al-caer-la-noche.jpg?v=4" alt="Al Caer la Noche — desaparecidxs" width="1280" height="720"><span class="marco"><span class="marco-tipo">Ver ahora</span><h2>Al Caer la Noche — desaparecidxs</h2></span>
-    </div>
-    <div class="ficha"><span>2023</span><span>Teaser</span><span>Valparaíso, Chile</span></div>
-    <dl class="creditos">
-      <dt>Idea original</dt><dd>Laboratorio Eco-anónimo (LEA)</dd>
-      <dt>Cámara</dt><dd>Felipe Díaz Galarce</dd>
-      <dt>Montaje</dt><dd>Evve Wittmann</dd>
-      <dt>Actuación y codirección</dt><dd>Nacho Romero, Braulio Verdejo</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="artidanza">
-
-    <div class="ratio" data-video="ATWTy2ljXDA" data-titulo="Artidanza — Reel 2023">
-      <img src="../../img/cine-artidanza.jpg?v=4" alt="Artidanza — Reel 2023" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Ver ahora</span><h2>Artidanza — Reel 2023</h2></span>
-    </div>
-    <div class="ficha"><span>2023</span><span>Reel de danza</span><span>Chile</span></div>
-    <dl class="creditos">
-      <dt>Producción</dt><dd>Escuela Artidanza, Viña del Mar</dd>
-      <dt>Dirección de fotografía</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="pequenas-sessoes">
-
-    <div class="ratio" data-video="et02sJl1gkg" data-titulo="mundomoebio en Festival Pequenas Sessões">
-      <img src="../../img/cine-pequenas-sessoes.jpg?v=2" alt="mundomoebio en Festival Pequenas Sessões" width="1280" height="720"><span class="marco"><span class="marco-tipo">Ver el tráiler</span><h2>mundomoebio en Festival Pequenas Sessões</h2></span>
-    </div>
-    <p class="sinopsis">El año 2022 fuimos invitados a realizar una residencia creativa en el Festival Pequenas Sessões de Belo Horizonte, Brasil. Su director, Projeto Lise, nos propuso trabajar en torno al cruce entre CORPO-SOM-IMAGEM desde la perspectiva de estrategias de sobrevivencia. La galería Mama Cadela, en su primera re-apertura post pandémica, fue el espacio que albergó esta colaboración con el creador sonoro André Veloso, abriendo una nueva capa de exploraciones para la investigación de ECDISIS, ACCIONES PARA MUDAR DE PIEL.</p>
-    <div class="ficha"><span>2022</span><span>Tráiler</span><span>Belo Horizonte, Brasil</span></div>
-    <dl class="creditos">
-      <dt>Residencia creativa, investigación in situ y performance</dt><dd>Rocío Rivera Marchevsky, David Legue, Felipe Díaz Galarce, Alexandra Farías Aguirre, Omar Rivera</dd>
-      <dt>Producción y gestión</dt><dd>Alexandra Farías Aguirre, Rocío Rivera Marchevsky</dd>
-      <dt>Fotografías</dt><dd>Samuel Mendes</dd>
-      <dt>Registro y edición audiovisual</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="fase0">
-
-    <div class="ratio" data-vimeo="702392559" data-titulo="F.A.S.E. 0">
-      <img src="../../img/cine-fase0.jpg?v=2" alt="F.A.S.E. 0" width="1920" height="1080"><span class="marco"><span class="marco-tipo">Ver ahora</span><h2>F.A.S.E. 0</h2></span>
-    </div>
-    <div class="ficha"><span>2022</span><span>Tráiler</span><span>Hangar Espacio, Chile</span></div>
-    <dl class="creditos">
-      <dt>Creación y dirección</dt><dd>Soledad Medina</dd>
-      <dt>Creación y puesta en común</dt><dd>Marta Núñez</dd>
-      <dt>Acompañamiento coreográfico</dt><dd>Rocío Rivera Marchevsky</dd>
-      <dt>Intérpretes</dt><dd>Javiera Sanhueza, Poly Rodríguez Sanhueza, Camila Mora Camus, Camila Cavieres, Kamille Gutiérrez</dd>
-      <dt>Compañía</dt><dd>Hangar Espacio</dd>
-      <dt>Dirección de fotografía del tráiler</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-  <article class="obra" id="interrupted-story">
-
-    <div class="ratio" data-video="KqIHYjfp628" data-titulo="Interrupted Story">
-      <img src="../../img/cine-interrupted-story.jpg?v=1" alt="Interrupted Story" width="1280" height="720"><span class="marco"><span class="marco-tipo">Ver el tráiler</span><h2>Interrupted Story</h2></span>
-    </div>
-    <p class="sinopsis">Presentada en una antigua cárcel convertida en centro cultural en Valparaíso, Chile. Inspirados por su entorno y la cultura chilena, Duckler y los bailarines llevaron al público en un cautivador viaje de movimiento y música.</p>
-    <div class="ficha"><span>2018</span><span>Tráiler</span><span>Valparaíso, Chile</span></div>
-    <dl class="creditos">
-      <dt>Dirigida por</dt><dd>Heidi Duckler</dd>
-      <dt>Filmada y editada por</dt><dd>Felipe Díaz Galarce</dd>
-    </dl>
-  </article>
-
-
+  <section class="sinopsis" id="sinopsis"></section>
+  </div>
 </main>
 
-<footer class="contacto-banda" id="contacto">
-  <p class="cb-texto">Para más información, escríbenos directamente.</p>
-  <a class="cb-mail" href="mailto:felipediazgalarce@gmail.com">info@deusexmachinafilms.art</a>
-  <p class="cb-links"><a href="tel:+436706523489">+43 670 652 3489</a><a href="https://wa.me/436706523489" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/felipe-d%C3%ADaz-galarce-96b893441/" target="_blank" rel="noopener">LinkedIn</a></p>
-  <p class="cb-pie">© <span id="year">2026</span> dEUSeXmACHINA Films — Chile · Austria</p>
-</footer>
-<script src="../../script.js?v=149"></script>
-<script data-goatcounter="https://deusexmachinafilms.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<span class="cursor-play" id="cursor-play" aria-hidden="true">play</span>
+<div class="sala" id="sala" role="dialog" aria-label="Cortometraje">
+  <p class="quien" id="quien"></p>
+  <button class="cerrar" id="cerrar">cerrar ×</button>
+  <span class="girar" aria-hidden="true"><b>↻</b> gira el teléfono</span>
+  <div class="rep pausado" id="rep"><div id="yt"></div><div class="tapa"></div>
+    <div class="controles"><button id="pp">play</button><span class="tiempo" id="tiempo">0:00</span><div class="barra" id="barra"><i></i></div><button id="son">silenciar</button></div>
+  </div>
+</div>
+
+<script src="/assets/bandas.js"></script>
+<script>
+(async function(){
+  /* Los 9 cortos, con los mismos datos, sinopsis, créditos y laureles de la página actual del sitio */
+  /* Las 10 obras de la página actual de Performing Arts, con sus mismos textos y créditos */
+  const PR=await fetch('/assets/laureles/proporciones.json').then(r=>r.json());
+  const RAMAS=await fetch('/assets/laureles/ramas.json?v=3').then(r=>r.json()).catch(()=>({}));  /* alto de las ramas dentro de cada laurel: todas las ramas miden lo mismo */
+  const V=[
+    {id:'tibia',img:'cine-tibia',movil:'/assets/artes/tibia-portada.mp4',local:'/assets/artes/tibia.mp4',titulo:'TIBIA',genero:'Teaser de performance',datos:['2025','Valparaíso, Chile'],tipo:'Teaser',sinopsis:[],
+     cred:[['Concepto / Performance','Cristian Reyes Montes, Cristóbal B. Corvalán'],['Diseño / Técnica','José Farías'],['Asistencia coreográfica','Rocío Rivera Marchevsky, María Soledad Medina'],['Imagen','Felipe Díaz Galarce']]},
+    {id:'paisaje-loa',img:'cine-paisaje-loa',yt:'wWlojiIOR60',titulo:'Paisaje Loa',genero:'Pieza escénica inmersiva',datos:['2024','Antofagasta, Chile'],tipo:'Tráiler',
+     sinopsis:['Sobre huellas en las rocas y otras cosas que pueden danzar. Obra escénica inmersiva inspirada en el arte rupestre del Desierto de Atacama.'],
+     cred:[['Dirección e interpretación','Georgia del Campo Andrade'],['Música y diseño sonoro','José Miguel Candela'],['Arte visual','Sebastián Riffo Valdebenito, Simón Catalán Molina'],['Video mapping','Almendra Díaz Santos'],['Diseño integral','Katiuska Valenzuela Castillo'],['Producción general','Heny Roig Monge'],['Dirección de fotografía','Felipe Díaz Galarce']]},
+    {id:'membrana',img:'cine-membrana',movil:'/assets/artes/membrana-portada.mp4',local:'/assets/artes/membrana-trailer-1080.mp4',teaser:'/assets/artes/membrana.mp4',teaserPortada:'/assets/artes/membrana-teaser-portada.mp4',titulo:'Membrana',genero:'Tráiler',datos:['2024','GAM, Santiago, Chile'],tipo:'Tráiler',sinopsis:[],
+     cred:[['Dirección artística e interpretación','Poly Rodríguez Sanhueza'],['Interpretación y cocreación','Georgia Del Campo Andrade, Kamille Gutiérrez Kuruz, Katya Noriega Arancibia, María S. Medina, Javiera Sanhueza'],['Diseño sonoro','José Miguel Candela'],['Diseño integral','Katiuska Valenzuela Castillo'],['Producción','Marcela Olate Vega'],['Audiovisual','Felipe Díaz Galarce'],['Apoyo','Fondo Nacional de Fomento y Desarrollo de las Artes Escénicas 2023']]},
+    {id:'artidanza-2024',img:'cine-artidanza-2024',yt:'nTpzJ0Pq_Ko',titulo:'Artidanza — Reel 2024',genero:'Reel de danza',datos:['2024','Parque Cultural de Valparaíso, Chile'],tipo:'',sinopsis:[],
+     cred:[['Producción','Escuela Artidanza, Viña del Mar'],['Dirección de fotografía','Felipe Díaz Galarce']]},
+    {id:'ecdisis-25',img:'cine-ecdisis-25',yt:'h8c0nGAWnFE',titulo:'Ecdisis. Acción #25 para mudar de piel',original:'Ecdysis: Action #25 for Shedding Skin',genero:'Bienal de Danza Moderna y Contemporánea de Valparaíso',datos:['2024','Valparaíso, Chile'],tipo:'',sinopsis:[],
+     cred:[['Autores y performers','Rocío Rivera Marchevsky, David Legue, Felipe Díaz Galarce, Mariella Valdebenito Rufo, Cristian Reyes Montes, Miguel Jáuregui Arévalo'],['Dirección artística Mundomoebio','Rocío Rivera Marchevsky'],['Desarrollo conceptual, dramatúrgico y diseño iluminación','Rocío Rivera Marchevsky, Felipe Díaz Galarce'],['Asistencia creativa y producción audiovisual','Felipe Díaz Galarce'],['Diseño sonoro','Miguel Jáuregui Arévalo'],['Produce','Mundomoebio'],['Apoya','Sala Santo Domingo #16'],['Imagen','Guillermo Ribeck, Anibal Aravena'],['Edición','Felipe Díaz Galarce']]},
+    {id:'al-caer-la-noche',img:'cine-al-caer-la-noche',yt:'mBGyi3bUoG8',titulo:'Al Caer la Noche — desaparecidxs',genero:'Teaser',datos:['2023','Valparaíso, Chile'],tipo:'Teaser',sinopsis:[],
+     cred:[['Idea original','Laboratorio Eco-anónimo (LEA)'],['Cámara','Felipe Díaz Galarce'],['Montaje','Evve Wittmann'],['Actuación y codirección','Nacho Romero, Braulio Verdejo']]},
+    {id:'artidanza',img:'cine-artidanza',yt:'ATWTy2ljXDA',titulo:'Artidanza — Reel 2023',genero:'Reel de danza',datos:['2023','Chile'],tipo:'',sinopsis:[],
+     cred:[['Producción','Escuela Artidanza, Viña del Mar'],['Dirección de fotografía','Felipe Díaz Galarce']]},
+    {id:'pequenas-sessoes',img:'cine-pequenas-sessoes',yt:'et02sJl1gkg',titulo:'Mundomoebio en el Festival Pequenas Sessões',genero:'Tráiler',datos:['2022','Belo Horizonte, Brasil'],tipo:'Tráiler',
+     sinopsis:['El año 2022 fuimos invitados a realizar una residencia creativa en el Festival Pequenas Sessões de Belo Horizonte, Brasil. Su director, Projeto Lise, nos propuso trabajar en torno al cruce entre CORPO-SOM-IMAGEM desde la perspectiva de estrategias de sobrevivencia. La galería Mama Cadela, en su primera re-apertura post pandémica, fue el espacio que albergó esta colaboración con el creador sonoro André Veloso, abriendo una nueva capa de exploraciones para la investigación de ECDISIS, ACCIONES PARA MUDAR DE PIEL.'],
+     cred:[['Residencia creativa, investigación in situ y performance','Rocío Rivera Marchevsky, David Legue, Felipe Díaz Galarce, Alexandra Farías Aguirre, Omar Rivera'],['Producción y gestión','Alexandra Farías Aguirre, Rocío Rivera Marchevsky'],['Fotografías','Samuel Mendes'],['Registro y edición audiovisual','Felipe Díaz Galarce']]},
+    {id:'fase0',img:'cine-fase0',vimeo:'702392559',titulo:'F.A.S.E. 0',genero:'Tráiler',datos:['2022','Hangar Espacio, Chile'],tipo:'Tráiler',sinopsis:[],
+     cred:[['Creación y dirección','Soledad Medina'],['Creación y puesta en común','Marta Núñez'],['Acompañamiento coreográfico','Rocío Rivera Marchevsky'],['Intérpretes','Javiera Sanhueza, Poly Rodríguez Sanhueza, Camila Mora Camus, Camila Cavieres, Kamille Gutiérrez'],['Compañía','Hangar Espacio'],['Dirección de fotografía del tráiler','Felipe Díaz Galarce']]},
+    {id:'interrupted-story',img:'cine-interrupted-story',yt:'KqIHYjfp628',titulo:'Interrupted Story',genero:'Tráiler',datos:['2018','Valparaíso, Chile'],tipo:'Tráiler',
+     sinopsis:['Presentada en una antigua cárcel convertida en centro cultural en Valparaíso, Chile. Inspirados por su entorno y la cultura chilena, Duckler y los bailarines llevaron al público en un cautivador viaje de movimiento y música.'],
+     cred:[['Dirigida por','Heidi Duckler'],['Filmada y editada por','Felipe Díaz Galarce']]}
+  ].map(v=>({...v,nombre:v.titulo,lau:[]}));
+  const indice=document.getElementById('indice'), portada=document.getElementById('portada'), pimg=document.getElementById('portada-img'),
+        ficha=document.getElementById('ficha'), sinopsis=document.getElementById('sinopsis'), cp=document.getElementById('cursor-play');
+  indice.innerHTML=V.map((v,i)=>`<button data-i="${i}"><b>${v.nombre}</b><small>${v.datos[0]}</small></button>`).join('');
+  const botones=[...indice.children];
+  let actual=-1;
+  const movil=document.getElementById('movil'); movil.muted=true;
+  movil.addEventListener('playing',()=>movil.classList.add('listo'));
+  movil.addEventListener('timeupdate',()=>{ if(movil.currentTime>=99) movil.currentTime=0; });
+  const textoPlay=()=>'play';
+
+  /* Si los créditos no caben dentro de la portada, la letra se achica un poco (nunca menos de 10 px) */
+  function ajustar(){
+    const m=document.querySelector('.sobre-datos'), dl=document.querySelector('.sobre-datos .der dl'); if(!dl||innerWidth<=900)return;
+    let t=12.5; dl.style.fontSize=''; dl.style.columnCount=''; dl.parentElement.style.width=''; document.querySelector('.sobre-datos').style.removeProperty('--der');
+    const sale=()=>[...dl.children].some(x=>x.getBoundingClientRect().bottom>m.getBoundingClientRect().bottom-20);
+    while(sale()&&t>10.5){ t-=.5; dl.style.fontSize=t+'px'; }
+    if(sale()){ dl.style.columnCount=3; dl.parentElement.style.width='46%'; document.querySelector('.sobre-datos').style.setProperty('--der','46%'); t=12; dl.style.fontSize=t+'px'; while(sale()&&t>9.5){ t-=.5; dl.style.fontSize=t+'px'; } }
+    const ls=[...document.querySelectorAll('.sobre-datos .laurel')].filter(()=>document.querySelectorAll('.sobre-datos .laurel').length>8); let k=1; while(sale()&&k>.6){ k-=.1; ls.forEach(l=>{ l.style.height=Math.round(54*k)+'px'; l.style.width=Math.round(parseFloat(l.dataset.w)*k)+'px'; }); }
+  }
+  addEventListener('resize',()=>requestAnimationFrame(ajustar));
+  pimg.addEventListener('load',()=>requestAnimationFrame(ajustar));
+  function mostrar(i,suave){
+    const v=V[i];
+    const pintar=()=>{
+      if(actual!==i) return;
+      movil.classList.remove('listo'); movil.src=v.movil||`/video/home/${v.id}.mp4`; if(!document.getElementById('sala').classList.contains('abierta')) movil.play().catch(()=>{});
+      pimg.onload=()=>document.querySelector('.portada .marco').style.setProperty('--r',(pimg.naturalWidth/pimg.naturalHeight).toFixed(4)); pimg.src=`/img/${v.img}.jpg`; document.querySelector('.portada .marco').classList.toggle('franjas',v.id==='pandora'); pimg.alt=v.titulo;
+      ficha.innerHTML=`<div class="izq"><p class="artista">${v.genero}</p><h2>${v.titulo}</h2>${v.original&&v.original!==v.titulo?`<p class="alt">${v.original}</p>`:''}
+        <div class="datos">${v.datos.filter(d=>d!==v.genero).map(d=>`<span>${d}</span>`).join('')}</div></div>
+        ${v.lau.length===1?`<div class="laureles lau-izq">${v.lau.map(([p,t,g])=>`<i class="laurel${g?' premio':''}" title="${t.replace(/"/g,'&quot;')}" data-w="${p==='magma-2026'?212:Math.min(140,Math.round(54*(PR[p]||1.5)))}" style="--src:url(/assets/laureles/${p}.png);${p==='magma-2026'?'height:80px;width:212px;max-width:none':`width:${Math.min(140,Math.round(54*(PR[p]||1.5)))}px`}"></i>`).join('')}</div>`:''}
+        <div class="der">
+        ${v.lau.length>1?`<div class="laureles">${v.lau.map(([p,t,g])=>`<i class="laurel${g?' premio':''}" title="${t.replace(/"/g,'&quot;')}" data-w="${p==='magma-2026'?212:Math.min(140,Math.round(54*(PR[p]||1.5)))}" style="--src:url(/assets/laureles/${p}.png);${p==='magma-2026'?'height:80px;width:212px;max-width:none':`width:${Math.min(140,Math.round(54*(PR[p]||1.5)))}px`}"></i>`).join('')}</div>`:''}
+        <dl style="--cols:2">${v.cred.map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl></div>`;
+      sinopsis.innerHTML=v.sinopsis.map(p=>`<p>${p}</p>`).join(''); columna();
+      document.querySelector('.play-movil').textContent=textoPlay(v); cp.textContent=textoPlay(v);
+      portada.classList.remove('cambia');
+      requestAnimationFrame(ajustar);
+    };
+    botones.forEach((b,j)=>b.classList.toggle('elegido',j===i));
+    actual=i;
+    if(suave){ portada.classList.add('cambia'); setTimeout(pintar,420); } else pintar();
+  }
+  /* Rueda: se gira con scroll, arrastrando o con las flechas. Al detenerse, la portada del título verde corre abajo.
+     Clic en el título verde: play. Clic en otro título: la rueda lo trae al centro. */
+  const rueda=document.getElementById('indice'), N=botones.length, PASO=24;
+  let pos=0, meta=0, animando=false, quieto=null, suelta=null, arr=null, arrastrado=false;
+  const envolver=d=>{ d=((d%N)+N)%N; return d>N/2?d-N:d; };
+  const esp=()=>innerWidth<=900?58:74;
+  function pintarRueda(){
+    const R=esp()/Math.sin(PASO*Math.PI/180);
+    botones.forEach((b,i)=>{ const d=envolver(i-pos), a=Math.abs(d);
+      b.style.transform=`translateZ(${-R}px) rotateX(${(-d*PASO).toFixed(2)}deg) translateZ(${R}px) scale(${(1-Math.min(a,4)*.07).toFixed(3)})`;
+      b.style.opacity=a>3.5?0:Math.max(0,1-a*.26).toFixed(3);
+      b.style.filter=a<.05?'none':`blur(${(a*1.3).toFixed(2)}px)`;
+      b.style.visibility=a>3.7?'hidden':'visible';
+      b.tabIndex=a<.5?0:-1;
+      b.classList.toggle('centro',a<.5); });
+  }
+  function animar(){ pos+=(meta-pos)*.16; if(Math.abs(meta-pos)<.002) pos=meta; pintarRueda();
+    if(pos!==meta) requestAnimationFrame(animar); else { animando=false; asentado(); } }
+  function ir(m){ meta=m; if(!animando){ animando=true; requestAnimationFrame(animar); } }
+  function asentado(){ const i=((Math.round(meta)%N)+N)%N; clearTimeout(quieto); quieto=setTimeout(()=>{ if(i!==actual) mostrar(i,true); },120); }
+  rueda.addEventListener('wheel',e=>{ if(!e.target.closest('button')) return; e.preventDefault(); const dy=e.deltaMode===1?e.deltaY*30:e.deltaY; ir(meta+dy/110);
+    clearTimeout(suelta); suelta=setTimeout(()=>ir(Math.round(meta)),140); },{passive:false});
+  rueda.addEventListener('pointerdown',e=>{ if(!e.target.closest('button')) return; arr={y:e.clientY,m:meta,mov:false}; });
+  addEventListener('pointermove',e=>{ if(!arr)return; const dy=e.clientY-arr.y; if(Math.abs(dy)>6) arr.mov=true; if(arr.mov) ir(arr.m-dy/esp()); });
+  addEventListener('pointerup',()=>{ if(!arr)return; const mov=arr.mov; arr=null; if(mov){ arrastrado=true; ir(Math.round(meta)); setTimeout(()=>arrastrado=false,0); } });
+  addEventListener('pointercancel',()=>{ if(arr){ arr=null; ir(Math.round(meta)); } });
+  botones.forEach((b,i)=>b.onclick=()=>{ if(arrastrado) return; const d=envolver(i-meta);
+    if(Math.abs(d)<.5){ clearTimeout(quieto); if(i!==actual) mostrar(i,false); abrir(i); } else ir(Math.round(meta+d)); });
+  rueda.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'){ e.preventDefault(); ir(Math.round(meta)+1); } else if(e.key==='ArrowUp'){ e.preventDefault(); ir(Math.round(meta)-1); } });
+  addEventListener('resize',pintarRueda);
+  pintarRueda();
+  /* Cursor sobre la rueda: "scroll"; sobre el título verde: "play" */
+  rueda.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; const t=e.target.closest('button'); if(!t){ cp.classList.remove('on'); return; } cp.textContent=t.classList.contains('centro')?'play':'scroll'; cp.classList.add('on','oscuro'); });
+  rueda.addEventListener('mouseleave',()=>cp.classList.remove('on','oscuro'));
+  portada.onclick=e=>{ if(actual<0) return; const t=e.target.closest('.teaser-lado'); if(t&&V[actual].teaser){ document.getElementById('teaser-lado').querySelector('video').pause(); abrir(actual,V[actual].teaser); } else abrir(actual); };
+  /* Desde el home (#escape, #pandora…): la rueda llega con esa obra al centro y la página baja a su video */
+  /* (el arranque lo decide modo(): lista de bandas u obra) */
+
+  /* Cursor "play" sobre toda la portada */
+  portada.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; cp.textContent='play'; cp.classList.remove('oscuro'); cp.classList.add('on'); });
+  portada.addEventListener('mouseleave',()=>cp.classList.remove('on'));
+
+  /* Reproductor propio sobre YouTube, en negro */
+  const sala=document.getElementById('sala'), rep=document.getElementById('rep'), pp=document.getElementById('pp'), son=document.getElementById('son'),
+        barra=document.getElementById('barra'), tiempo=document.getElementById('tiempo');
+  const fmt=s=>{s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  let yt=null, sonando=false, mudo=false;
+  const estado=s=>{ sonando=s; rep.classList.toggle('pausado',!s); pp.textContent=s?'pause':'play'; };
+  const api=new Promise(r=>{ window.onYouTubeIframeAPIReady=r; const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
+  /* La portada crece hasta llenar la pantalla al abrir, y vuelve a su lugar al cerrar (en computador) */
+  const marcoEl=document.querySelector('.portada .marco'), grande=()=>innerWidth>900;
+  let origen=null, origenVid=null;
+  function foto(){
+    const mv=origenVid||movil;
+    try{ if(mv.readyState>=2&&mv.videoWidth){ const c=document.createElement('canvas'); c.width=mv.videoWidth; c.height=mv.videoHeight; c.getContext('2d').drawImage(mv,0,0); return c; } }catch(e){}
+    const im=document.createElement('img'); im.src=pimg.src; return im;
+  }
+  const ubicar=(el,r)=>Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  function expandir(){
+    if(!grande()) return;
+    const el=foto(); el.className='crece'; ubicar(el,(origen||marcoEl).getBoundingClientRect()); document.body.appendChild(el);
+    sala.style.opacity='0'; void el.offsetWidth;
+    ubicar(el,{left:0,top:0,width:innerWidth,height:innerHeight});
+    setTimeout(()=>{ sala.style.opacity='1'; setTimeout(()=>el.remove(),380); },760);
+  }
+  function encoger(){
+    if(!grande()) return;
+    const el=foto(); el.className='crece'; ubicar(el,{left:0,top:0,width:innerWidth,height:innerHeight}); document.body.appendChild(el); void el.offsetWidth;
+    ubicar(el,(origen||marcoEl).getBoundingClientRect());
+    setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),380); },760);
+  }
+  /* Laureles y créditos pasan a la columna derecha: sinopsis, laureles, créditos */
+  function columna(){
+    const lau=ficha.querySelector('.laureles'), dl=ficha.querySelector('dl')||sinopsis.querySelector('dl');
+    if(lau){ lau.className='laureles'; sinopsis.appendChild(lau);
+      /* En la columna, todos los laureles a la misma altura y con su proporción real */
+      lau.querySelectorAll('.laurel').forEach(l=>{ const n=(/laureles\/([^.]+)\.png/.exec(l.style.getPropertyValue('--src'))||[])[1];
+        const r=n==='magma-2026'?212/80:(PR[n]||1.5), H=Math.min(140,Math.round(80/(RAMAS[n]||.95))); l.style.height=H+'px'; l.style.width=Math.round(H*r)+'px'; l.style.maxWidth='none'; }); }
+    if(dl){ dl.className='creditos'; dl.removeAttribute('style'); sinopsis.appendChild(dl); }
+    /* Si la obra tiene además un teaser vertical, va junto al tráiler, a su misma altura */
+    const v=V[actual], tl=document.getElementById('teaser-lado'), tv=tl.querySelector('video');
+    portada.classList.toggle('con-teaser',!!(v&&v.teaser));
+    if(v&&v.teaser){ const tp=v.teaserPortada||v.teaser; if(tv.getAttribute('src')!==tp) tv.src=tp; tv.play().catch(()=>{}); } else { tv.pause(); tv.removeAttribute('src'); tv.load(); }
+  }
+  async function abrir(i,src){
+    const tl=document.getElementById('teaser-lado'); origen=src?tl:marcoEl; origenVid=src?tl.querySelector('video'):movil;
+    const v=src?{...V[i],local:src,yt:null,vimeo:null}:V[i]; document.getElementById('quien').innerHTML=`<b>${v.titulo}</b>${v.datos[0]}`;
+    expandir(); sala.classList.add('abierta'); document.body.style.overflow='hidden';
+    if(matchMedia('(max-width:900px)').matches){ const g=sala.querySelector('.girar'); g.style.animation='none'; void g.offsetWidth; g.style.animation='';
+      try{ sala.requestFullscreen&&sala.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{}); }catch(e){} } document.getElementById('cursor-play').classList.remove('on');
+    movil.pause();
+    if(v.local){ abrirLocal(v); return; }
+    if(v.vimeo){ abrirVimeo(v); return; }
+    quitarVimeo();
+    await api;
+    if(yt){ yt.loadVideoById(v.yt); return; }
+    yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:v.yt,
+      playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0},
+      events:{onStateChange:e=>{ if(e.data===1)estado(true); if(e.data===2||e.data===0)estado(false); }}});
+  }
+  /* Ahora Somos Nosotres está en Vimeo: mismo reproductor, Vimeo por debajo */
+  let vm=null, vmT=0, vmD=0;
+  function abrirLocal(v){
+    yt&&yt.stopVideo&&yt.stopVideo(); quitarVimeo(); const y=rep.querySelector('#yt'); if(y) y.style.display='none';
+    const f=document.createElement('video'); f.className='vimeo local'; f.src=v.local; f.playsInline=true; f.autoplay=true;
+    f.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000';
+    rep.insertBefore(f,rep.querySelector('.tapa'));
+    f.onplay=()=>estado(true); f.onpause=()=>estado(false); f.onended=()=>estado(false); f.ontimeupdate=()=>{vmT=f.currentTime; vmD=f.duration||0};
+    vm={play:()=>f.play(),pause:()=>Promise.resolve(f.pause()),setMuted:m=>{f.muted=m},setCurrentTime:t=>{f.currentTime=t}};
+    f.play().catch(()=>{});
+  }
+  function quitarVimeo(){ const f=rep.querySelector('.vimeo'); if(f){ if(f.pause) f.pause(); f.remove(); vm=null; } const y=rep.querySelector('#yt'); if(y) y.style.display=''; }
+  function abrirVimeo(v){
+    yt&&yt.stopVideo&&yt.stopVideo(); const y=rep.querySelector('#yt'); if(y) y.style.display='none';
+    const f=document.createElement('iframe'); f.className='vimeo'; f.allow='autoplay; fullscreen';
+    f.src=`https://player.vimeo.com/video/${v.vimeo}?autoplay=1&controls=0&title=0&byline=0&portrait=0&dnt=1`;
+    rep.insertBefore(f,rep.querySelector('.tapa'));
+    const iniciar=()=>{ vm=new Vimeo.Player(f); vm.on('play',()=>estado(true)); vm.on('pause',()=>estado(false)); vm.on('ended',()=>estado(false)); vm.on('timeupdate',x=>{vmT=x.seconds;vmD=x.duration}); };
+    if(window.Vimeo) iniciar(); else { const sc=document.createElement('script'); sc.src='https://player.vimeo.com/api/player.js'; sc.onload=iniciar; document.head.appendChild(sc); }
+  }
+  function cerrar(){ if(sala.classList.contains('abierta')) encoger(); movil.play().catch(()=>{}); { const tv=document.querySelector('#teaser-lado video'); if(tv.getAttribute('src')) tv.play().catch(()=>{}); } vm&&vm.pause&&vm.pause().catch(()=>{}); quitarVimeo(); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} yt&&yt.stopVideo&&yt.stopVideo(); estado(false); sala.classList.remove('abierta'); document.body.style.overflow=''; }
+  const alternar=()=>{ if(vm){ sonando?vm.pause():vm.play(); return; } if(!yt)return; sonando?yt.pauseVideo():yt.playVideo(); };
+  rep.querySelector('.tapa').onclick=alternar; pp.onclick=alternar;
+  son.onclick=()=>{ mudo=!mudo; if(vm) vm.setMuted(mudo); else if(yt){ mudo?yt.mute():yt.unMute(); } son.textContent=mudo?'activar sonido':'silenciar'; };
+  barra.onclick=e=>{ const r=barra.getBoundingClientRect(), f=(e.clientX-r.left)/r.width; if(vm){ vm.setCurrentTime(f*vmD); return; } if(!yt)return; yt.seekTo(f*yt.getDuration(),true); };
+  setInterval(()=>{ let t,d; if(vm){ t=vmT; d=vmD; } else { if(!yt||!yt.getDuration)return; t=yt.getCurrentTime(); d=yt.getDuration(); } if(d){ barra.firstElementChild.style.width=(t/d*100)+'%'; tiempo.textContent=fmt(t)+' / '+fmt(d);} },400);
+  document.getElementById('cerrar').onclick=cerrar;
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&sala.classList.contains('abierta'))cerrar(); });
+
+  /* Menú del celular */
+  const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
+
+  /* Transición de llegada y de vuelta */
+  const telon=document.querySelector('.telon');
+  setTimeout(()=>{ telon.className='telon sale'; },80);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]'); if(!a||!/^(?!https?:|mailto:|tel:|#)/.test(a.getAttribute('href')))return;
+    e.preventDefault(); telon.className='telon'; void telon.offsetWidth; telon.classList.add('entra'); setTimeout(()=>location.href=a.href,750);
+  });
+  addEventListener('pageshow',e=>{ if(e.persisted) telon.className='telon sale'; });
+
+  /* Dos vistas en la misma página: sin #obra, las tres bandas; con #obra, la página personal de esa obra */
+  const bandas=crearBandas(document.getElementById('bandas'),V.map(v=>({href:'#'+v.id,src:v.movil||`/video/home/${v.id}.mp4`,poster:`/img/${v.img}.jpg`,titulo:v.titulo,sub:v.datos[0],vertical:v.id==='tibia'})));
+  function modo(){
+    const i=V.findIndex(v=>'#'+v.id===location.hash);
+    if(sala.classList.contains('abierta')) cerrar();
+    if(i>=0){ document.body.className='modo-obra'; bandas.pausar(); actual=-1; mostrar(i,false); }
+    else { document.body.className='modo-lista'; movil.pause(); bandas.seguir(); }
+    scrollTo(0,0);
+  }
+  addEventListener('hashchange',modo);
+  modo();
+  /* Clic en una obra de las bandas: telón y se entra a su página */
+  document.getElementById('bandas').addEventListener('click',e=>{ const a=e.target.closest('a.obra-b'); if(!a) return; e.preventDefault();
+    telon.className='telon'; void telon.offsetWidth; telon.classList.add('entra');
+    setTimeout(()=>{ location.hash=a.getAttribute('href'); setTimeout(()=>{ telon.className='telon sale'; },60); },750); });
+})();
+</script>
 </body>
 </html>
