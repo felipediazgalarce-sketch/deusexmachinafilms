@@ -124,7 +124,7 @@ button{all:unset;cursor:pointer}
 <header class="cab">
   <a href="../" class="logo" aria-label="dEUS eX mACHINA films, inicio"></a>
   <nav aria-label="Main">
-    <a href="../short-films/">Cortometrajes</a>
+    <a href="../">Inicio</a><a href="../short-films/">Cortometrajes</a>
     <a href="../music-video/">Videoclips</a>
     <a href="../collaborations/">Artes escénicas</a>
     <a href="../work-in-progress/" class="actual">Próximamente</a>
@@ -135,7 +135,7 @@ button{all:unset;cursor:pointer}
   <button class="menu-btn" id="menu-btn">menu</button>
 </header>
 <nav class="menu-movil" id="menu-movil" aria-label="Main">
-  <a href="../short-films/">Cortometrajes</a><a href="../music-video/">Videoclips</a><a href="../collaborations/">Artes escénicas</a>
+  <a href="../">Inicio</a><a href="../short-films/">Cortometrajes</a><a href="../music-video/">Videoclips</a><a href="../collaborations/">Artes escénicas</a>
   <a href="../work-in-progress/">Próximamente</a><a href="../the-session/">The Session</a><a href="../about-us/">Nosotros</a>
 </nav>
 
@@ -143,7 +143,7 @@ button{all:unset;cursor:pointer}
   <section class="pase" id="pase" aria-label="Próximamente">
     <div class="pista" id="pista"></div>
     <div class="controles">
-      <button id="trailer">open</button>
+      <button id="trailer">abrir</button>
       <div class="barra" id="barra"><i></i></div>
     </div>
   </section>
@@ -187,7 +187,7 @@ button{all:unset;cursor:pointer}
   /* Clic a la izquierda: back. A la derecha: next. Al centro: pausa o sigue */
   const lado=x=>{ const r=pase.getBoundingClientRect(), f=(x-r.left)/r.width; return f<.3?'back':f>.7?'next':'centro'; };
   let ultX=0;
-  function zona(){ const l=lado(ultX); cursor.textContent=l==='centro'?'open':l; }
+  function zona(){ const l=lado(ultX); cursor.textContent=l==='centro'?'abrir':l; }
   pase.addEventListener('mousemove',e=>{ if(e.target.closest('.controles')){ cursor.classList.remove('on'); return; }
     ultX=e.clientX; cursor.style.left=e.clientX+'px'; cursor.style.top=e.clientY+'px'; cursor.classList.add('on'); zona(); });
   pase.addEventListener('mouseleave',()=>cursor.classList.remove('on'));

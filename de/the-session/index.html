@@ -24,6 +24,11 @@ button{all:unset;cursor:pointer}
 .cab nav .idiomas{margin-left:14px;opacity:.75}
 .cab{background:linear-gradient(var(--blanco) 62%,rgba(247,246,243,0));transition:background .3s,color .3s}
 .cab.sobre-negro{color:#fff;background:transparent}
+.menu-btn{display:none;font-family:var(--mano);font-size:28px;line-height:1;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.menu-movil{position:fixed;inset:0;z-index:140;background:var(--negro);display:none;flex-direction:column;justify-content:center;gap:18px;padding:0 24px}
+.menu-movil.abierto{display:flex}
+.menu-movil a{font-size:34px;font-weight:500;color:var(--blanco)}
+.cab.menu-abierto{color:var(--blanco);background:transparent}
 
 .top{padding:40px 28px 0;display:flex;align-items:baseline;gap:18px}
 /* Portada */
@@ -112,7 +117,7 @@ button{all:unset;cursor:pointer}
 .aviso{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--verde);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:20px}
 
 @media (max-width:900px){
-  .cab{padding:14px 16px} .cab .logo{height:38px} .cab nav>a{display:none}
+  .cab{padding:14px 16px} .cab .logo{height:38px} .cab nav>a{display:none} .cab nav{margin-left:auto;margin-right:18px} .menu-btn{display:block}
   .top{padding:30px 16px 0} .ayuda{padding:6px 16px 0}
   .hero-txt{padding:0 16px 28px} .manifiesto{padding:60px 16px} .rotulo-sec{padding:0 16px 18px}
   .pasos{grid-template-columns:1fr 1fr;margin:0 16px 60px}
@@ -176,7 +181,7 @@ button{all:unset;cursor:pointer}
 <header class="cab">
   <a href="../" class="logo" aria-label="dEUS eX mACHINA films, Startseite"></a>
   <nav aria-label="Main">
-    <a href="../short-films/">Kurzfilme</a>
+    <a href="../">Start</a><a href="../short-films/">Kurzfilme</a>
     <a href="../music-video/">Musikvideos</a>
     <a href="../collaborations/">Darstellende Künste</a>
     <a href="../work-in-progress/">Demnächst</a>
@@ -184,7 +189,12 @@ button{all:unset;cursor:pointer}
     <a href="../about-us/">Über uns</a>
     <span class="idiomas"><a href="/the-session/" lang="en">EN</a> · <a href="/es/the-session/" lang="es">ES</a> · <a href="/de/the-session/" lang="de">DE</a></span>
   </nav>
+  <button class="menu-btn" id="menu-btn">menu</button>
 </header>
+<nav class="menu-movil" id="menu-movil" aria-label="Main">
+  <a href="../">Start</a><a href="../short-films/">Kurzfilme</a><a href="../music-video/">Musikvideos</a><a href="../collaborations/">Darstellende Künste</a>
+  <a href="../work-in-progress/">Demnächst</a><a href="../the-session/">The Session</a><a href="../about-us/">Über uns</a>
+</nav>
 
 <main>
   <!-- Portada (texto de la versión anterior del sitio) -->
@@ -297,7 +307,7 @@ button{all:unset;cursor:pointer}
   const cm=document.createElement('span'); cm.className='cursor-mazo'; cm.setAttribute('aria-hidden','true'); document.body.appendChild(cm);
   let ux=0, uy=0;
   function rotuloCursor(){ const el=document.elementFromPoint(ux,uy), c=el&&el.closest('.carta'), centro=c&&+c.dataset.i===activa;
-    cm.textContent=centro?'play':'scroll'; cm.classList.toggle('play',!!centro); }
+    cm.textContent=centro?'play':'scrollen'; cm.classList.toggle('play',!!centro); }
   mazo.addEventListener('mousemove',e=>{ ux=e.clientX; uy=e.clientY; cm.style.left=ux+'px'; cm.style.top=uy+'px'; cm.classList.add('on'); rotuloCursor(); });
   mazo.addEventListener('mouseleave',()=>cm.classList.remove('on'));
   setInterval(()=>{ if(cm.classList.contains('on')) rotuloCursor(); },300);
@@ -342,6 +352,8 @@ button{all:unset;cursor:pointer}
   new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting||e.intersectionRatio<.5){ if(!hv.muted){hv.muted=true; callada=true;} rotular(); } }),{threshold:[0,.5]}).observe(hv);
 
   /* Cabecera blanca mientras está sobre la portada negra */
+  const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
   const cab=document.querySelector('.cab'), hero=document.querySelector('.hero');
   function tono(){ cab.classList.toggle('sobre-negro', hero.getBoundingClientRect().bottom>60); }
   addEventListener('scroll',tono,{passive:true}); tono();

@@ -190,6 +190,11 @@ for p in PAGINAS:
         if p in DISENO_NUEVO:
             I18N.LANG = lang
             t = rutas(I18N.pagina(absolutas(t, lang), DIC, p))
+            # palabras del cursor (play queda en ingles)
+            ab, de_ = ("abrir", "deslizar") if lang == "es" else ("öffnen", "scrollen")
+            t = t.replace('<button id="trailer">open</button>', '<button id="trailer">%s</button>' % ab)
+            t = t.replace("l==='centro'?'open':l", "l==='centro'?'%s':l" % ab)
+            t = t.replace("centro?'play':'scroll'", "centro?'play':'%s'" % de_)
             # palabras mas largas que en ingles (CORTOMETRAJES, DARSTELLENDE...): los titulos se ajustan en el celular
             t = t.replace('</head>', '<style>@media(max-width:700px){.top h1,.top h2{font-size:min(48px,11vw)!important;overflow-wrap:break-word}}</style>\n</head>', 1)
         else:
