@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Session — dEUS eX mACHINA films</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,7 +201,7 @@ button{all:unset;cursor:pointer}
     <video id="hero-video" src="../assets/session/matilde-h.mp4" autoplay loop playsinline preload="auto" poster="../img/session/p/matilde.jpg"></video>
     <div class="hero-velo"></div>
     <div class="hero-centro"><p class="tecleo" id="tecleo" aria-live="off"><span class="linea"><span id="tecleo-txt"></span><i class="caret"></i></span></p></div>
-    <button class="sonido" id="sonido" hidden>sound on</button>
+    <button class="sonido" id="sonido" aria-label="sound" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/><path d="M3 3.5l18 17"/></svg></button>
     <div class="hero-txt">
       <p class="kicker">A practice by <span class="nombre">dEUS eX mACHINA films</span></p>
       <h1>The Session</h1>
@@ -236,6 +237,8 @@ button{all:unset;cursor:pointer}
 <div class="sala" id="sala" role="dialog" aria-label="The Session"><button class="cerrar" id="cerrar" aria-label="Close">close ×</button><video id="sala-video" playsinline></video><p class="quien" id="sala-quien"></p></div>
 
 <script>
+const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>', SON_NO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/><path d="M3 3.5l18 17"/></svg>';
+
 (function(){
   /* Las 17 sesiones. Datos: archivo, nombre, lugar, proporción (si no es 4:5), música, archivo completo, 'propio' = portada y bucle del prototipo */
   const S=[['somos-cuerpo-somos','somos.cuerpo.somos','Valdivia',0,'Nicholas Britell · Agape','','propio'],
@@ -338,10 +341,10 @@ button{all:unset;cursor:pointer}
   new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ pasos.classList.add('visto'); o.disconnect(); } }),{threshold:.35}).observe(pasos);
 
   /* Portada: Matilde suena al llegar y se calla cuando se baja a ver el resto de la página.
-     Botón: "sound off" mientras suena, "sound on" cuando está en silencio */
+     Botón: parlante mientras suena, parlante tachado en silencio */
   const hv=document.getElementById('hero-video'), bs=document.getElementById('sonido');
   let callada=false;
-  const rotular=()=>{ bs.hidden=false; bs.textContent=hv.muted?'sound on':'sound off'; };
+  const rotular=()=>{ bs.hidden=false; bs.innerHTML=hv.muted?SON_NO:SON_SI; };
   hv.muted=false;
   hv.play().then(rotular).catch(()=>{ hv.muted=true; hv.play().catch(()=>{}); rotular(); });
   const activar=()=>{ if(!callada&&hv.muted){ hv.muted=false; hv.play().catch(()=>{}); rotular(); } };
@@ -367,5 +370,6 @@ button{all:unset;cursor:pointer}
   addEventListener('pageshow',e=>{ if(e.persisted){telon.className='telon sale'} });
 })();
 </script>
+<script src="/assets/qr.js?v=1"></script>
 </body>
 </html>

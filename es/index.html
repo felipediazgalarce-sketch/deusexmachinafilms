@@ -2,6 +2,7 @@
 <html lang="es" data-version="es">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dEUS eX mACHINA films — Cine de danza, documental y videoclips · Austria y Chile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -289,7 +290,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <section class="panel">
-  <video autoplay muted loop playsinline poster="/img/corazon.jpg"><source src="/assets/clips/corazon-v4.mp4" type="/video/mp4"></video>
+  <video autoplay muted loop playsinline poster="/img/corazon.jpg"><source src="/assets/clips/corazon-v5.mp4" type="/video/mp4"></video>
   <div class="velo der"></div>
   <div class="ficha">
     <p class="meta">Documental — Ensayo — Danza · Chile · 2025 · 14:44</p>
@@ -503,7 +504,7 @@ a{color:inherit;text-decoration:none}
   document.querySelectorAll('.cinta[data-lista]').forEach(c=>{
     const k=c.dataset.lista, pista=c.querySelector('.pista');
     /* Short Films, Music Video y Performing Arts: la portada corre en video (las mismas de cada sección, 6-7 s) */
-    const vid=x=>k==='short'?(({perspectiva:'/assets/clips/perspectiva-v2.mp4',corazon:'/assets/clips/corazon-v4.mp4','ecdisis-licuar':'/assets/clips/licuar-6s.mp4',morar:'/assets/clips/morar-6s.mp4'})[x[3]]||`/video/home/${x[0]}.mp4`)
+    const vid=x=>k==='short'?(({perspectiva:'/assets/clips/perspectiva-v2.mp4',corazon:'/assets/clips/corazon-v5.mp4','ecdisis-licuar':'/assets/clips/licuar-6s.mp4',morar:'/assets/clips/morar-6s.mp4'})[x[3]]||`/video/home/${x[0]}.mp4`)
       :k==='music'?({oliver:'/video/home/oliver.mp4',sol:'/assets/clips/sol-v2.mp4',ivolier:'/video/home/cruza.mp4','elias-andre':'/video/home/miel.mp4','al-aire':'/assets/clips/alaire-v3.mp4',ramato:'/video/home/ramato.mp4','emmanuel-bermedo':'/video/home/bermedo.mp4'})[x[3]]
       :k==='arts'?(({tibia:'/assets/artes/tibia-portada.mp4',membrana:'/assets/artes/membrana-portada.mp4'})[x[3]]||`/video/home/${x[3]}.mp4`):null;
     const img=x=>`/img/${x[0]}.jpg${x[0]==='venus'?'?v=4':''}`;
@@ -549,7 +550,7 @@ a{color:inherit;text-decoration:none}
 
   /* Menú en el celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.addEventListener('click',()=>{ const ab=mm.classList.toggle('abierto'); mb.setAttribute('aria-expanded',ab); mb.textContent=ab?'cerrar':'menú'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); document.body.style.overflow=ab?'hidden':''; });
+  mb.addEventListener('click',()=>{ const ab=mm.classList.toggle('abierto'); mb.setAttribute('aria-expanded',ab); mb.textContent=ab?'close':'menú'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); document.body.style.overflow=ab?'hidden':''; });
 
   /* Aliados y colaboradores (mismos logos del sitio, en cinta) */
   const al=[['ministerio-culturas','Ministerio de las Culturas, las Artes y el Patrimonio de Chile'],['casa-cultura-algarrobo','Casa de la Cultura de Algarrobo'],
@@ -630,5 +631,6 @@ a{color:inherit;text-decoration:none}
   if('scrollRestoration' in history) history.scrollRestoration='manual';
 })();
 </script>
+<script src="/assets/qr.js?v=1"></script>
 </body>
 </html>

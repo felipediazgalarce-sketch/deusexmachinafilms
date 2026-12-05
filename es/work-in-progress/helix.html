@@ -2,6 +2,7 @@
 <html lang="es" data-version="es">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helix Evolution — Próximamente — dEUS eX mACHINA films</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,7 +140,7 @@ button{all:unset;cursor:pointer}
 <span class="cursor-play" id="cursor-play" aria-hidden="true">play</span>
 <div class="sala" id="sala" role="dialog" aria-label="Tráiler">
   <p class="quien" id="quien"></p>
-  <button class="cerrar" id="cerrar">cerrar ×</button>
+  <button class="cerrar" id="cerrar">close ×</button>
   <span class="girar" aria-hidden="true"><b>↻</b> gira el teléfono</span>
   <div class="rep"><div id="yt"></div></div>
 </div>
@@ -186,7 +187,7 @@ button{all:unset;cursor:pointer}
 
   /* Menú del celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'cerrar':'menú'; };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menú'; };
 
   /* Llegada y salida con el telón */
   const telon=document.querySelector('.telon');
@@ -198,5 +199,6 @@ button{all:unset;cursor:pointer}
   addEventListener('pageshow',e=>{ if(e.persisted) telon.className='telon sale'; });
 })();
 </script>
+<script src="/assets/qr.js?v=1"></script>
 </body>
 </html>

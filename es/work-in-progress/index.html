@@ -2,6 +2,7 @@
 <html lang="es" data-version="es">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Próximamente — dEUS eX mACHINA films</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,10 +150,10 @@ button{all:unset;cursor:pointer}
   </section>
 </main>
 
-<span class="cursor" id="cursor" aria-hidden="true">siguiente</span>
+<span class="cursor" id="cursor" aria-hidden="true">next</span>
 <div class="sala" id="sala" role="dialog" aria-label="Tráiler">
   <p class="quien" id="quien"></p>
-  <button class="cerrar" id="cerrar">cerrar ×</button>
+  <button class="cerrar" id="cerrar">close ×</button>
   <span class="girar" aria-hidden="true"><b>↻</b> gira el teléfono</span>
   <div class="rep"><div id="yt"></div></div>
 </div>
@@ -187,7 +188,7 @@ button{all:unset;cursor:pointer}
   /* Clic a la izquierda: back. A la derecha: next. Al centro: pausa o sigue */
   const lado=x=>{ const r=pase.getBoundingClientRect(), f=(x-r.left)/r.width; return f<.3?'back':f>.7?'next':'centro'; };
   let ultX=0;
-  function zona(){ const l=lado(ultX); cursor.textContent=l==='centro'?'abrir':({back:'atrás',next:'siguiente'})[l]; }
+  function zona(){ const l=lado(ultX); cursor.textContent=l==='centro'?'abrir':l; }
   pase.addEventListener('mousemove',e=>{ if(e.target.closest('.controles')){ cursor.classList.remove('on'); return; }
     ultX=e.clientX; cursor.style.left=e.clientX+'px'; cursor.style.top=e.clientY+'px'; cursor.classList.add('on'); zona(); });
   pase.addEventListener('mouseleave',()=>cursor.classList.remove('on'));
@@ -221,7 +222,7 @@ button{all:unset;cursor:pointer}
 
   /* Menú del celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'cerrar':'menú'; };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menú'; };
 
   /* Llegada */
   const telon=document.querySelector('.telon');
@@ -235,5 +236,6 @@ button{all:unset;cursor:pointer}
   ir(Math.max(0,P.findIndex(p=>'#'+p.id===location.hash)));
 })();
 </script>
+<script src="/assets/qr.js?v=1"></script>
 </body>
 </html>

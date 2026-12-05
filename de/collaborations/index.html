@@ -2,6 +2,7 @@
 <html lang="de" data-version="de">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darstellende Künste — dEUS eX mACHINA films</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,15 +288,17 @@ body.modo-obra .bandas{display:none}
 <span class="cursor-play" id="cursor-play" aria-hidden="true">play</span>
 <div class="sala" id="sala" role="dialog" aria-label="Kurzfilm">
   <p class="quien" id="quien"></p>
-  <button class="cerrar" id="cerrar">schließen ×</button>
+  <button class="cerrar" id="cerrar">close ×</button>
   <span class="girar" aria-hidden="true"><b>↻</b> Handy drehen</span>
   <div class="rep pausado" id="rep"><div id="yt"></div><div class="tapa"></div>
-    <div class="controles"><button id="pp">play</button><span class="tiempo" id="tiempo">0:00</span><div class="barra" id="barra"><i></i></div><button id="son">Ton aus</button></div>
+    <div class="controles"><button id="pp">play</button><span class="tiempo" id="tiempo">0:00</span><div class="barra" id="barra"><i></i></div><button id="son" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button></div>
   </div>
 </div>
 
 <script src="/assets/bandas.js"></script>
 <script>
+const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>', SON_NO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/><path d="M3 3.5l18 17"/></svg>';
+
 (async function(){
   /* Los 9 cortos, con los mismos datos, sinopsis, créditos y laureles de la página actual del sitio */
   /* Las 10 obras de la página actual de Performing Arts, con sus mismos textos y créditos */
@@ -491,7 +494,7 @@ body.modo-obra .bandas{display:none}
   function cerrar(){ if(sala.classList.contains('abierta')) encoger(); movil.play().catch(()=>{}); { const tv=document.querySelector('#teaser-lado video'); if(tv.getAttribute('src')) tv.play().catch(()=>{}); } vm&&vm.pause&&vm.pause().catch(()=>{}); quitarVimeo(); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} yt&&yt.stopVideo&&yt.stopVideo(); estado(false); sala.classList.remove('abierta'); document.body.style.overflow=''; }
   const alternar=()=>{ if(vm){ sonando?vm.pause():vm.play(); return; } if(!yt)return; sonando?yt.pauseVideo():yt.playVideo(); };
   rep.querySelector('.tapa').onclick=alternar; pp.onclick=alternar;
-  son.onclick=()=>{ mudo=!mudo; if(vm) vm.setMuted(mudo); else if(yt){ mudo?yt.mute():yt.unMute(); } son.textContent=mudo?'Ton an':'Ton aus'; };
+  son.onclick=()=>{ mudo=!mudo; if(vm) vm.setMuted(mudo); else if(yt){ mudo?yt.mute():yt.unMute(); } son.innerHTML=mudo?SON_NO:SON_SI; };
   barra.onclick=e=>{ const r=barra.getBoundingClientRect(), f=(e.clientX-r.left)/r.width; if(vm){ vm.setCurrentTime(f*vmD); return; } if(!yt)return; yt.seekTo(f*yt.getDuration(),true); };
   setInterval(()=>{ let t,d; if(vm){ t=vmT; d=vmD; } else { if(!yt||!yt.getDuration)return; t=yt.getCurrentTime(); d=yt.getDuration(); } if(d){ barra.firstElementChild.style.width=(t/d*100)+'%'; tiempo.textContent=fmt(t)+' / '+fmt(d);} },400);
   document.getElementById('cerrar').onclick=cerrar;
@@ -499,7 +502,7 @@ body.modo-obra .bandas{display:none}
 
   /* Menú del celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'schließen':'Menü'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'Menü'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
 
   /* Transición de llegada y de vuelta */
   const telon=document.querySelector('.telon');
@@ -527,5 +530,6 @@ body.modo-obra .bandas{display:none}
     setTimeout(()=>{ location.hash=a.getAttribute('href'); setTimeout(()=>{ telon.className='telon sale'; },60); },750); });
 })();
 </script>
+<script src="/assets/qr.js?v=1"></script>
 </body>
 </html>

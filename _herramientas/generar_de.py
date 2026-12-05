@@ -193,11 +193,11 @@ for p in PAGINAS:
             # palabras del cursor (play queda en ingles)
             ab, de_ = ("abrir", "deslizar") if lang == "es" else ("öffnen", "scrollen")
             t = t.replace('<button id="trailer">open</button>', '<button id="trailer">%s</button>' % ab)
-            sig, atr, men, cer = ("siguiente", "atrás", "menú", "cerrar") if lang == "es" else ("weiter", "zurück", "Menü", "schließen")
-            t = t.replace("l==='centro'?'open':l", "l==='centro'?'%s':({back:'%s',next:'%s'})[l]" % (ab, atr, sig))
-            t = t.replace('aria-hidden="true">next</span>', 'aria-hidden="true">%s</span>' % sig)
+            # next, back, close, play y pause quedan en ingles (pedido de Felipe, 05-12-2026)
+            men = "menú" if lang == "es" else "Menü"
+            t = t.replace("l==='centro'?'open':l", "l==='centro'?'%s':l" % ab)
             t = re.sub(r'(<button[^>]*id="menu-btn"[^>]*>)menu(</button>)', r'\g<1>%s\2' % men, t)
-            t = t.replace("ab?'close':'menu'", "ab?'%s':'%s'" % (cer, men))
+            t = t.replace("ab?'close':'menu'", "ab?'close':'%s'" % men)
             t = t.replace("centro?'play':'scroll'", "centro?'play':'%s'" % de_)
             # palabras mas largas que en ingles (CORTOMETRAJES, DARSTELLENDE...): los titulos se ajustan en el celular
             t = t.replace('</head>', '<style>@media(max-width:700px){.top h1,.top h2{font-size:min(48px,11vw)!important;overflow-wrap:break-word}}</style>\n</head>', 1)
