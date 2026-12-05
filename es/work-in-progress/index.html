@@ -132,7 +132,7 @@ button{all:unset;cursor:pointer}
     <a href="../about-us/">Nosotros</a>
     <span class="idiomas"><a href="/work-in-progress/" lang="en">EN</a> · <a href="/es/work-in-progress/" lang="es">ES</a> · <a href="/de/work-in-progress/" lang="de">DE</a></span>
   </nav>
-  <button class="menu-btn" id="menu-btn">menu</button>
+  <button class="menu-btn" id="menu-btn">menú</button>
 </header>
 <nav class="menu-movil" id="menu-movil" aria-label="Main">
   <a href="../">Inicio</a><a href="../short-films/">Cortometrajes</a><a href="../music-video/">Videoclips</a><a href="../collaborations/">Artes escénicas</a>
@@ -149,7 +149,7 @@ button{all:unset;cursor:pointer}
   </section>
 </main>
 
-<span class="cursor" id="cursor" aria-hidden="true">next</span>
+<span class="cursor" id="cursor" aria-hidden="true">siguiente</span>
 <div class="sala" id="sala" role="dialog" aria-label="Tráiler">
   <p class="quien" id="quien"></p>
   <button class="cerrar" id="cerrar">cerrar ×</button>
@@ -187,7 +187,7 @@ button{all:unset;cursor:pointer}
   /* Clic a la izquierda: back. A la derecha: next. Al centro: pausa o sigue */
   const lado=x=>{ const r=pase.getBoundingClientRect(), f=(x-r.left)/r.width; return f<.3?'back':f>.7?'next':'centro'; };
   let ultX=0;
-  function zona(){ const l=lado(ultX); cursor.textContent=l==='centro'?'abrir':l; }
+  function zona(){ const l=lado(ultX); cursor.textContent=l==='centro'?'abrir':({back:'atrás',next:'siguiente'})[l]; }
   pase.addEventListener('mousemove',e=>{ if(e.target.closest('.controles')){ cursor.classList.remove('on'); return; }
     ultX=e.clientX; cursor.style.left=e.clientX+'px'; cursor.style.top=e.clientY+'px'; cursor.classList.add('on'); zona(); });
   pase.addEventListener('mouseleave',()=>cursor.classList.remove('on'));
@@ -221,7 +221,7 @@ button{all:unset;cursor:pointer}
 
   /* Menú del celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'cerrar':'menú'; };
 
   /* Llegada */
   const telon=document.querySelector('.telon');

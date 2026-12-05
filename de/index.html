@@ -98,8 +98,8 @@ a{color:inherit;text-decoration:none}
 .cinta .rotulo>a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px;white-space:nowrap}
 .pista{display:flex;gap:18px;width:max-content;will-change:transform;touch-action:pan-y}
 .pista a{display:block;width:230px;flex:none}
-.pista img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;transition:filter .3s,transform .3s;filter:grayscale(.35)}
-.pista a:hover img{filter:none;transform:translateY(-3px)}
+.pista img,.pista video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;transition:filter .3s,transform .3s;filter:grayscale(.35)}
+.pista a:hover img,.pista a:hover video{filter:none;transform:translateY(-3px)}
 .pista a:hover b{color:var(--verde)}
 .cinta.oscura .pista a:hover b,.siete a:hover b{color:var(--verde-claro)}
 .cinta.session .siete a:hover b{color:var(--verde-claro)}
@@ -247,7 +247,7 @@ a{color:inherit;text-decoration:none}
     <a href="about-us/">Über uns</a>
     <span class="idiomas"><a href="/" lang="en">EN</a> · <a href="/es/" lang="es">ES</a> · <a href="/de/" lang="de">DE</a></span>
   </nav>
-  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-movil">menu</button>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-movil">Menü</button>
 </header>
 
 <nav class="menu-movil" id="menu-movil" aria-label="Main">
@@ -502,9 +502,18 @@ a{color:inherit;text-decoration:none}
   const pagina={short:'short-films',music:'music-video',arts:'collaborations',wip:'work-in-progress'};
   document.querySelectorAll('.cinta[data-lista]').forEach(c=>{
     const k=c.dataset.lista, pista=c.querySelector('.pista');
-    const items=L[k].map(x=>`<a href="${({short:'short-films/',music:'music-video/',arts:'collaborations/',wip:'work-in-progress/'})[k]}#${x[3]}" data-sec="${k}"><img src="/img/${x[0]}.jpg${x[0]==='venus'?'?v=4':''}" alt="" loading="lazy"><b>${x[1]}</b><small>${x[2]}</small></a>`).join('');
+    /* Short Films, Music Video y Performing Arts: la portada corre en video (las mismas de cada sección, 6-7 s) */
+    const vid=x=>k==='short'?(({perspectiva:'/assets/clips/perspectiva-v2.mp4',corazon:'/assets/clips/corazon-v4.mp4','ecdisis-licuar':'/assets/clips/licuar-6s.mp4',morar:'/assets/clips/morar-6s.mp4'})[x[3]]||`/video/home/${x[0]}.mp4`)
+      :k==='music'?({oliver:'/video/home/oliver.mp4',sol:'/assets/clips/sol-v2.mp4',ivolier:'/video/home/cruza.mp4','elias-andre':'/video/home/miel.mp4','al-aire':'/assets/clips/alaire-v3.mp4',ramato:'/video/home/ramato.mp4','emmanuel-bermedo':'/video/home/bermedo.mp4'})[x[3]]
+      :k==='arts'?(({tibia:'/assets/artes/tibia-portada.mp4',membrana:'/assets/artes/membrana-portada.mp4'})[x[3]]||`/video/home/${x[3]}.mp4`):null;
+    const img=x=>`/img/${x[0]}.jpg${x[0]==='venus'?'?v=4':''}`;
+    const items=L[k].map(x=>`<a href="${({short:'short-films/',music:'music-video/',arts:'collaborations/',wip:'work-in-progress/'})[k]}#${x[3]}" data-sec="${k}">${vid(x)?`<video muted loop playsinline preload="none" poster="${img(x)}" data-src="${vid(x)}"></video>`:`<img src="${img(x)}" alt="" loading="lazy">`}<b>${x[1]}</b><small>${x[2]}</small></a>`).join('');
     pista.innerHTML=items+items;
   });
+  /* Solo se reproducen las portadas que están a la vista */
+  const vistas=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
+    if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }),{rootMargin:'0px 300px'});
+  document.querySelectorAll('.cinta[data-lista] .pista video').forEach(v=>{ v.muted=true; vistas.observe(v); });
 
   /* Cintas en movimiento: se detienen solo con el cursor sobre una obra (imagen o título).
      Sobre una obra, el scroll (o el trackpad) las mueve a izquierda y derecha. En el celular se arrastran con el dedo. */
@@ -540,7 +549,7 @@ a{color:inherit;text-decoration:none}
 
   /* Menú en el celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.addEventListener('click',()=>{ const ab=mm.classList.toggle('abierto'); mb.setAttribute('aria-expanded',ab); mb.textContent=ab?'close':'menu'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); document.body.style.overflow=ab?'hidden':''; });
+  mb.addEventListener('click',()=>{ const ab=mm.classList.toggle('abierto'); mb.setAttribute('aria-expanded',ab); mb.textContent=ab?'schließen':'Menü'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); document.body.style.overflow=ab?'hidden':''; });
 
   /* Aliados y colaboradores (mismos logos del sitio, en cinta) */
   const al=[['ministerio-culturas','Ministerio de las Culturas, las Artes y el Patrimonio de Chile'],['casa-cultura-algarrobo','Casa de la Cultura de Algarrobo'],

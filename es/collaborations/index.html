@@ -254,7 +254,7 @@ body.modo-obra .bandas{display:none}
     <a href="../about-us/">Nosotros</a>
     <span class="idiomas"><a href="/collaborations/" lang="en">EN</a> · <a href="/es/collaborations/" lang="es">ES</a> · <a href="/de/collaborations/" lang="de">DE</a></span>
   </nav>
-  <button class="menu-btn" id="menu-btn">menu</button>
+  <button class="menu-btn" id="menu-btn">menú</button>
 </header>
 <nav class="menu-movil" id="menu-movil" aria-label="Main">
   <a href="../">Inicio</a><a href="../short-films/">Cortometrajes</a><a href="../music-video/">Videoclips</a><a href="../collaborations/">Artes escénicas</a>
@@ -499,7 +499,7 @@ body.modo-obra .bandas{display:none}
 
   /* Menú del celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'cerrar':'menú'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
 
   /* Transición de llegada y de vuelta */
   const telon=document.querySelector('.telon');

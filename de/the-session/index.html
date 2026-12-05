@@ -189,7 +189,7 @@ button{all:unset;cursor:pointer}
     <a href="../about-us/">Über uns</a>
     <span class="idiomas"><a href="/the-session/" lang="en">EN</a> · <a href="/es/the-session/" lang="es">ES</a> · <a href="/de/the-session/" lang="de">DE</a></span>
   </nav>
-  <button class="menu-btn" id="menu-btn">menu</button>
+  <button class="menu-btn" id="menu-btn">Menü</button>
 </header>
 <nav class="menu-movil" id="menu-movil" aria-label="Main">
   <a href="../">Start</a><a href="../short-films/">Kurzfilme</a><a href="../music-video/">Musikvideos</a><a href="../collaborations/">Darstellende Künste</a>
@@ -353,7 +353,7 @@ button{all:unset;cursor:pointer}
 
   /* Cabecera blanca mientras está sobre la portada negra */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'schließen':'Menü'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
   const cab=document.querySelector('.cab'), hero=document.querySelector('.hero');
   function tono(){ cab.classList.toggle('sobre-negro', hero.getBoundingClientRect().bottom>60); }
   addEventListener('scroll',tono,{passive:true}); tono();

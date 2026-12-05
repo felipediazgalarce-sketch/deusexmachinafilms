@@ -115,7 +115,7 @@ button{all:unset;cursor:pointer}
     <a href="../about-us/">Nosotros</a>
     <span class="idiomas"><a href="/work-in-progress/helix.html" lang="en">EN</a> · <a href="/es/work-in-progress/helix.html" lang="es">ES</a> · <a href="/de/work-in-progress/helix.html" lang="de">DE</a></span>
   </nav>
-  <button class="menu-btn" id="menu-btn">menu</button>
+  <button class="menu-btn" id="menu-btn">menú</button>
 </header>
 <nav class="menu-movil" id="menu-movil" aria-label="Main">
   <a href="../">Inicio</a><a href="../short-films/">Cortometrajes</a><a href="../music-video/">Videoclips</a><a href="../collaborations/">Artes escénicas</a>
@@ -186,7 +186,7 @@ button{all:unset;cursor:pointer}
 
   /* Menú del celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'cerrar':'menú'; };
 
   /* Llegada y salida con el telón */
   const telon=document.querySelector('.telon');
