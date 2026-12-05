@@ -212,6 +212,7 @@ button{all:unset;cursor:pointer}
   </div>
 </div>
 
+<script src="/assets/bandas.js"></script>
 <script>
 const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>', SON_NO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/><path d="M3 3.5l18 17"/></svg>';
 
@@ -242,6 +243,8 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
   const fila=document.getElementById('fila'), portada=document.getElementById('portada'), pimg=document.getElementById('portada-img'), ficha=document.getElementById('ficha');
   const discos=V.map((v,i)=>`<button data-i="${i}" aria-label="${v.artista} — ${v.titulo}">${sobre(v,true)}</button>`).join('');
   fila.innerHTML=`<div class="pista-discos">${discos}${discos}</div>`;
+  /* En el celular: la cinta se desliza con el dedo (con inercia) y avanza sola */
+  if(window.autoDeslizar&&matchMedia('(hover:none) and (pointer:coarse)').matches){ fila.querySelector('.pista-discos').style.animation='none'; autoDeslizar(fila,1,22); }
   /* Todas las portadas de la cinta se reproducen: 4,5 s de cada video, en bucle */
   fila.querySelectorAll('video.clip').forEach(c=>{ c.muted=true; c.src=c.dataset.src; c.preload='auto';
     c.addEventListener('playing',()=>c.classList.add('listo')); c.addEventListener('timeupdate',()=>{  }); c.play().catch(()=>{}); });

@@ -1,6 +1,29 @@
 /* Dos bandas que corren en direcciones alternadas, con todas las portadas reproduciéndose (4,5 s en bucle).
    Se detienen con el cursor sobre una obra; sobre ella, la rueda o el trackpad las mueven a izquierda y derecha;
    en el celular se arrastran con el dedo. Las obras se reparten mezcladas: una a cada banda, por turno. */
+/* Celular (pantalla táctil): la banda usa el desplazamiento nativo del teléfono, con inercia,
+   y avanza sola; se detiene mientras el dedo la toca y retoma 1,5 s después de soltarla.
+   caja: elemento cuyo contenido está duplicado (la mitad del ancho es una vuelta completa). */
+window.autoDeslizar=function(caja,dir,vel){
+  if(!document.getElementById('desliza-css')){ const st=document.createElement('style'); st.id='desliza-css';
+    st.textContent='.desliza-nativo{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}.desliza-nativo::-webkit-scrollbar{display:none}.desliza-nativo>*{touch-action:auto!important;transform:none!important}';
+    document.head.appendChild(st); }
+  caja.classList.add('desliza-nativo');
+  let m=caja.scrollWidth/2, pos=dir>0?m:0, tocando=false, quieto=0, propio=-1, antes=performance.now();
+  const medir=()=>{ m=caja.scrollWidth/2; }; addEventListener('resize',medir); addEventListener('load',medir);
+  caja.scrollLeft=pos; propio=caja.scrollLeft;
+  caja.addEventListener('touchstart',()=>{ tocando=true; },{passive:true});
+  const fin=()=>{ tocando=false; quieto=performance.now()+1500; };
+  caja.addEventListener('touchend',fin,{passive:true}); caja.addEventListener('touchcancel',fin,{passive:true});
+  caja.addEventListener('scroll',()=>{ if(Math.abs(caja.scrollLeft-propio)>1.5){ pos=caja.scrollLeft; if(!tocando) quieto=performance.now()+1500; } },{passive:true});
+  (function paso(t){ const dt=Math.min(.05,Math.max(0,(t-antes)/1000)); antes=t;
+    if(!tocando&&t>quieto&&m>0){
+      if(pos>=m) pos-=m; else if(pos<=0) pos+=m;
+      pos-=dir*vel*dt; caja.scrollLeft=pos; propio=caja.scrollLeft;
+    }
+    requestAnimationFrame(paso); })(antes);
+};
+const TACTIL=matchMedia('(hover:none) and (pointer:coarse)').matches;
 window.crearBandas=function(cont,items,opc){
   opc=opc||{};
   const BUCLE=99, N=2, VEL=opc.vel||22;
@@ -17,6 +40,7 @@ window.crearBandas=function(cont,items,opc){
     while(p.scrollWidth<innerWidth*1.3&&veces<8){ rep+=base; veces++; p.innerHTML=rep; }
     p.innerHTML=rep+rep;
     p.querySelectorAll('video').forEach(prepararVideo);
+    if(TACTIL){ autoDeslizar(banda,dir,VEL); return; }
     let m=p.scrollWidth/2, x=dir>0?-m:0, antes=performance.now(), sobre=false, arr=null, movido=false, pendiente=0, raton=null;
     const medir=()=>{ m=p.scrollWidth/2; }; addEventListener('resize',medir); p.querySelectorAll('video').forEach(v=>v.addEventListener('loadedmetadata',medir));
     const poner=()=>{ if(m>0){ x%=m; if(x>0) x-=m; } p.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`; };
