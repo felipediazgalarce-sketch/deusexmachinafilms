@@ -211,6 +211,7 @@ button{all:unset;cursor:pointer}
 </div>
 
 <script src="../assets/bandas.js"></script>
+<script src="../assets/toque.js"></script>
 <script>
 const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>', SON_NO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/><path d="M3 3.5l18 17"/></svg>';
 
@@ -300,14 +301,15 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
     if(matchMedia('(max-width:900px)').matches){ const g=sala.querySelector('.girar'); g.style.animation='none'; void g.offsetWidth; g.style.animation='';
       try{ sala.requestFullscreen&&sala.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{}); }catch(e){} } document.getElementById('cursor-play').classList.remove('on');
     await api;
-    if(yt){ yt.loadVideoById(v.yt); return; }
+    if(yt){ if(!(yt.getVideoData&&yt.getVideoData().video_id===v.yt&&[1,3].includes(yt.getPlayerState()))) yt.loadVideoById(v.yt); return; }
     yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:v.yt,
       playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0},
       events:{onStateChange:e=>{ if(e.data===1)estado(true); if(e.data===2||e.data===0)estado(false); }}});
   }
   function cerrar(){ try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} yt&&yt.stopVideo&&yt.stopVideo(); estado(false); sala.classList.remove('abierta'); document.body.style.overflow=''; }
   const alternar=()=>{ if(!yt)return; sonando?yt.pauseVideo():yt.playVideo(); };
-  rep.querySelector('.tapa').onclick=alternar; pp.onclick=alternar;
+  rep.querySelector('.tapa').onclick=alternar;
+  window.armarToque&&armarToque({sala,rep,blanco:()=>innerWidth<=900?pimg:document.querySelector('.portada .marco'),id:()=>actual>=0?V[actual].yt:null,listo:p=>{yt=p},estado:n=>{ if(n===1)estado(true); if(n===2||n===0)estado(false); },abrir:()=>actual>=0&&abrir(actual)}); pp.onclick=alternar;
   son.onclick=()=>{ mudo=!mudo; mudo?yt.mute():yt.unMute(); son.innerHTML=mudo?SON_NO:SON_SI; };
   barra.onclick=e=>{ if(!yt)return; const r=barra.getBoundingClientRect(); yt.seekTo((e.clientX-r.left)/r.width*yt.getDuration(),true); };
   setInterval(()=>{ if(!yt||!yt.getDuration)return; const t=yt.getCurrentTime(), d=yt.getDuration(); if(d){ barra.firstElementChild.style.width=(t/d*100)+'%'; tiempo.textContent=fmt(t)+' / '+fmt(d);} },400);
