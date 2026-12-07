@@ -83,6 +83,10 @@ def limpiar(s):
     # el QR escondido (dos dedos sostenidos / ctrl+shift+Q), como en el sitio anterior
     if '/assets/qr.js' not in s:
         s = s.replace('</body>', '<script src="/assets/qr.js?v=1"></script>\n</body>', 1)
+    if '/assets/menu.js' not in s:
+        s = s.replace('</body>', '<script src="/assets/menu.js?v=1"></script>\n</body>', 1)
+    if '/assets/laureles-movil.js' not in s:
+        s = s.replace('</body>', '<script src="/assets/laureles-movil.js?v=1"></script>\n</body>', 1)
     # colores fijos: que el modo oscuro automatico del telefono no oscurezca las paginas claras
     if 'name="color-scheme"' not in s:
         s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="color-scheme" content="only light">', 1)
@@ -131,7 +135,7 @@ def main():
     for m in re.finditer(r'(clips|artes)/[A-Za-z0-9._-]+\.mp4', todo): usados.add(m.group(0))
     for u in sorted(usados):
         os.makedirs(os.path.join(D, os.path.dirname(u)), exist_ok=True); shutil.copy2(os.path.join(P, u), os.path.join(D, u))
-    for f in ['logo.svg', 'qr.js', 'toque.js', 'bandas.js', 'coming-soon-datos.js', 'short-films.json', 'reel-1080.mp4']:
+    for f in ['logo.svg', 'qr.js', 'menu.js', 'laureles-movil.js', 'toque.js', 'bandas.js', 'coming-soon-datos.js', 'short-films.json', 'reel-1080.mp4']:
         shutil.copy2(os.path.join(P, f), os.path.join(D, f))
     # los datos de Coming Soon apuntan a /assets/ y a /img/
     cs = leer(os.path.join(D, 'coming-soon-datos.js'))

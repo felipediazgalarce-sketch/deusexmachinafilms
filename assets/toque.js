@@ -20,8 +20,11 @@ window.armarToque=function(o){
     else {
       if(abierta){ abierta=false; armado=null; }
       const id=o.id(), b=o.blanco(), r=b&&b.getBoundingClientRect();
-      if(!id||!r||r.width<40||r.height<40) fuera();
-      else { Object.assign(rep.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+      /* nunca encima del menú abierto ni del encabezado: ahí el toque es para navegar */
+      const menu=document.querySelector('.menu-movil.abierto,.telon.entra'), cab=document.querySelector('.cab');
+      const arriba=r?Math.max(r.top,cab?cab.getBoundingClientRect().bottom:0):0, alto=r?Math.min(r.bottom,innerHeight)-arriba:0;
+      if(!id||!r||menu||r.width<40||alto<40) fuera();
+      else { Object.assign(rep.style,{left:r.left+'px',top:arriba+'px',width:r.width+'px',height:alto+'px'});
         if(p&&p.cueVideoById&&id!==armado){ armado=id; p.cueVideoById(id); } }
     }
     requestAnimationFrame(ubicar);
