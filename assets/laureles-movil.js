@@ -5,7 +5,8 @@
   const mq=matchMedia('(max-width:900px)');
   const st=document.createElement('style');
   st.textContent='.lau-sobre{position:absolute;z-index:3;pointer-events:none;display:flex;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;align-items:flex-end;justify-content:flex-start;gap:4px 6px;padding:8px;box-sizing:border-box}'+
-    '.lau-sobre .laurel{flex:0 0 auto;margin:0!important;max-width:none!important}'+
+    '.lau-sobre .laurel{flex:0 0 auto;margin:0!important;max-width:none!important;background:var(--blanco,#f7f6f3)!important;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))!important}'+
+    '.lau-sobre .laurel.premio{background:var(--verde-claro,#4fd3e6)!important}'+
     '@media (max-width:900px){.lau-oculto{display:none!important}}';
   document.head.appendChild(st);
   let capa=null, pend=false;
@@ -21,10 +22,12 @@
     if(!m||!fuentes.length){ if(capa){ capa.remove(); capa=null; } return; }
     const padre=m.parentElement; if(getComputedStyle(padre).position==='static') padre.style.position='relative';
     if(!capa||capa.parentElement!==padre){ capa&&capa.remove(); capa=document.createElement('div'); capa.className='lau-sobre'; capa.setAttribute('aria-hidden','true'); padre.appendChild(capa); }
-    const H=m.offsetHeight, n=fuentes.reduce((a,l)=>a+l.querySelectorAll('.laurel').length,0);
+    /* Pandora y otras con franjas negras dentro del video: los laureles van dentro de la imagen, no sobre la franja */
+    const fr=m.closest('.franjas')?Math.round(m.offsetHeight*.0907):0;
+    const H=m.offsetHeight-2*fr, n=fuentes.reduce((a,l)=>a+l.querySelectorAll('.laurel').length,0);
     const alto=Math.max(18,Math.min(30,Math.floor((H-16)/Math.min(n,6))-4));
     const firma=n+':'+alto+':'+fuentes.map(l=>l.innerHTML.length).join(',');
-    Object.assign(capa.style,{left:m.offsetLeft+'px',top:m.offsetTop+'px',width:m.offsetWidth+'px',height:H+'px'});
+    Object.assign(capa.style,{left:m.offsetLeft+'px',top:(m.offsetTop+fr)+'px',width:m.offsetWidth+'px',height:H+'px'});
     if(capa.dataset.firma!==firma){
       capa.dataset.firma=firma; capa.innerHTML='';
       fuentes.forEach(l=>l.querySelectorAll('.laurel').forEach(x=>{
@@ -37,7 +40,8 @@
     fuentes.forEach(l=>l.classList.add('lau-oculto'));
   }
   const pedir=()=>{ if(!pend){ pend=true; setTimeout(armar,40); } };
-  new MutationObserver(pedir).observe(document.body,{childList:true,subtree:true});
+  const mo=new MutationObserver(pedir);
+  ['ficha','sinopsis','portada'].forEach(id=>{ const e=document.getElementById(id); if(e) mo.observe(e,{childList:true,subtree:true,attributes:true,attributeFilter:['class','src']}); });
   addEventListener('resize',pedir); addEventListener('load',pedir);
   document.addEventListener('loadedmetadata',pedir,true); document.addEventListener('load',pedir,true);
   pedir();

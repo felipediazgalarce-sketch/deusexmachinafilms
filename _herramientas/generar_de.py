@@ -16,7 +16,7 @@ import json, re, os, html
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITIO = "https://deusexmachinafilms.art"
 PAGINAS = ["", "short-films/", "music-video/", "collaborations/", "work-in-progress/", "about-us/",
-           "the-session/", "the-session/marlie-amsterdam/", "the-session/nina-valdivia/"]
+           "the-session/", "the-session/nina-valdivia/"]
 
 META = {
  "": ("dEUSeXmACHINA films — Videoproduktion, Tanzfilm & Musikvideos in Klagenfurt, Kärnten",

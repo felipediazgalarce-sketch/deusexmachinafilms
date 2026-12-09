@@ -58,7 +58,7 @@ def reescribir(s, profundo, aqui):
         s = s.replace('../img/', 'img/').replace('../video/', 'video/').replace('../style.css', 'style.css')
     # archivos propios del prototipo -> /assets/
     s = re.sub(r'(?<=["\'`(])(clips|artes|laureles|session|portadas)/', lambda m: A + m.group(1) + '/', s)
-    s = re.sub(r'(?<=["\'`(])(logo\.svg|toque\.js|bandas\.js|coming-soon-datos\.js|short-films\.json|reel-1080\.mp4)', lambda m: A + m.group(1), s)
+    s = re.sub(r'(?<=["\'`(])(logo\.svg|toque\.js|bandas\.js|coming-soon-datos\.js|short-films\.json|reel-1080\.mp4|reel-movil\.mp4)', lambda m: A + m.group(1), s)
     # enlaces entre paginas
     def destino(n):
         d = DESTINO[n]
@@ -135,7 +135,7 @@ def main():
     for m in re.finditer(r'(clips|artes)/[A-Za-z0-9._-]+\.mp4', todo): usados.add(m.group(0))
     for u in sorted(usados):
         os.makedirs(os.path.join(D, os.path.dirname(u)), exist_ok=True); shutil.copy2(os.path.join(P, u), os.path.join(D, u))
-    for f in ['logo.svg', 'qr.js', 'menu.js', 'laureles-movil.js', 'toque.js', 'bandas.js', 'coming-soon-datos.js', 'short-films.json', 'reel-1080.mp4']:
+    for f in ['logo.svg', 'qr.js', 'menu.js', 'laureles-movil.js', 'toque.js', 'bandas.js', 'coming-soon-datos.js', 'short-films.json', 'reel-1080.mp4', 'reel-movil.mp4']:
         shutil.copy2(os.path.join(P, f), os.path.join(D, f))
     # los datos de Coming Soon apuntan a /assets/ y a /img/
     cs = leer(os.path.join(D, 'coming-soon-datos.js'))
