@@ -84,9 +84,9 @@ def limpiar(s):
     if '/assets/qr.js' not in s:
         s = s.replace('</body>', '<script src="/assets/qr.js?v=1"></script>\n</body>', 1)
     if '/assets/menu.js' not in s:
-        s = s.replace('</body>', '<script src="/assets/menu.js?v=1"></script>\n</body>', 1)
+        s = s.replace('</body>', '<script src="/assets/menu.js?v=2"></script>\n</body>', 1)
     if '/assets/laureles-movil.js' not in s:
-        s = s.replace('</body>', '<script src="/assets/laureles-movil.js?v=1"></script>\n</body>', 1)
+        s = s.replace('</body>', '<script src="/assets/laureles-movil.js?v=2"></script>\n</body>', 1)
     # colores fijos: que el modo oscuro automatico del telefono no oscurezca las paginas claras
     if 'name="color-scheme"' not in s:
         s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="color-scheme" content="only light">', 1)
