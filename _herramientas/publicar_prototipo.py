@@ -108,6 +108,12 @@ def main():
         s = limpiar(s)
         s = reescribir(s, carpeta != '', carpeta)
         s = idiomas(s, carpeta)
+        # sin repetir etiquetas: ni duplicadas en lo publicado, ni las que la pagina nueva ya trae (About)
+        lineas = []
+        for l in meta.split('\n'):
+            if l.strip() and (l in lineas or l in s): continue
+            lineas.append(l)
+        meta = '\n'.join(lineas)
         s = poner_cabeza(s, titulo, meta)
         escribir(os.path.join(R, carpeta, 'index.html'), s)
         print('ok', carpeta or '/')

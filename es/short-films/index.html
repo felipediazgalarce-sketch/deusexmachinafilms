@@ -301,7 +301,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
   const media={perspectiva:'perspectiva',corazon:'corazon',exploradores:'exploradores',morar:'morar','ahora-somos-nosotres':'nosotres',
     'ecdisis-licuar':'licuar',escape:'escape',pandora:'pandora',eva:'eva'};
   const corto={'ecdisis-licuar':'Ecdisis: Licuar'};
-  const J=await fetch('/assets/es/short-films.json?v=3').then(r=>r.json());
+  const J=await fetch('/assets/es/short-films.json?v=4').then(r=>r.json());
   const PR=await fetch('/assets/laureles/proporciones.json?v=2').then(r=>r.json());
   const RAMAS=await fetch('/assets/laureles/ramas.json?v=3').then(r=>r.json()).catch(()=>({}));  /* alto de las ramas dentro de cada laurel: todas las ramas miden lo mismo */
   const V=J.map(o=>({id:o.id,img:media[o.id],yt:o.yt,vimeo:o.vimeo,titulo:o.titulo,nombre:corto[o.id]||o.titulo,original:o.original,
