@@ -592,6 +592,7 @@ a{color:inherit;text-decoration:none}
        Computador: nunca se descarga. Celular: se suelta solo cuando quedó muy lejos (memoria del iPhone). */
     const cerca=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) grupo.get(e.target).forEach(v=>{ v.dataset.cerca='1'; poner(v); }); }),{rootMargin:chico?'250% 0px':'200% 0px'});
     grupo.forEach((_,t)=>cerca.observe(t));
+    window.dxmCarga={poner,quitar};
     if(!chico) return;
     const lejos=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) grupo.get(e.target).forEach(v=>{ delete v.dataset.cerca; quitar(v); }); }),{rootMargin:'600% 0px'});
     grupo.forEach((_,t)=>lejos.observe(t));
@@ -608,7 +609,9 @@ a{color:inherit;text-decoration:none}
     const sec=new Map(vids.map(v=>[v,secs.indexOf(v.closest('main > *'))]));
     let pend=false;
     function revisar(){ pend=false; let k=-1; secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<=1) k=i; });
-      vids.forEach(v=>{ if(sec.get(v)<k){ v.dataset.tapado='1'; if(!v.paused) v.pause(); }
+      const L=innerWidth>900&&window.dxmCarga; /* computador: solo quedan cargadas las portadas cercanas, como en el celular */
+      vids.forEach(v=>{ const i=sec.get(v); if(L&&v.hasAttribute('data-lazy')){ if(i<k-1||i>k+3) L.quitar(v); else if(v.dataset.cerca) L.poner(v); }
+        if(i<k){ v.dataset.tapado='1'; if(!v.paused) v.pause(); }
         else if(v.dataset.tapado){ delete v.dataset.tapado; const r=v.getBoundingClientRect(); if(r.bottom>-200&&r.top<innerHeight+200&&v.currentSrc) v.play().catch(()=>{}); } }); }
     addEventListener('scroll',()=>{ if(!pend){ pend=true; requestAnimationFrame(revisar); } },{passive:true});
     revisar();
