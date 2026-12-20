@@ -206,9 +206,10 @@
  },
  {
   "id": "morar",
-  "yt": "IFP798ZNQTM",
+  "yt": null,
   "vimeo": null,
-  "tipo": "Watch now",
+  "local": "/assets/cortos/morar-trailer-2026.mp4",
+  "tipo": "Trailer",
   "titulo": "To Dwell",
   "original": "Morar",
   "sinopsis": [
