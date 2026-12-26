@@ -240,6 +240,17 @@ body.modo-obra .bandas{display:none}
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/collaborations/">
 <meta property="og:locale" content="de_AT">
 <style>@media(max-width:700px){.top h1,.top h2{font-size:min(48px,11vw)!important;overflow-wrap:break-word}}</style>
+<link rel="stylesheet" href="/assets/iconos.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dEUS eX mACHINA films">
+<meta property="og:title" content="Darstellende Künste">
+<meta property="og:description" content="Kameraarbeit von Felipe Díaz Galarce für andere Künstler*innen: Tanz, Performance und Theater in Chile — TIBIA, PAISAJE LOA, MEMBRANA, Artidanza, Al Caer la Noche und F.A.S.E. 0.">
+<meta property="og:url" content="https://deusexmachinafilms.art/de/collaborations/">
+<meta property="og:image" content="https://deusexmachinafilms.art/img/cine-paisaje-loa.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/comun.css?v=1">
 </head>
 <body>
 <div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
@@ -271,27 +282,27 @@ body.modo-obra .bandas{display:none}
   </section>
 
   <div class="obra">
-  <section class="portada" id="portada" title="play">
+  <section class="portada" id="portada">
     <div class="marco">
       <img id="portada-img" alt="">
       <video class="movil" id="movil" muted loop playsinline preload="auto" aria-hidden="true"></video>
       <div class="sobre-datos" id="ficha"></div>
-      <span class="play-movil">play</span>
+      <span class="play-movil"><i class="ico ico-play" aria-hidden="true"></i></span>
     </div>
-    <div class="teaser-lado" id="teaser-lado" title="play"><video muted loop playsinline preload="auto" aria-hidden="true"></video><span class="rotulo-t">Teaser</span></div>
+    <div class="teaser-lado" id="teaser-lado"><video muted loop playsinline preload="auto" aria-hidden="true"></video><span class="rotulo-t">Teaser</span></div>
   </section>
 
   <section class="sinopsis" id="sinopsis"></section>
   </div>
 </main>
 
-<span class="cursor-play" id="cursor-play" aria-hidden="true">play</span>
+<span class="cursor-play" id="cursor-play" aria-hidden="true"><i class="ico ico-play" aria-hidden="true"></i></span>
 <div class="sala" id="sala" role="dialog" aria-label="Kurzfilm">
   <p class="quien" id="quien"></p>
-  <button class="cerrar" id="cerrar">close ×</button>
+  <button class="cerrar" id="cerrar" aria-label="Schließen"><i class="ico ico-cerrar" aria-hidden="true"></i></button>
   <span class="girar" aria-hidden="true"><b>↻</b> Handy drehen</span>
   <div class="rep pausado" id="rep"><div id="yt"></div><div class="tapa"></div>
-    <div class="controles"><button id="pp">play</button><span class="tiempo" id="tiempo">0:00</span><div class="barra" id="barra"><i></i></div><button id="son" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button></div>
+    <div class="controles"><button id="pp" aria-label="Abspielen"><i class="ico ico-play" aria-hidden="true"></i></button><span class="tiempo" id="tiempo">0:00</span><div class="barra" id="barra"><i></i></div><button id="son" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button></div>
   </div>
 </div>
 
@@ -300,6 +311,9 @@ body.modo-obra .bandas{display:none}
 <script>
 const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>', SON_NO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/><path d="M3 3.5l18 17"/></svg>';
 
+const PAGINA={'tibia':'tibia/','paisaje-loa':'paisaje-loa/','membrana':'membrana/','artidanza-2024':'artidanza-2024/','ecdisis-25':'ecdisis-25/','al-caer-la-noche':'al-caer-la-noche/','artidanza':'artidanza/','pequenas-sessoes':'pequenas-sessoes/','fase0':'fase0/','interrupted-story':'interrupted-story/'};
+const aPagina=()=>{ const u=PAGINA[location.hash.slice(1)]; if(u) location.replace(u); return !!u; };
+aPagina();
 (async function(){
   /* Los 9 cortos, con los mismos datos, sinopsis, créditos y laureles de la página actual del sitio */
   /* Las 10 obras de la página actual de Performing Arts, con sus mismos textos y créditos */
@@ -338,7 +352,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
   const movil=document.getElementById('movil'); movil.muted=true;
   movil.addEventListener('playing',()=>movil.classList.add('listo'));
   movil.addEventListener('timeupdate',()=>{ if(movil.currentTime>=99) movil.currentTime=0; });
-  const textoPlay=()=>'play';
+  const textoPlay=()=>'<i class="ico ico-play" aria-hidden="true"></i>';
 
   /* Si los créditos no caben dentro de la portada, la letra se achica un poco (nunca menos de 10 px) */
   function ajustar(){
@@ -364,7 +378,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
         ${v.lau.length>1?`<div class="laureles">${v.lau.map(([p,t,g])=>`<i class="laurel${g?' premio':''}" title="${t.replace(/"/g,'&quot;')}" data-w="${p==='magma-2026'?212:Math.min(140,Math.round(54*(PR[p]||1.5)))}" style="--src:url(/assets/laureles/${p}.png);${p==='magma-2026'?'height:80px;width:212px;max-width:none':`width:${Math.min(140,Math.round(54*(PR[p]||1.5)))}px`}"></i>`).join('')}</div>`:''}
         <dl style="--cols:2">${v.cred.map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl></div>`;
       sinopsis.innerHTML=v.sinopsis.map(p=>`<p>${p}</p>`).join(''); columna();
-      document.querySelector('.play-movil').textContent=textoPlay(v); cp.textContent=textoPlay(v);
+      document.querySelector('.play-movil').innerHTML=textoPlay(v); cp.innerHTML=textoPlay(v);
       portada.classList.remove('cambia');
       requestAnimationFrame(ajustar);
     };
@@ -404,14 +418,14 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
   addEventListener('resize',pintarRueda);
   pintarRueda();
   /* Cursor sobre la rueda: "scroll"; sobre el título verde: "play" */
-  rueda.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; const t=e.target.closest('button'); if(!t){ cp.classList.remove('on'); return; } cp.textContent=t.classList.contains('centro')?'play':'scroll'; cp.classList.add('on','oscuro'); });
+  rueda.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; const t=e.target.closest('button'); if(!t){ cp.classList.remove('on'); return; } cp.innerHTML=t.classList.contains('centro')?'<i class="ico ico-play" aria-hidden="true"></i>':'scroll'; cp.classList.add('on','oscuro'); });
   rueda.addEventListener('mouseleave',()=>cp.classList.remove('on','oscuro'));
   portada.onclick=e=>{ if(actual<0) return; const t=e.target.closest('.teaser-lado'); if(t&&V[actual].teaser){ document.getElementById('teaser-lado').querySelector('video').pause(); abrir(actual,V[actual].teaser); } else abrir(actual); };
   /* Desde el home (#escape, #pandora…): la rueda llega con esa obra al centro y la página baja a su video */
   /* (el arranque lo decide modo(): lista de bandas u obra) */
 
   /* Cursor "play" sobre toda la portada */
-  portada.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; cp.textContent='play'; cp.classList.remove('oscuro'); cp.classList.add('on'); });
+  portada.addEventListener('mousemove',e=>{ cp.style.left=e.clientX+'px'; cp.style.top=e.clientY+'px'; cp.innerHTML='<i class="ico ico-play" aria-hidden="true"></i>'; cp.classList.remove('oscuro'); cp.classList.add('on'); });
   portada.addEventListener('mouseleave',()=>cp.classList.remove('on'));
 
   /* Reproductor propio sobre YouTube, en negro */
@@ -419,7 +433,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
         barra=document.getElementById('barra'), tiempo=document.getElementById('tiempo');
   const fmt=s=>{s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
   let yt=null, sonando=false, mudo=false;
-  const estado=s=>{ sonando=s; rep.classList.toggle('pausado',!s); pp.textContent=s?'pause':'play'; };
+  const estado=s=>{ sonando=s; rep.classList.toggle('pausado',!s); pp.innerHTML=s?'<i class="ico ico-pausa" aria-hidden="true"></i>':'<i class="ico ico-play" aria-hidden="true"></i>'; };
   const api=new Promise(r=>{ window.onYouTubeIframeAPIReady=r; const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
   /* La portada crece hasta llenar la pantalla al abrir, y vuelve a su lugar al cerrar (en computador) */
   const marcoEl=document.querySelector('.portada .marco'), grande=()=>innerWidth>900;
@@ -504,7 +518,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
 
   /* Menú del celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'Menü'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'':'Menü'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
 
   /* Transición de llegada y de vuelta */
   const telon=document.querySelector('.telon');
@@ -516,8 +530,9 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
   addEventListener('pageshow',e=>{ if(e.persisted) telon.className='telon sale'; });
 
   /* Dos vistas en la misma página: sin #obra, las tres bandas; con #obra, la página personal de esa obra */
-  const bandas=crearBandas(document.getElementById('bandas'),V.map(v=>({href:'#'+v.id,src:v.movil||`/video/home/${v.id}.mp4`,poster:`/img/${v.img}.jpg`,titulo:v.titulo,sub:v.datos[0],vertical:v.id==='tibia'})));
+  const bandas=crearBandas(document.getElementById('bandas'),V.map(v=>({href:PAGINA[v.id]||'#'+v.id,src:v.movil||`/video/home/${v.id}.mp4`,poster:`/img/${v.img}.jpg`,titulo:v.titulo,sub:v.datos[0],vertical:v.id==='tibia'})));
   function modo(){
+    if(aPagina()) return;
     const i=V.findIndex(v=>'#'+v.id===location.hash);
     if(sala.classList.contains('abierta')) cerrar();
     if(i>=0){ document.body.className='modo-obra'; bandas.pausar(); actual=-1; mostrar(i,false); }
@@ -527,13 +542,13 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
   addEventListener('hashchange',modo);
   modo();
   /* Clic en una obra de las bandas: telón y se entra a su página */
-  document.getElementById('bandas').addEventListener('click',e=>{ const a=e.target.closest('a.obra-b'); if(!a) return; e.preventDefault();
+  document.getElementById('bandas').addEventListener('click',e=>{ const a=e.target.closest('a.obra-b'); if(!a||a.getAttribute('href')[0]!=='#') return; e.preventDefault();
     telon.className='telon'; void telon.offsetWidth; telon.classList.add('entra');
     setTimeout(()=>{ location.hash=a.getAttribute('href'); setTimeout(()=>{ telon.className='telon sale'; },60); },750); });
 })();
 </script>
 <script src="/assets/qr.js?v=1"></script>
-<script src="/assets/menu.js?v=2"></script>
-<script src="/assets/laureles-movil.js?v=2"></script>
+<script src="/assets/menu.js?v=3"></script>
+<script src="/assets/laureles-movil.js?v=3"></script>
 </body>
 </html>

@@ -23,3 +23,14 @@
   new MutationObserver(pintar).observe(mm,{attributes:true,attributeFilter:['class']});
   new MutationObserver(()=>{ if(!mb.querySelector('svg')){ mb.dataset.icono=''; pintar(); } }).observe(mb,{childList:true,characterData:true,subtree:true});
 })();
+/* Celular: EN · ES · DE a la vista, al lado del menú, en todas las páginas */
+(function(){
+  const boton=document.getElementById('menu-btn')||document.querySelector('header .burger'); if(!boton) return;
+  const L=(document.documentElement.lang||'en').slice(0,2), n=document.createElement('span');
+  n.className='idiomas-movil';
+  n.innerHTML=['en','es','de'].map(l=>{ const k=document.querySelector('link[rel="alternate"][hreflang="'+l+'"]'); if(!k) return '';
+    return '<a href="'+new URL(k.href).pathname+'" lang="'+l+'"'+(l===L?' aria-current="true"':'')+'>'+l.toUpperCase()+'</a>'; }).join('');
+  /* en una obra (#obra) se mantiene la misma obra al cambiar de idioma */
+  n.addEventListener('click',e=>{ const a=e.target.closest('a'); if(a&&location.hash) a.href=a.pathname+location.hash; },true);
+  boton.before(n);
+})();

@@ -1,0 +1,14 @@
+/* Iconos de los controles (play, pausa, cerrar). Toman el color del texto, así el verde al pasar el cursor sigue igual. */
+.ico{display:inline-block;width:1em;height:1em;background:currentColor;vertical-align:middle;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.ico-play{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15L19.5 12z' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ico-pausa{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' stroke='%23000' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ico-cerrar{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* Sobre imágenes: sombra suave para que se lean siempre */
+.ver .ico,.play-movil .ico,.carta .play .ico,.cursor-play:not(.oscuro) .ico,.cursor-mazo.play .ico{filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.cursor-play .ico,.cursor-mazo .ico{width:56px;height:56px;display:block}
+.play-movil .ico,.carta .play .ico{width:44px;height:44px;display:block}
+.ficha .ver .ico{width:44px;height:44px;display:block;margin-left:-10px}
+@media (max-width:900px){.ficha .ver .ico{width:44px;height:44px;margin-left:0}}
+#pp,#cerrar{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none}
+#pp .ico{width:26px;height:26px}
+#cerrar .ico{width:32px;height:32px}

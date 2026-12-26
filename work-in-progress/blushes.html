@@ -99,6 +99,17 @@ button{all:unset;cursor:pointer}
 <link rel="alternate" hreflang="es" href="https://deusexmachinafilms.art/es/work-in-progress/blushes.html">
 <link rel="alternate" hreflang="de" href="https://deusexmachinafilms.art/de/work-in-progress/blushes.html">
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/work-in-progress/blushes.html">
+<link rel="stylesheet" href="/assets/iconos.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dEUS eX mACHINA films">
+<meta property="og:title" content="Blushes on my Cheeks — Coming Soon">
+<meta property="og:description" content="Blushes on my Cheeks: a film in development by dEUS eX mACHINA films.">
+<meta property="og:url" content="https://deusexmachinafilms.art/work-in-progress/blushes.html">
+<meta property="og:image" content="https://deusexmachinafilms.art/img/blushes.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="843">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/comun.css?v=1">
 </head>
 <body>
 <div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
@@ -128,17 +139,17 @@ button{all:unset;cursor:pointer}
       <div class="marco" id="marco">
         <img id="portada-img" alt="">
         <div class="sobre-datos"><p class="estado">Coming soon</p><h2 id="titulo"></h2><p class="alt" id="alt"></p></div>
-        <span class="play-movil">play</span>
+        <span class="play-movil"><i class="ico ico-play" aria-hidden="true"></i></span>
       </div>
     </figure>
     <section class="sinopsis" id="sinopsis"></section>
   </div>
 </main>
 
-<span class="cursor-play" id="cursor-play" aria-hidden="true">play</span>
+<span class="cursor-play" id="cursor-play" aria-hidden="true"><i class="ico ico-play" aria-hidden="true"></i></span>
 <div class="sala" id="sala" role="dialog" aria-label="Trailer">
   <p class="quien" id="quien"></p>
-  <button class="cerrar" id="cerrar">close ×</button>
+  <button class="cerrar" id="cerrar" aria-label="Close"><i class="ico ico-cerrar" aria-hidden="true"></i></button>
   <span class="girar" aria-hidden="true"><b>↻</b> turn your phone</span>
   <div class="rep"><div id="yt"></div></div>
 </div>
@@ -187,7 +198,7 @@ button{all:unset;cursor:pointer}
 
   /* Menú del celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menu'; };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'':'menu'; };
 
   /* Llegada y salida con el telón */
   const telon=document.querySelector('.telon');
@@ -200,7 +211,7 @@ button{all:unset;cursor:pointer}
 })();
 </script>
 <script src="/assets/qr.js?v=1"></script>
-<script src="/assets/menu.js?v=2"></script>
-<script src="/assets/laureles-movil.js?v=2"></script>
+<script src="/assets/menu.js?v=3"></script>
+<script src="/assets/laureles-movil.js?v=3"></script>
 </body>
 </html>

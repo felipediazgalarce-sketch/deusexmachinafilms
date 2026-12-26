@@ -148,6 +148,7 @@ button{all:unset;cursor:pointer}
 .menu-movil.abierto{display:flex}
 .menu-movil a{font-size:34px;font-weight:500;color:var(--blanco)}
 .cab.menu-abierto{color:var(--blanco);background:transparent}
+.sobre-datos .a-ficha{pointer-events:auto;cursor:pointer;transition:color .2s}.sobre-datos .a-ficha:hover{color:var(--verde-claro,var(--verde))}
 </style>
 <meta name="description" content="Videoclips dirigidos y filmados por dEUS eX mACHINA films para SOL BUSTAMANTE, Oliver Aron, IVOLIER, Elías André, SUBE y Emmanuel Bermedo.">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -162,6 +163,17 @@ button{all:unset;cursor:pointer}
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/music-video/">
 <meta property="og:locale" content="es_CL">
 <style>@media(max-width:700px){.top h1,.top h2{font-size:min(48px,11vw)!important;overflow-wrap:break-word}}</style>
+<link rel="stylesheet" href="/assets/iconos.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dEUS eX mACHINA films">
+<meta property="og:title" content="Videoclips">
+<meta property="og:description" content="Videoclips dirigidos y filmados por dEUS eX mACHINA films para SOL BUSTAMANTE, Oliver Aron, IVOLIER, Elías André, SUBE y Emmanuel Bermedo.">
+<meta property="og:url" content="https://deusexmachinafilms.art/es/music-video/">
+<meta property="og:image" content="https://deusexmachinafilms.art/img/oliver.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/comun.css?v=1">
 </head>
 <body>
 <div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
@@ -192,23 +204,23 @@ button{all:unset;cursor:pointer}
     <div class="fila" id="fila"></div>
   </section>
 
-  <section class="portada" id="portada" title="play">
+  <section class="portada" id="portada">
     <div class="marco">
       <img id="portada-img" alt="">
       <div class="sobre-datos" id="ficha"></div>
-      <span class="play-movil">play</span>
+      <span class="play-movil"><i class="ico ico-play" aria-hidden="true"></i></span>
     </div>
   </section>
 
 </main>
 
-<span class="cursor-play" id="cursor-play" aria-hidden="true">play</span>
+<span class="cursor-play" id="cursor-play" aria-hidden="true"><i class="ico ico-play" aria-hidden="true"></i></span>
 <div class="sala" id="sala" role="dialog" aria-label="Videoclip">
   <p class="quien" id="quien"></p>
-  <button class="cerrar" id="cerrar">close ×</button>
+  <button class="cerrar" id="cerrar" aria-label="Cerrar"><i class="ico ico-cerrar" aria-hidden="true"></i></button>
   <span class="girar" aria-hidden="true"><b>↻</b> gira el teléfono</span>
   <div class="rep pausado" id="rep"><div id="yt"></div><div class="tapa"></div>
-    <div class="controles"><button id="pp">play</button><span class="tiempo" id="tiempo">0:00</span><div class="barra" id="barra"><i></i></div><button id="son" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button></div>
+    <div class="controles"><button id="pp" aria-label="Ver"><i class="ico ico-play" aria-hidden="true"></i></button><span class="tiempo" id="tiempo">0:00</span><div class="barra" id="barra"><i></i></div><button id="son" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button></div>
   </div>
 </div>
 
@@ -217,6 +229,9 @@ button{all:unset;cursor:pointer}
 <script>
 const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>', SON_NO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.6a7.6 7.6 0 0 1 0 10.8"/><path d="M3 3.5l18 17"/></svg>';
 
+const PAGINA={'oliver':'mystery/','sol':'ni-un-dia-mas/','ivolier':'cruza-mis-cielos/','elias-andre':'bueno-pa-la-miel/','al-aire':'al-aire-el-rio/','ramato':'ramato/','emmanuel-bermedo':'la-isla-de-la-fantasia/'};
+const aPagina=()=>{ const u=PAGINA[location.hash.slice(1)]; if(u) location.replace(u); return !!u; };
+aPagina();
 (async function(){
   const PR=await fetch('/assets/laureles/proporciones.json').then(r=>r.json());
   /* Los 7 videoclips, con los mismos datos y créditos de la página actual del sitio */
@@ -268,7 +283,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
     const pintar=()=>{
       pimg.onload=()=>document.querySelector('.portada .marco').style.setProperty('--r',(pimg.naturalWidth/pimg.naturalHeight).toFixed(4)); pimg.src=`/img/${v.img}.jpg?v=2`; pimg.alt=`${v.artista} — ${v.titulo}`;
       const nc=2;
-      ficha.innerHTML=`<div class="izq"><p class="artista">${v.artista}</p><h2>${v.titulo}</h2>${v.alt?`<p class="alt">${v.alt}</p>`:''}
+      ficha.innerHTML=`<div class="izq"><p class="artista">${v.artista}</p><h2><a class="a-ficha" href="${PAGINA[v.id]}">${v.titulo}</a></h2>${v.alt?`<p class="alt">${v.alt}</p>`:''}
         <div class="datos">${v.datos.map(d=>`<span>${d}</span>`).join('')}</div></div>
         <div class="der">
         ${v.lau?`<div class="laureles">${v.lau.map(([p,t,g])=>`<i class="laurel${g?' premio':''}" title="${t}" style="--src:url(/assets/laureles/${p}.png);width:${Math.min(140,Math.round(54*(PR[p]||1.5)))}px"></i>`).join('')}</div>`:''}
@@ -281,7 +296,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
     if(suave){ portada.classList.add('cambia'); setTimeout(pintar,420); } else pintar();
   }
   botones.forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; const r=portada.getBoundingClientRect(); if(r.top<70||r.bottom>innerHeight) scrollTo({top:scrollY+r.top-80,behavior:'smooth'}); mostrar(i,true); });
-  portada.onclick=()=>actual>=0&&abrir(actual);
+  portada.onclick=e=>{ if(!e.target.closest('a')&&actual>=0) abrir(actual); };
   const h=V.findIndex(v=>'#'+v.id===location.hash); mostrar(h>=0?h:0,false);
   if(h>=0) requestAnimationFrame(()=>scrollTo({top:portada.getBoundingClientRect().top+scrollY-90}));
 
@@ -295,7 +310,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
         barra=document.getElementById('barra'), tiempo=document.getElementById('tiempo');
   const fmt=s=>{s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
   let yt=null, sonando=false, mudo=false;
-  const estado=s=>{ sonando=s; rep.classList.toggle('pausado',!s); pp.textContent=s?'pause':'play'; };
+  const estado=s=>{ sonando=s; rep.classList.toggle('pausado',!s); pp.innerHTML=s?'<i class="ico ico-pausa" aria-hidden="true"></i>':'<i class="ico ico-play" aria-hidden="true"></i>'; };
   const api=new Promise(r=>{ window.onYouTubeIframeAPIReady=r; const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
   async function abrir(i){
     const v=V[i]; document.getElementById('quien').innerHTML=`<b>${v.titulo}</b>${v.artista}`;
@@ -320,7 +335,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
 
   /* Menú del celular */
   const mb=document.getElementById('menu-btn'), mm=document.getElementById('menu-movil');
-  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'close':'menú'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
+  mb.onclick=()=>{ const ab=mm.classList.toggle('abierto'); mb.textContent=ab?'':'menú'; document.querySelector('.cab').classList.toggle('menu-abierto',ab); };
 
   /* Transición de llegada y de vuelta */
   const telon=document.querySelector('.telon');
@@ -333,7 +348,7 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
 })();
 </script>
 <script src="/assets/qr.js?v=1"></script>
-<script src="/assets/menu.js?v=2"></script>
-<script src="/assets/laureles-movil.js?v=2"></script>
+<script src="/assets/menu.js?v=3"></script>
+<script src="/assets/laureles-movil.js?v=3"></script>
 </body>
 </html>

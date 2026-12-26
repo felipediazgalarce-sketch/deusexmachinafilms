@@ -25,7 +25,9 @@
     /* Pandora y otras con franjas negras dentro del video: los laureles van dentro de la imagen, no sobre la franja */
     const fr=m.closest('.franjas')?Math.round(m.offsetHeight*.0907):0;
     const H=m.offsetHeight-2*fr, n=fuentes.reduce((a,l)=>a+l.querySelectorAll('.laurel').length,0);
-    const alto=Math.max(18,Math.min(30,Math.floor((H-16)/Math.min(n,6))-4));
+    /* crecen con el tamaño del video; si la obra tiene uno solo, va más grande */
+    const tope=Math.round((n===1?44:30)*Math.max(1,m.offsetWidth/390));
+    const alto=Math.max(18,Math.min(tope,Math.floor((H-16)/Math.min(n,6))-4));
     const firma=n+':'+alto+':'+fuentes.map(l=>l.innerHTML.length).join(',');
     Object.assign(capa.style,{left:m.offsetLeft+'px',top:(m.offsetTop+fr)+'px',width:m.offsetWidth+'px',height:H+'px'});
     if(capa.dataset.firma!==firma){
