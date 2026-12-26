@@ -156,7 +156,7 @@ def ficha(sec, pid, l):
 <style>
 {css}</style>
 {extra}<link rel="stylesheet" href="/assets/iconos.css?v=1">
-<link rel="stylesheet" href="/assets/comun.css?v=1">
+<link rel="stylesheet" href="/assets/comun.css?v=3">
 </head>
 '''
     # --- menú, igual al de Cortometrajes, un nivel más adentro

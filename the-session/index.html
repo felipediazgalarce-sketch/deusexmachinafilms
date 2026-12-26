@@ -124,6 +124,11 @@ button{all:unset;cursor:pointer}
   .pasos{grid-template-columns:1fr 1fr;margin:0 16px 60px}
   .mazo{height:min(62vh,520px)}
 }
+/* Quién baila, dónde y qué música suena en el video de portada */
+.quien-hero{position:absolute;right:112px;bottom:clamp(30px,5vw,60px);text-align:right;font-size:14px;letter-spacing:.02em}
+.quien-hero b{font-family:var(--mano);font-weight:600;font-size:34px;line-height:1;margin-right:10px}
+.quien-hero span{display:block;margin-top:4px;font-size:13px;opacity:.8}
+@media (max-width:900px){.quien-hero{position:static;text-align:left;margin-top:18px}}
 /* Textos tecleados sobre la portada */
 .tecleo{font-weight:300;font-size:clamp(18px,1.9vw,27px);line-height:1.4;max-width:min(980px,90%);min-height:calc(1.4em*4);display:flex;align-items:flex-end;margin-bottom:clamp(18px,2.4vw,34px);text-shadow:0 1px 12px rgba(0,0,0,.55);white-space:pre-line}
 .tecleo .linea{display:block}
@@ -152,7 +157,7 @@ button{all:unset;cursor:pointer}
   .hero-txt{position:static;padding:22px 16px 28px}
   .hero-velo{display:none}
   .tecleo{min-height:0;font-size:15px;max-width:100%}
-  .hero-centro{bottom:auto;height:calc(100vw*9/16);padding:0 16px}
+  .hero-centro{bottom:auto;height:calc(100vw*9/16);padding:58px 16px 0;box-sizing:border-box}
   .mazo{cursor:auto} .cursor-mazo{display:none}
   .sonido{bottom:auto;top:calc(100vw*9/16 - 52px);right:16px}
 }
@@ -174,12 +179,12 @@ button{all:unset;cursor:pointer}
 <link rel="alternate" hreflang="de" href="https://deusexmachinafilms.art/de/the-session/">
 <link rel="alternate" hreflang="x-default" href="https://deusexmachinafilms.art/the-session/">
 <link rel="stylesheet" href="/assets/iconos.css?v=1">
-<link rel="stylesheet" href="/assets/comun.css?v=1">
+<link rel="stylesheet" href="/assets/comun.css?v=3">
 </head>
 <body>
 <div class="telon cubre" aria-hidden="true"><span class="logo"></span></div>
 
-<header class="cab">
+<header class="cab sobre-negro">
   <a href="../" class="logo" aria-label="dEUS eX mACHINA films, home"></a>
   <nav aria-label="Main">
     <a href="../">Home</a><a href="../short-films/">Short Films</a>
@@ -208,6 +213,7 @@ button{all:unset;cursor:pointer}
       <p class="kicker">A practice by <span class="nombre">dEUS eX mACHINA films</span></p>
       <h1>The Session</h1>
       <p class="lema">The Session is where the film happens.</p>
+      <p class="quien-hero"><b>Matilde</b>Valparaíso<span>Music: toe · A Desert of Human</span></p>
     </div>
   </section>
 
@@ -321,9 +327,9 @@ const SON_SI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke
 
   /* Textos que explican The Session, tecleados uno tras otro sobre la portada */
   const TEXTOS=[
-    'An audiovisual practice born from the encounter between a dancer and a filmmaker.',
-    'We choose a place, observe its atmosphere, imagine a path. Without knowing when it begins, we let it flow wherever time takes it.',
-    'There are no mistakes and no accidents: it is presence dancing with uncertainty.',
+    'An audiovisual practice born from the encounter\nbetween a dancer and a filmmaker.',
+    'We choose a place,\nobserve its atmosphere,\nimagine a path.\nWithout knowing when it begins,\nwe let it flow wherever time takes it.',
+    'There are no mistakes and no accidents:\nit is presence dancing with uncertainty.',
     'A person enters a place.\nThe camera begins to move.\nSomething unexpected happens.\nThe film emerges.'];
   const tt=document.getElementById('tecleo-txt');
   const espera=ms=>new Promise(r=>setTimeout(r,ms));

@@ -20,7 +20,7 @@ for f in fs:
         og += f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{WEB}/{IMG[clave]}">\n<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">\n<meta name="twitter:card" content="summary_large_image">\n'
         t = t.replace('</head>', og + '</head>', 1)
     if 'http-equiv="refresh"' not in t:
-        if 'comun.css' not in t: t = t.replace('</head>', '<link rel="stylesheet" href="/assets/comun.css?v=1">\n</head>', 1)
+        if 'comun.css' not in t: t = t.replace('</head>', '<link rel="stylesheet" href="/assets/comun.css?v=3">\n</head>', 1)
         t = t.replace('/assets/menu.js?v=2', '/assets/menu.js?v=3').replace('/assets/laureles-movil.js?v=2', '/assets/laureles-movil.js?v=3')
     # portada
     if clave in ('index.html',):
@@ -31,6 +31,6 @@ for f in fs:
             t = re.sub(r'(<!-- REEL -->\s*<section class="panel">\s*<video.*?</video>\n)', lambda m: m[1] + f'  <div class="velo"></div>\n  <h1 class="presenta">{lead}</h1>\n', t, count=1, flags=re.S)
         t = t.replace('H=movil?34:84', 'H=movil?Math.min(84,Math.round(34*Math.max(1,innerWidth/400))):84')
         if 'play-portada' not in t:
-            t = t.replace('<script src="/assets/qr.js', '<script src="/assets/toque.js?v=2"></script>\n<script src="/assets/play-portada.js?v=1"></script>\n<script src="/assets/qr.js', 1)
+            t = t.replace('<script src="/assets/qr.js', '<script src="/assets/toque.js?v=2"></script>\n<script src="/assets/play-portada.js?v=2"></script>\n<script src="/assets/qr.js', 1)
     if t != o: p.write_text(t, encoding='utf-8'); print(f)
 m = R / 'site.webmanifest'; m.write_text(m.read_text().replace('dEUSeXmACHINA', 'dEUS eX mACHINA'))
