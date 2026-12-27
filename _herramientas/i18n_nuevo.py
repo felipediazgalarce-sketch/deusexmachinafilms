@@ -12,10 +12,10 @@ CADENA = re.compile(r"'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"|`(?:[^`\\]|\\.)
 COMENT = re.compile(r'/\*.*?\*/|(?<![:\'"\\])//[^\n]*', re.S)
 
 LANG = 'es'
-PREMIOS = {'es': [('Official Selection', 'Selección Oficial'), ('Best Film', 'Mejor Película'), ('Best Choreography', 'Mejor Coreografía'),
+PREMIOS = {'es': [('Official Selection', 'Selección Oficial'), ('Best Film', 'Mejor Película'), ('Mention for Choreography', 'Mención por coreografía'),
                   ('Best Sound & Music', 'Mejor Sonido y Música'), ('Honorable Mention', 'Mención Honrosa'), ('Finalist', 'Finalista'),
                   ('Winner', 'Ganador'), ('Premiere', 'Estreno')],
-           'de': [('Official Selection', 'Offizielle Auswahl'), ('Best Film', 'Bester Film'), ('Best Choreography', 'Beste Choreografie'),
+           'de': [('Official Selection', 'Offizielle Auswahl'), ('Best Film', 'Bester Film'), ('Mention for Choreography', 'Erwähnung für Choreografie'),
                   ('Best Sound & Music', 'Bester Ton & Musik'), ('Honorable Mention', 'Lobende Erwähnung'), ('Winner', 'Gewinner')]}
 PAISES = {'es': {'United States': 'Estados Unidos', 'USA': 'EE. UU.', 'Mexico': 'México', 'Peru': 'Perú', 'Spain': 'España', 'Romania': 'Rumania',
                  'Ukraine': 'Ucrania', 'Canada': 'Canadá', 'Greece': 'Grecia', 'Brazil': 'Brasil', 'Italy': 'Italia', 'Netherlands': 'Países Bajos',
