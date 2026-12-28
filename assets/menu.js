@@ -23,14 +23,28 @@
   new MutationObserver(pintar).observe(mm,{attributes:true,attributeFilter:['class']});
   new MutationObserver(()=>{ if(!mb.querySelector('svg')){ mb.dataset.icono=''; pintar(); } }).observe(mb,{childList:true,characterData:true,subtree:true});
 })();
-/* Celular: EN · ES · DE a la vista, al lado del menú, en todas las páginas */
+/* Idioma: solo el actual a la vista; al tocarlo (o al pasar el cursor) se despliegan los otros dos a su izquierda.
+   Celular: junto al menú. Computador: al final del menú. Al pie, los tres con su nombre. */
 (function(){
-  const boton=document.getElementById('menu-btn')||document.querySelector('header .burger'); if(!boton) return;
-  const L=(document.documentElement.lang||'en').slice(0,2), n=document.createElement('span');
-  n.className='idiomas-movil';
-  n.innerHTML=['en','es','de'].map(l=>{ const k=document.querySelector('link[rel="alternate"][hreflang="'+l+'"]'); if(!k) return '';
-    return '<a href="'+new URL(k.href).pathname+'" lang="'+l+'"'+(l===L?' aria-current="true"':'')+'>'+l.toUpperCase()+'</a>'; }).join('');
+  const L=(document.documentElement.lang||'en').slice(0,2), N={en:'English',es:'Español',de:'Deutsch'};
+  const T={en:'Language',es:'Idioma',de:'Sprache'}[L]||'Language';
+  const R=['en','es','de'].map(l=>{ const k=document.querySelector('link[rel="alternate"][hreflang="'+l+'"]'); return k&&[l,new URL(k.href).pathname]; }).filter(Boolean);
+  if(R.length<2||!N[L]) return;
   /* en una obra (#obra) se mantiene la misma obra al cambiar de idioma */
-  n.addEventListener('click',e=>{ const a=e.target.closest('a'); if(a&&location.hash) a.href=a.pathname+location.hash; },true);
-  boton.before(n);
+  const conObra=n=>n.addEventListener('click',e=>{ const a=e.target.closest('a'); if(a&&location.hash) a.href=a.pathname+location.hash; },true);
+  function plegar(n){
+    n.innerHTML='<span class="otros">'+R.filter(r=>r[0]!==L).map(r=>'<a href="'+r[1]+'" lang="'+r[0]+'" hreflang="'+r[0]+'" aria-label="'+N[r[0]]+'">'+r[0].toUpperCase()+'</a>').join('')+'</span>'+
+      '<button type="button" aria-expanded="false" aria-label="'+T+': '+N[L]+'">'+L.toUpperCase()+'</button>';
+    const b=n.querySelector('button'), poner=x=>{ n.classList.toggle('abierto',x); b.setAttribute('aria-expanded',x?'true':'false'); };
+    b.addEventListener('click',()=>poner(!n.classList.contains('abierto')));
+    document.addEventListener('click',e=>{ if(!n.contains(e.target)) poner(false); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') poner(false); });
+    conObra(n); n.classList.add('plegado');
+  }
+  const pc=document.querySelector('.cab nav .idiomas, header nav .idioma'); if(pc) plegar(pc);
+  const boton=document.getElementById('menu-btn')||document.querySelector('header .burger');
+  if(boton){ const n=document.createElement('span'); n.className='idiomas-movil'; plegar(n); boton.before(n); }
+  const pie=[...document.querySelectorAll('footer')].pop();
+  if(pie){ const n=document.createElement('div'); n.className='idiomas-pie';
+    n.innerHTML=R.map(r=>'<a href="'+r[1]+'" lang="'+r[0]+'" hreflang="'+r[0]+'"'+(r[0]===L?' aria-current="true"':'')+'>'+N[r[0]]+'</a>').join(''); conObra(n); pie.appendChild(n); }
 })();
