@@ -69,7 +69,7 @@
   }
 })();
 
-/* La frase sobre el reel se teclea al llegar, como los textos de la portada de The Session, y queda escrita */
+/* La frase sobre el reel se teclea al llegar, como los textos de la portada de The Session, queda 4 s, se borra y a los 5 s vuelve a escribirse, en bucle */
 (async function(){
   const h=document.querySelector('.presenta'); if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const lineas=h.innerHTML.split(/<br\s*\/?>/i).map(s=>{ const d=document.createElement('i'); d.innerHTML=s; return d.textContent; }), t=lineas.join('\n');
@@ -77,6 +77,12 @@
   const ya=document.createElement('span'), caret=document.createElement('i'), falta=document.createElement('span');
   caret.className='caret'; falta.className='falta'; falta.textContent=t; h.replaceChildren(ya,caret,falta);
   const espera=ms=>new Promise(r=>setTimeout(r,ms));
+  const pon=c=>{ ya.textContent=t.slice(0,c); falta.textContent=t.slice(c); };
   await espera(900);
-  for(let c=1;c<=t.length;c++){ ya.textContent=t.slice(0,c); falta.textContent=t.slice(c); const ch=t[c-1]; await espera(ch==='\n'?380:/[.,:]/.test(ch)?220:34+Math.random()*40); }
+  for(;;){
+    for(let c=1;c<=t.length;c++){ pon(c); const ch=t[c-1]; await espera(ch==='\n'?380:/[.,:]/.test(ch)?220:34+Math.random()*40); }
+    await espera(4000);
+    for(let c=t.length-1;c>=0;c--){ pon(c); await espera(16); }
+    await espera(5000);
+  }
 })();

@@ -41,7 +41,7 @@ footer.contacto .idiomas-pie{justify-content:center}
 @media (prefers-reduced-motion:reduce){.plegado .otros{transition:none!important;transform:none}}
 @media (max-width:900px){
   .meta .sola{display:block} .meta .sola .p{display:none}
-  .presenta{left:14px;bottom:12px;font-size:15px}
+  .presenta{left:14px;bottom:12px;font-size:12px}
 
   /* Idioma junto al menú */
   .cab nav .idiomas,:is(.cab nav .idiomas,header nav .idioma).plegado{display:none}
